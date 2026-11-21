@@ -9,6 +9,7 @@ dependencies = [
     "langchain-anthropic",
     "python-dotenv",
     "pyyaml",
+    "langchain-community",  # SQLiteCache: repetir una llamada idéntica no gasta tokens
 ]
 
 [project.optional-dependencies]

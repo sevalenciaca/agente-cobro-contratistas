@@ -1,0 +1,11 @@
+# Conjunto de desarrollo: 20 a 30 casos sintéticos con el mismo formato que casos.yaml.
+# Los cinco casos de la ficha no bastan para medir: este conjunto es el que decide
+# si un nivel de la pila es suficiente. Nunca datos personales reales.
+# Ejecuta: python -m agente.evaluar --nivel 0 --casos casos/desarrollo.yaml
+casos: []
+#  - id: 101
+#    tipo: normal
+#    entrada: ""
+#    esperado: ""
+#    criterio: exacto
+#    debe_rechazar: false

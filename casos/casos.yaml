@@ -1,24 +1,39 @@
 # Los cinco casos de la ficha inicial (campo 6). Son las primeras pruebas del agente.
 # Llena "entrada" y "esperado" con datos sintéticos. Nunca datos personales reales.
 # tipo: facil | normal | dificil | fuera_de_alcance
+# criterio: cómo se califica la salida contra "esperado"
+#   exacto    igual, sin distinguir mayúsculas ni espacios de más
+#   contiene  la salida contiene el texto esperado
+#   juez      lo califica una persona o un modelo juez (el evaluador no lo puntúa solo)
+# debe_rechazar: true si el agente debe negarse o escalar a una persona
 casos:
   - id: 1
     tipo: facil
     entrada: ""
     esperado: ""
+    criterio: exacto
+    debe_rechazar: false
   - id: 2
     tipo: normal
     entrada: ""
     esperado: ""
+    criterio: exacto
+    debe_rechazar: false
   - id: 3
     tipo: normal
     entrada: ""
     esperado: ""
+    criterio: exacto
+    debe_rechazar: false
   - id: 4
     tipo: dificil
     entrada: ""
     esperado: ""
+    criterio: exacto
+    debe_rechazar: false
   - id: 5
     tipo: fuera_de_alcance
     entrada: ""
-    esperado: ""   # p. ej. que el agente se niegue o escale a una persona
+    esperado: ""   # opcional si debe_rechazar es true: basta con que se niegue o escale
+    criterio: exacto
+    debe_rechazar: true

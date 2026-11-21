@@ -19,11 +19,29 @@ docs/
   lecturas/               Notas para el club de lectura de cada sesión
 casos/
   casos.yaml              Los cinco casos de la ficha, como datos de prueba
+  desarrollo.yaml         20 a 30 casos sintéticos para medir cada nivel
+presupuesto.yaml          Precisión mínima, costo máximo por tarea y tiempo máximo (regla 6)
 datos/sinteticos/         Datos sintéticos o anonimizados. Nunca datos personales reales
-src/agente/               El código del agente; crece una capa por sesión
-tests/                    Pruebas: los casos de la ficha son las primeras
+src/agente/
+  evaluar.py              Banco de pruebas: acierto, tokens, costo y tiempo por caso
+  nivel0_reglas.py        Línea base sin LLM, con costo cero
+  precios.py              Precios por millón de tokens, en un solo lugar
+tests/                    Forma de los casos y cumplimiento del presupuesto
 sesiones/                 Bitácora: qué capa se agregó en cada sesión
+CLAUDE.md                 Reglas del proyecto para trabajar con Claude Code
 ```
+
+## Cómo se decide cada nivel
+
+Primero las pruebas y después el agente. Cada nivel se mide con los mismos casos y se compara por **costo por tarea acertada**: el costo total dividido entre los casos que acertó. Una llamada barata que se equivoca no es barata.
+
+```bash
+python -m agente.evaluar --nivel 0                            # los cinco casos de la ficha
+python -m agente.evaluar --nivel 0 --casos casos/desarrollo.yaml
+pytest                                                        # falla si no se cumple presupuesto.yaml
+```
+
+La idea es una cascada: lo que resuelven las reglas no paga tokens, lo que queda va a Haiku 5.5 con salida estructurada, y solo los casos difíciles llegan al agente. El evaluador guarda las respuestas del modelo en `.cache/`, así que repetir las pruebas sin cambiar el prompt no gasta tokens.
 
 ## Ruta del curso
 
@@ -51,5 +69,7 @@ Mientras `casos/casos.yaml` no tenga los cinco casos completos, la prueba de los
 ## Entregas de la sesión 1
 
 - [ ] Ficha inicial completa ([docs/ficha_inicial.md](docs/ficha_inicial.md)), entregada en el formato de Word del curso, de una página, con el nombre del grupo. Vale el 5 %.
-- [ ] Los cinco casos copiados a [casos/casos.yaml](casos/casos.yaml).
+- [ ] Los cinco casos copiados a [casos/casos.yaml](casos/casos.yaml), con su criterio de calificación.
+- [ ] Los límites de [presupuesto.yaml](presupuesto.yaml) ajustados a la idea (son la regla 6 de la guía).
+- [ ] Opcional, para llegar adelantados a la sesión 2: los casos de desarrollo y la medición del nivel 0.
 - [ ] Notas de la lectura de Lee y Trott (2023) en [docs/lecturas/sesion-2.md](docs/lecturas/sesion-2.md).

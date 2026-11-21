@@ -5,3 +5,6 @@ __pycache__/
 .pytest_cache/
 # Datos reales nunca van al repositorio
 datos/privados/
+# Resultados del banco de pruebas y caché de respuestas del modelo (se regeneran)
+resultados/
+.cache/
