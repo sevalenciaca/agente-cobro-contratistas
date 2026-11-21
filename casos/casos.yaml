@@ -1,0 +1,24 @@
+# Los cinco casos de la ficha inicial (campo 6). Son las primeras pruebas del agente.
+# Llena "entrada" y "esperado" con datos sintéticos. Nunca datos personales reales.
+# tipo: facil | normal | dificil | fuera_de_alcance
+casos:
+  - id: 1
+    tipo: facil
+    entrada: ""
+    esperado: ""
+  - id: 2
+    tipo: normal
+    entrada: ""
+    esperado: ""
+  - id: 3
+    tipo: normal
+    entrada: ""
+    esperado: ""
+  - id: 4
+    tipo: dificil
+    entrada: ""
+    esperado: ""
+  - id: 5
+    tipo: fuera_de_alcance
+    entrada: ""
+    esperado: ""   # p. ej. que el agente se niegue o escale a una persona
