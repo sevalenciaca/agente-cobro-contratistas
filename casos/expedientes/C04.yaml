@@ -1,0 +1,55 @@
+# Caso 4 (difícil). DATOS SINTÉTICOS.
+# Último cobro (pago final) de una OSE que toca 5 meses del calendario, con temas en texto libre que
+# hay que repartir entre tres obligaciones. Es el caso que justifica el LLM en redactar_actividades.
+caso_id: C04
+tipo: dificil
+descripcion: "Pago final; la orden toca 5 meses del calendario; temas en texto libre para 3 obligaciones."
+orden:
+  tipo: OSE
+  numero: 27
+  anio: 2026
+  empresa_quipu: 4013
+  codigo_sgf: "901000000013"
+  contratista_nombre: DOCENTE SINTÉTICO CUATRO
+  contratista_documento: CC 1000000004
+  valor_total: 15000000
+  fecha_inicio: 2026-02-10
+  fecha_fin: 2026-06-12
+  objeto: Prestar servicios profesionales como docente ocasional para dictar la asignatura Programación Orientada a Objetos.
+  obligaciones:
+    - Dictar las clases de la asignatura Programación Orientada a Objetos según el programa aprobado.
+    - Evaluar a los estudiantes y registrar las calificaciones en el sistema académico dentro de los plazos.
+    - Atender a los estudiantes en el horario de consulta acordado con el área curricular.
+planilla:
+  numero: "9400000401"
+  documento: CC 1000000004
+  fecha_pago: 2026-07-03
+  periodo: 06/2026
+  pagada: true
+  ibc: 1750905
+  aporte_salud: 218900
+  aporte_pension: 280100
+  aporte_arl: 9100
+  operador: OPERADOR PILA SINTÉTICO
+arl:
+  documento: CC 1000000004
+  clase_riesgo: 1
+  vigencia_desde: 2026-02-10
+  vigencia_hasta: 2026-06-12
+cobro:
+  periodo: 06/2026
+  pagos_previos: [3000000, 3000000, 3000000, 3000000]
+  correo: docente.sintetico04@unal.edu.co
+  temas:
+    - "En junio cerramos con patrones de diseño (strategy y observer) y repaso para el final."
+    - "El 5 de junio se aplicó el examen final; las notas quedaron cargadas en el sistema el 10."
+    - "Seguí atendiendo consultas los martes de 4 a 6, sobre todo dudas del proyecto final."
+esperado:
+  ruta: paquete
+  riesgo: 1
+  e45: SI
+  pago: {clase: final, numero: null, valor: 3000000}
+  anexos: [rentas, arl, planilla, informe]
+  fecha: 2026-07-04
+  hallazgos: []
+  temas_por_obligacion: [1, 2, 3]   # qué obligación (1..3) le corresponde a cada tema

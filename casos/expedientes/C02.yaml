@@ -1,0 +1,45 @@
+# Caso 2. DATOS SINTÉTICOS.
+caso_id: C02
+tipo: normal
+descripcion: "OSE de 25 días; sin riesgo ni ARL; pago único."
+orden:
+  tipo: OSE
+  numero: 31
+  anio: 2026
+  empresa_quipu: 4013
+  contratista_nombre: DOCENTE SINTÉTICO DOS
+  contratista_documento: CC 1000000002
+  valor_total: 2500000
+  fecha_inicio: 2026-05-04
+  fecha_fin: 2026-05-28
+  objeto: Prestar servicios como docente para dictar el curso intersemestral de Bases de Datos.
+  obligaciones:
+    - Dictar el curso intersemestral de Bases de Datos según el programa aprobado.
+    - Evaluar a los estudiantes y registrar las calificaciones en el sistema académico.
+planilla:
+  numero: "9400000201"
+  documento: CC 1000000002
+  fecha_pago: 2026-06-02
+  periodo: 05/2026
+  pagada: true
+  ibc: 1750905
+  aporte_salud: 218900
+  aporte_pension: 280100
+  aporte_arl: 0
+  operador: OPERADOR PILA SINTÉTICO
+cobro:
+  periodo: 05/2026
+  correo: docente.sintetico02@unal.edu.co
+  temas:
+    - Modelo entidad-relación
+    - Normalización hasta tercera forma normal
+    - Consultas SQL con JOIN y agregaciones
+    - Examen final del curso
+esperado:
+  ruta: paquete
+  riesgo: null
+  e45: SI
+  pago: {clase: unico, numero: null, valor: 2500000}
+  anexos: [rentas, planilla, informe]
+  fecha: 2026-06-03
+  hallazgos: []

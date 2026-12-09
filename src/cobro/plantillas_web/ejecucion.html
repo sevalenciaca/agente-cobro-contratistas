@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% macro pesos(v) %}${{ "{:,.0f}".format(v).replace(",", ".") }}{% endmacro %}
+{% block titulo %}{{ s.caso_id }} · {{ s.ruta }}{% endblock %}
+{% block cuerpo %}
+<div class="fila"><h1>{{ s.caso_id }} · {{ exp.orden.tipo }} {{ exp.orden.numero }}-{{ exp.orden.anio }} · {{ exp.cobro.periodo }}</h1>
+  <span class="chip {{ s.ruta }}">ruta: {{ s.ruta }}</span>
+  <span class="chip {{ s.estado }}">{{ s.estado }}</span></div>
+<p class="muted">{{ exp.orden.contratista_nombre }} · {{ exp.orden.contratista_documento }} · ejecución {{ hilo }}</p>
+
+{% if pausa %}
+<div class="tarjeta" style="border-color:var(--azul)">
+  {% if pausa.tipo == "paquete" %}
+  <h2 style="margin-top:0">Aprobar el envío a la supervisora</h2>
+  <p>Se enviará a <b>{{ pausa.para }}</b>: <a href="/archivo/{{ hilo }}/paquete/{{ pausa.pdf_1 }}" target="_blank">{{ pausa.pdf_1 }}</a>
+     ({{ pausa.contenido | join(" + ") }}) y <a href="/archivo/{{ hilo }}/paquete/{{ pausa.pdf_2 }}" target="_blank">{{ pausa.pdf_2 }}</a>.
+     Revise los PDF antes de aprobar.</p>
+  {% for a in pausa.alertas %}<p class="alerta">⚠ {{ a.codigo }} · {{ a.mensaje }}</p>{% endfor %}
+  <form method="post" action="/ejecucion/{{ hilo }}/decision">
+    {% if pausa.actividades %}
+    <h3>Actividades del informe (una por línea; edítelas y elija «Corregir y volver a armar»)</h3>
+    <input type="hidden" name="n_obligaciones" value="{{ obligaciones | length }}">
+    {% for o in obligaciones %}
+      <p class="dato" style="margin:10px 0 4px"><b>{{ loop.index }}. {{ o }}</b></p>
+      <textarea name="obl_{{ loop.index0 }}">{{ pausa.actividades[loop.index0] | join("\n") }}</textarea>
+    {% endfor %}
+    {% endif %}
+    <p><input type="text" name="motivo" placeholder="Nota o motivo (opcional; obligatorio si rechaza)"></p>
+    <div class="fila">
+      <button class="primario" name="accion" value="aprobar">Aprobar y enviar</button>
+      {% if pausa.actividades %}<button name="accion" value="editar">Corregir y volver a armar</button>{% endif %}
+      <button class="peligro" name="accion" value="rechazar">Rechazar</button>
+    </div>
+  </form>
+  {% else %}
+  <h2 style="margin-top:0">Aprobar la devolución al contratista</h2>
+  <p>Para: <b>{{ pausa.para }}</b></p>
+  <form method="post" action="/ejecucion/{{ hilo }}/decision">
+    <textarea name="borrador" style="min-height:260px">{{ pausa.borrador }}</textarea>
+    <div class="fila" style="margin-top:8px">
+      <button class="primario" name="accion" value="aprobar">Aprobar y enviar</button>
+      <button name="accion" value="editar">Enviar con mis cambios</button>
+      <button class="peligro" name="accion" value="descartar">Descartar</button>
+    </div>
+  </form>
+  {% endif %}
+</div>
+{% endif %}
+
+{% if s.resumen and s.resumen.respuesta %}<div class="tarjeta"><b>Respuesta:</b> {{ s.resumen.respuesta }}</div>{% endif %}
+
+<h2>Hallazgos de la validación cruzada</h2>
+{% if s.hallazgos %}
+<table><tr><th>Código</th><th>Severidad</th><th>Mensaje</th></tr>
+{% for h in s.hallazgos %}<tr><td>{{ h.codigo }}</td><td><span class="chip {{ h.severidad }}">{{ h.severidad }}</span></td><td>{{ h.mensaje }}</td></tr>{% endfor %}
+</table>
+{% else %}<p class="muted">Sin hallazgos: orden, planilla, certificado ARL y cobro coinciden.</p>{% endif %}
+
+<h2>Lo que calcularon las reglas</h2>
+<div class="rejilla">
+  <div class="tarjeta dato">Plazo<b>{{ calc.dias }} días · {{ calc.meses }} meses</b></div>
+  <div class="tarjeta dato">Riesgo ARL<b>{{ "Riesgo " ~ calc.riesgo if calc.riesgo else "Sin riesgo (≤ 30 días)" }}</b></div>
+  <div class="tarjeta dato">Pago<b>{{ pago.clase }}{% if pago.clase == "parcial" %} {{ pago.numero }}{% endif %} · {{ pesos(pago.valor) }}</b></div>
+  <div class="tarjeta dato">Fecha de los documentos<b>{{ calc.fecha.isoformat() }}</b></div>
+  <div class="tarjeta dato">Informe de actividades<b>{{ calc.informe }}</b></div>
+  <div class="tarjeta dato">Planilla del periodo (E45)<b>{{ calc.e45.strip() }}</b></div>
+</div>
+<table>
+  <tr><th>Aporte</th><th class="num">Esperado (formato de rentas)</th><th class="num">Planilla</th></tr>
+  <tr><td>IBC</td><td class="num">{{ pesos(aportes.ibc) }}</td><td class="num">{{ pesos(exp.planilla.ibc) }}</td></tr>
+  <tr><td>Salud</td><td class="num">{{ pesos(aportes.salud) }}</td><td class="num">{{ pesos(exp.planilla.aporte_salud) }}</td></tr>
+  <tr><td>Pensión{% if aportes.solidaridad %} + solidaridad{% endif %}</td><td class="num">{{ pesos(aportes.pension + aportes.solidaridad) }}</td><td class="num">{{ pesos(exp.planilla.aporte_pension) }}</td></tr>
+  <tr><td>ARL</td><td class="num">{{ pesos(aportes.arl) }}</td><td class="num">{{ pesos(exp.planilla.aporte_arl) }}</td></tr>
+</table>
+{% if calc.supuestos %}<p class="muted">Supuestos: {{ calc.supuestos | join(" · ") }}</p>{% endif %}
+
+<h2>Documentos</h2>
+<div class="rejilla">
+  <div class="tarjeta"><h3 style="margin-top:0">Entrada (sintética)</h3>
+    {% for f in entrada %}<div><a href="/archivo/{{ hilo }}/entrada/{{ f }}" target="_blank">{{ f }}</a></div>{% endfor %}</div>
+  {% if s.resumen and s.resumen.pdf_1 %}
+  <div class="tarjeta"><h3 style="margin-top:0">Para la supervisora</h3>
+    <div><a href="/archivo/{{ hilo }}/paquete/{{ s.resumen.pdf_1 }}" target="_blank">{{ s.resumen.pdf_1 }}</a> · {{ s.resumen.pdf_1_paginas }} págs.</div>
+    <div><a href="/archivo/{{ hilo }}/paquete/{{ s.resumen.pdf_2 }}" target="_blank">{{ s.resumen.pdf_2 }}</a></div>
+    <p class="muted" style="margin:6px 0 0">Firmas pendientes: {% for k, v in s.resumen.firmas_pendientes.items() %}{{ k }}: {{ v }}{% if not loop.last %} · {% endif %}{% endfor %}</p></div>
+  <div class="tarjeta"><h3 style="margin-top:0">Editables</h3>
+    <div><a href="/archivo/{{ hilo }}/editables/rentas.xlsx">rentas.xlsx</a></div>
+    <div><a href="/archivo/{{ hilo }}/editables/constancia.docx">constancia.docx</a></div>
+    {% if "informe" in s.resumen.pdf_1_contenido %}<div><a href="/archivo/{{ hilo }}/editables/informe.docx">informe.docx</a></div>{% endif %}</div>
+  {% endif %}
+</div>
+
+{% if s.registro_llm %}
+<h2>Redacción de actividades</h2>
+<p>Fuente: <b>{{ s.registro_llm.fuente }}</b> · modo {{ s.registro_llm.modo }} · costo US$ {{ "%.6f" | format(s.registro_llm.costo_usd or 0) }}
+  {% if s.registro_llm.tokens_entrada %} · {{ s.registro_llm.tokens_entrada }} tokens de entrada, {{ s.registro_llm.tokens_salida }} de salida{% endif %}
+  {% if s.registro_llm.nota %}<br><span class="muted">{{ s.registro_llm.nota }}</span>{% endif %}</p>
+{% endif %}
+
+<h2>Traza del agente</h2>
+<ol class="traza">
+{% for p in s.traza %}<li><code>{{ p.hora[11:] }}</code> <b>{{ p.nodo }}</b>
+  <span class="muted">{% for k, v in p.items() if k not in ("nodo", "hora") %}{{ k }}={{ v }} {% endfor %}</span></li>{% endfor %}
+</ol>
+
+{% if esperado %}
+<h2>Resultado esperado del caso</h2>
+<pre>{{ esperado }}</pre>
+{% endif %}
+<p><a href="/">← Volver a los expedientes</a></p>
+{% endblock %}

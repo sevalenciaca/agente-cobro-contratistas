@@ -1,0 +1,50 @@
+# Caso 3. DATOS SINTÉTICOS.
+caso_id: C03
+tipo: normal
+descripcion: "Planilla de 04/2026 para un cobro de 05/2026; alerta de periodos y E45 en NO."
+orden:
+  tipo: OSE
+  numero: 24
+  anio: 2026
+  empresa_quipu: 4013
+  contratista_nombre: DOCENTE SINTÉTICO TRES
+  contratista_documento: CC 1000000003
+  valor_total: 12000000
+  fecha_inicio: 2026-02-02
+  fecha_fin: 2026-05-29
+  objeto: Prestar servicios profesionales como docente ocasional para dictar la asignatura Sistemas Operativos.
+  obligaciones:
+    - Dictar las clases de la asignatura Sistemas Operativos según el programa aprobado.
+    - Evaluar a los estudiantes y registrar las calificaciones en el sistema académico.
+planilla:
+  numero: "9400000301"
+  documento: CC 1000000003
+  fecha_pago: 2026-05-05
+  periodo: 04/2026
+  pagada: true
+  ibc: 1750905
+  aporte_salud: 218900
+  aporte_pension: 280100
+  aporte_arl: 9100
+  operador: OPERADOR PILA SINTÉTICO
+arl:
+  documento: CC 1000000003
+  clase_riesgo: 1
+  vigencia_desde: 2026-02-02
+  vigencia_hasta: 2026-05-29
+cobro:
+  periodo: 05/2026
+  pagos_previos: [3000000, 3000000, 3000000]
+  correo: docente.sintetico03@unal.edu.co
+  temas:
+    - Memoria virtual y paginación
+    - Sistemas de archivos
+    - Examen final
+esperado:
+  ruta: paquete
+  riesgo: 1
+  e45: "NO"
+  pago: {clase: final, numero: null, valor: 3000000}
+  anexos: [rentas, arl, planilla, informe]
+  fecha: 2026-05-30
+  hallazgos: [V04]

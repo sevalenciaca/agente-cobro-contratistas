@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block cuerpo %}
+<h1>Expedientes de prueba</h1>
+<p class="muted">Cada expediente trae una orden contractual, una planilla PILA, un certificado ARL y lo que pide el contratista.
+El agente valida los documentos entre sí, calcula los aportes, llena los tres formatos oficiales y arma los dos PDF
+para la supervisora ({{ supervisor.correo }}). Modo del LLM: <code>{{ modo_llm }}</code>.</p>
+
+<table>
+  <tr><th>Caso</th><th>Orden</th><th>Periodo</th><th>Qué prueba</th><th></th></tr>
+  {% for c in casos %}
+  <tr>
+    <td><b>{{ c.id }}</b><br><span class="muted">{{ c.tipo }}</span></td>
+    <td>{{ c.orden }}</td><td>{{ c.periodo }}</td><td>{{ c.descripcion }}</td>
+    <td><form method="post" action="/procesar/{{ c.id }}"><button class="primario">Procesar</button></form></td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% if recientes %}
+<h2>Ejecuciones recientes</h2>
+<table>
+  <tr><th>Ejecución</th><th>Caso</th><th>Ruta</th><th>Estado</th></tr>
+  {% for r in recientes %}
+  <tr><td><a href="/ejecucion/{{ r.hilo }}">{{ r.hilo }}</a></td><td>{{ r.caso }}</td>
+      <td><span class="chip {{ r.ruta }}">{{ r.ruta }}</span></td><td><span class="chip {{ r.estado }}">{{ r.estado or "—" }}</span></td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

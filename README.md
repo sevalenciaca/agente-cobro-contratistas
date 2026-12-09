@@ -1,4 +1,61 @@
-# Proyecto agéntico
+# Paquete de cobro de contratistas
+
+Proyecto del curso **Agentes de IA (aplicado)** · Especialización en Inteligencia Artificial · UNAL Manizales.
+
+El agente arma, para el cobro mensual de un contratista (OSE u OPS), los **dos PDF que se le envían a la supervisora**:
+
+1. **El paquete:** formato de rentas + certificado ARL (solo si es Riesgo 1) + planilla + informe de ejecución de actividades (si aplica).
+2. **La constancia de cumplimiento contractual.**
+
+Valida antes de armar: planilla pagada, documento, periodo, aportes frente a la base que calcula rentas, certificado ARL y fechas. Si algo no cuadra, no arma nada y deja un **borrador de devolución** para el contratista. Nunca firma ni envía a cuentas por pagar.
+
+**Demo:** https://agentes-ai.sevalenciaca.site (con usuario y contraseña; solo expedientes sintéticos).
+
+## Cómo funciona
+
+```
+validar ──┬─ rechazo  → responder_rechazo
+          ├─ devolver → redactar_devolucion → ⏸ aprobación humana → enviar_devolucion | descartar
+          └─ paquete  → redactar_actividades (Haiku 5.5 o reglas) → armar_documentos → ⏸ aprobación humana
+                                                    ▲                                     │ aprobar → enviar_supervisora
+                                                    └─────────────── editar ──────────────┤ rechazar → descartar
+```
+
+- **Reglas (nivel 0, costo cero):** riesgo según plazo, meses, aportes, E45, tipo de pago, fechas y anexos. Replican el Excel oficial y se verifican con un **doble cálculo** (LibreOffice recalcula rentas y se compara con Python).
+- **LLM (Claude Haiku 5.5, `src/cobro/llm.py`):** reparte los temas del contratista entre las obligaciones y los redacta como actividades. Salida estructurada, `effort: low`, respuestas grabadas para no repetir gasto. Sin clave o si falla, sigue con las reglas.
+- **Grafo (LangGraph, `src/cobro/grafo.py`):** pausa con `interrupt` antes de cualquier envío; estado en SQLite, así que la aprobación puede llegar después.
+- **Seguridad:** la única acción hacia afuera es enviar, solo con aprobación, a la supervisora configurada en `config/dependencia.yaml` (nunca a una dirección del expediente ni del modelo). Los envíos son simulados (`datos/bandeja_salida/`). Datos sintéticos (Ley 1581).
+
+## Cómo correrlo (solo hace falta Docker)
+
+```bash
+make build      # imagen con Python 3.13, LibreOffice y las versiones del curso
+make test       # reglas, grafo, LLM (sin gastar tokens), web e integración con LibreOffice
+make paquetes   # arma los 13 casos sintéticos en salida/<caso>/
+make web        # interfaz en http://127.0.0.1:8000 (APP_USER y APP_PASSWORD en .env)
+```
+
+Despliegue en el VPS: `despliegue/desplegar.sh` (ver `docs/despliegue.md`).
+
+## Estado
+
+| Pieza | Estado |
+|---|---|
+| Reglas nivel 0 (`reglas.py`) con las respuestas del doliente (`docs/proceso.md`) | ✅ |
+| Validación cruzada (`validar.py`): V01–V19 y fuera de alcance | ✅ |
+| Rentas por XML (conserva protección y listas) + doble cálculo con LibreOffice | ✅ |
+| Constancia e informe (Word) + PDF + los dos PDF para la supervisora | ✅ |
+| Grafo LangGraph con aprobación humana (aprobar, corregir actividades, rechazar) | ✅ |
+| Interfaz web (FastAPI) y despliegue en VPS con HTTPS | ✅ |
+| Redacción de actividades con Haiku 5.5 | ✅ código y pruebas · ⏳ falta clave de Anthropic aprobada por el grupo |
+| Extracción con Haiku 5.5 desde los PDF (orden, planilla, ARL) | ⏳ siguiente capa |
+| 13 expedientes sintéticos (5 de la ficha + 8 de desarrollo) | ✅ |
+
+Documentación: `docs/proceso.md` (el proceso y las reglas confirmadas), `docs/plan_por_capas.md` (plan y pitch), `docs/prompt_maestro.md`, `docs/formatos/rentas.md`.
+
+---
+
+## Plantilla original del curso
 
 Plantilla del proyecto del curso **Agentes de IA (aplicado)** · Especialización en Inteligencia Artificial · UNAL Manizales.
 

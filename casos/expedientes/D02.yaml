@@ -1,0 +1,44 @@
+# Caso de desarrollo D02. DATOS SINTÉTICOS.
+caso_id: D02
+tipo: desarrollo
+descripcion: "Orden de 4 meses (Riesgo 1) sin certificado de ARL. Se devuelve."
+orden:
+  tipo: OSE
+  numero: 23
+  anio: 2026
+  empresa_quipu: 4013
+  contratista_nombre: DOCENTE SINTÉTICO UNO
+  contratista_documento: CC 1000000001
+  valor_total: 12000000
+  fecha_inicio: 2026-02-02
+  fecha_fin: 2026-05-29
+  objeto: Prestar servicios profesionales como docente ocasional para dictar la asignatura Estructuras de Datos del programa de Ingeniería de Sistemas y Computación en el periodo 2026-1.
+  obligaciones:
+    - Dictar las clases de la asignatura Estructuras de Datos según el programa aprobado por el Comité Asesor.
+    - Evaluar a los estudiantes y registrar las calificaciones en el sistema académico dentro de los plazos.
+    - Atender a los estudiantes en el horario de consulta acordado con el área curricular.
+planilla:
+  numero: "9400000101"
+  documento: CC 1000000001
+  fecha_pago: 2026-04-03
+  periodo: 03/2026
+  pagada: true
+  ibc: 1750905
+  aporte_salud: 218900
+  aporte_pension: 280100
+  aporte_arl: 9100
+  operador: OPERADOR PILA SINTÉTICO
+cobro:
+  periodo: 03/2026
+  valor_solicitado: 3000000
+  pagos_previos: [3000000]
+  correo: docente.sintetico01@unal.edu.co
+  temas:
+    - Listas enlazadas simples y dobles
+    - Pilas y colas con arreglos y nodos
+    - Primer parcial y retroalimentación de notas
+    - Horario de consulta los miércoles de 2 a 4 p. m.
+esperado:
+  ruta: devolver
+  riesgo: 1
+  hallazgos: [V09]

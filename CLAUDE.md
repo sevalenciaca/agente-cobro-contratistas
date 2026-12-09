@@ -8,3 +8,13 @@ Proyecto del curso Agentes de IA (aplicado), UNAL Manizales. Pila: LangChain y L
 - La métrica del proyecto es el costo por tarea acertada, no el costo por llamada. Los límites están en `presupuesto.yaml`, y `pytest` falla si no se cumplen.
 - Ahorro de tokens: el prefijo estable (instrucciones, ejemplos, herramientas) va primero para que se cachee; salida estructurada; `effort: low` explícito; la Batch API para correr el conjunto completo de casos. Los precios se cambian solo en `src/agente/precios.py`.
 - No se hacen llamadas pagadas a la API sin que el grupo lo apruebe.
+
+## El agente de cobro (`src/cobro/`)
+
+- Todo corre en Docker (`make test`, `make paquetes`, `make web`): no se instala nada en el computador.
+- Mapa: `reglas.py` (nivel 0) · `validar.py` (V01–V19) · `formatos/` (rentas por XML, constancia e informe con python-docx) · `paquete.py` (los dos PDF) · `llm.py` (Haiku 5.5) · `grafo.py` (LangGraph con `interrupt`) · `web.py` (FastAPI).
+- El proceso y las reglas confirmadas por el doliente están en `docs/proceso.md`. Una regla nueva entra con su prueba en `tests/test_reglas.py` y, si cambia un documento, en `tests/test_paquete.py`.
+- Rentas se llena editando el XML de las celdas desbloqueadas: openpyxl borra la protección y las listas. E45 lleva espacios (`"  SI  "`).
+- La única acción hacia afuera es enviar, y solo después de la aprobación humana del grafo. El destinatario sale de `config/dependencia.yaml`, nunca del expediente ni del modelo.
+- Los documentos reales que compartió el doliente quedan fuera del repositorio y del servidor. Las personas se nombran por su rol (la supervisora, el contratista).
+- VPS: `despliegue/desplegar.sh` instala el sitio en el nginx compartido como archivo de `conf.d` y valida con `nginx -t` antes de recargar. No se edita el `nginx.conf` de los otros proyectos del servidor.

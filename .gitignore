@@ -8,3 +8,10 @@ datos/privados/
 # Resultados del banco de pruebas y caché de respuestas del modelo (se regeneran)
 resultados/
 .cache/
+# Paquetes generados y expedientes sintéticos en PDF (se regeneran)
+salida/
+datos/generados/
+# Estado del agente en ejecución (checkpoints, ejecuciones y envíos simulados)
+datos/checkpoints.sqlite*
+datos/ejecuciones/
+datos/bandeja_salida/

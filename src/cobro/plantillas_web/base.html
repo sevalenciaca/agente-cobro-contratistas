@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{% block titulo %}Agente de cobro de contratistas{% endblock %}</title>
+<style>
+  :root { --tinta:#1d2430; --suave:#5b6577; --linea:#dfe3ea; --fondo:#f6f7f9; --verde:#1f7a4d; --ambar:#9a6400;
+          --rojo:#b3261e; --azul:#1f5fa8; --tarjeta:#fff; }
+  * { box-sizing:border-box }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--tinta); background:var(--fondo) }
+  header { background:var(--tinta); color:#fff; padding:14px 24px; display:flex; gap:16px; align-items:baseline; flex-wrap:wrap }
+  header a { color:#fff; text-decoration:none; font-weight:600 }
+  header small { color:#c8cfdb }
+  .aviso { background:#fff4d6; border-bottom:1px solid #f0d58a; padding:8px 24px; font-size:13px }
+  main { max-width:1100px; margin:0 auto; padding:24px }
+  h1 { font-size:22px; margin:0 0 4px } h2 { font-size:17px; margin:28px 0 10px } h3 { font-size:15px; margin:16px 0 6px }
+  .tarjeta { background:var(--tarjeta); border:1px solid var(--linea); border-radius:8px; padding:16px 18px; margin-bottom:14px }
+  table { width:100%; border-collapse:collapse; background:var(--tarjeta) }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--linea); vertical-align:top }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:.03em; color:var(--suave); font-weight:600 }
+  td.num { text-align:right; font-variant-numeric:tabular-nums }
+  .chip { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid currentColor }
+  .paquete, .enviado, .alerta-ok { color:var(--verde) } .devolver, .devuelto { color:var(--ambar) }
+  .rechazo, .rechazado, .descartado { color:var(--rojo) } .esperando_aprobacion { color:var(--azul) }
+  .alerta { color:var(--ambar) }
+  .rejilla { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px }
+  .dato { font-size:13px; color:var(--suave) } .dato b { display:block; color:var(--tinta); font-size:15px }
+  button { font:inherit; padding:7px 14px; border-radius:6px; border:1px solid var(--linea); background:#fff; cursor:pointer }
+  button.primario { background:var(--verde); border-color:var(--verde); color:#fff; font-weight:600 }
+  button.peligro { color:var(--rojo); border-color:var(--rojo) }
+  textarea, input[type=text] { width:100%; font:inherit; padding:8px; border:1px solid var(--linea); border-radius:6px }
+  textarea { min-height:90px }
+  ol.traza { padding-left:20px; margin:0 } ol.traza li { margin:2px 0 } code { font-size:13px }
+  a { color:var(--azul) } .muted { color:var(--suave) } .fila { display:flex; gap:8px; flex-wrap:wrap; align-items:center }
+  pre { white-space:pre-wrap; background:var(--fondo); padding:12px; border-radius:6px; margin:0 }
+</style>
+</head>
+<body>
+<header><a href="/">Agente de cobro de contratistas</a><small>Curso Agentes de IA · UNAL Manizales · LangGraph + Claude Haiku 5.5</small></header>
+<div class="aviso">Datos sintéticos: ninguna persona, orden o planilla es real. Los envíos son simulados y nada sale sin aprobación humana.</div>
+<main>{% block cuerpo %}{% endblock %}</main>
+</body>
+</html>

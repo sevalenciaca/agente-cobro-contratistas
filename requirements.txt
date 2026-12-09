@@ -1,0 +1,23 @@
+# Versiones del curso (Anexo G.1, plantilla de la capa 3).
+langchain==1.5.0
+langchain-core==1.8.0
+langgraph==1.2.22
+langchain-anthropic==1.7.10
+langchain-google-genai==4.5.0
+pandas==3.1.1
+python-dotenv==1.2.4
+pydantic==2.14.4
+
+# Propias del proyecto.
+langgraph-checkpoint-sqlite==3.1.3  # pausa para aprobación humana que sobrevive a reinicios
+pypdf==7.3.1                  # unir los PDF del paquete
+pdfplumber==0.11.11           # leer el texto de la orden, la planilla y el certificado ARL
+python-docx==1.2.0            # llenar la constancia y el informe
+lxml==6.2.1
+reportlab==5.1.3              # generar los expedientes sintéticos en PDF
+pyyaml==6.0.4
+pytest==9.2.0
+fastapi==0.166.0              # interfaz web (VPS)
+uvicorn==0.56.0
+jinja2==3.1.6
+python-multipart==0.0.34

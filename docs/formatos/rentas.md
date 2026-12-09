@@ -23,7 +23,7 @@ Solo se llenan las celdas azul claro. El resto lo calcula el propio Excel.
 | E23 | Número de orden contractual | Contrato del docente | Solo el número |
 | F23 | Valor total antes de IVA | Contrato del docente | Número > 0 |
 | G23, H23 | Fechas de inicio y de terminación | Contrato del docente | dd/mm/aaaa, desde 2022 |
-| I23 | Clase de riesgos laborales | Regla del departamento | **Plazo mayor a 30 días: Riesgo 1 (con aporte ARL). 30 días o menos: sin riesgo y sin ARL** (celda vacía; por confirmar) |
+| I23 | Clase de riesgos laborales | Regla del departamento | **Plazo mayor a 30 días: Riesgo 1 (con aporte ARL y certificado ARL en el paquete). 30 días o menos: sin riesgo, sin ARL y sin certificado** (celda vacía; por confirmar) |
 | C37–C39, E37–E39 | Soportes de deducciones | Contratista | SI/NO. Por defecto NO. Solo aplica si el ingreso mensualizado supera 95 UVT |
 | D36 | Contrato al que se aplican las deducciones | Contratista | Obligatorio si pide deducciones; si falta, el cobro se devuelve |
 | C41 | Periodo de solicitud de pago | Paquete | mm/aaaa |
@@ -51,3 +51,14 @@ Al final se exporta a PDF **solo la hoja «Certificación Mensual»**.
 ## Nota para la implementación
 
 Llenar el archivo con `openpyxl` borra las validaciones de lista del Excel (el aviso «Data Validation extension is not supported»). Para no dañar la plantilla, hay que escribir las celdas editando el XML del `.xlsx` o con LibreOffice, y luego verificar que las listas desplegables siguen en el archivo.
+
+## Hallazgos al abrir el Excel por dentro (9 de diciembre de 2026)
+
+- **E45 no vale «SI»: vale `"  SI  "` (dos espacios a cada lado).** La lista sale de `Datos!K2:K3` y la fórmula `I52` compara contra ese texto exacto. Con «SI» a secas, la base de retención sale mal sin ningún aviso.
+- **C41 y C42 son fechas** (validación ≥ 01/01/2022, formato `mmmm/yyyy`), no texto «05/2026». I17 debe ser posterior al 01/01/2026.
+- **Hojas protegidas con contraseña** y estructura del libro bloqueada: se escribe solo en las celdas desbloqueadas, editando el XML (`src/cobro/formatos/rentas.py`). Así se conservan las listas, las validaciones y la protección.
+- **La ARL (`Datos!J16`) es una fórmula matricial** que lee las filas 24-27 aunque estén vacías. Excel la calcula bien; **LibreOffice da 0**. El agente hace un doble cálculo: LibreOffice recalcula, se compara con las reglas en Python (salud, pensión, solidaridad deben coincidir o se detiene) y la ARL se toma de las reglas.
+- **Piso de 1 salario mínimo:** con los valores usuales de un contrato docente, los aportes esperados son salud $218.900, pensión $280.100 y ARL $9.100 (Riesgo 1).
+- **Conteo de meses:** cuenta meses del calendario tocados (una orden del 10/02 al 12/06 son 5 meses), no la duración.
+- Detalles menores del archivo oficial: el nombre definido `Pensionado` apunta a G18 (el rótulo) y no a I18; `Datos!G12:G15` miran I20:I23 en vez de I18. No afectan el total, porque `G16` vuelve a mirar I18.
+- **Celda I23:** el riesgo se escribe «Riesgo 1»; sin riesgo, la celda queda vacía (por confirmar).

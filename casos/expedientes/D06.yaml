@@ -1,0 +1,53 @@
+# Caso de desarrollo D06. DATOS SINTÉTICOS.
+caso_id: D06
+tipo: desarrollo
+descripcion: "Contratista pensionado: no aporta a pensión."
+orden:
+  tipo: OSE
+  numero: 23
+  anio: 2026
+  empresa_quipu: 4013
+  contratista_nombre: DOCENTE SINTÉTICO UNO
+  contratista_documento: CC 1000000001
+  valor_total: 12000000
+  fecha_inicio: 2026-02-02
+  fecha_fin: 2026-05-29
+  objeto: Prestar servicios profesionales como docente ocasional para dictar la asignatura Estructuras de Datos del programa de Ingeniería de Sistemas y Computación en el periodo 2026-1.
+  obligaciones:
+    - Dictar las clases de la asignatura Estructuras de Datos según el programa aprobado por el Comité Asesor.
+    - Evaluar a los estudiantes y registrar las calificaciones en el sistema académico dentro de los plazos.
+    - Atender a los estudiantes en el horario de consulta acordado con el área curricular.
+planilla:
+  numero: "9400000101"
+  documento: CC 1000000001
+  fecha_pago: 2026-04-03
+  periodo: 03/2026
+  pagada: true
+  ibc: 1750905
+  aporte_salud: 218900
+  aporte_pension: 0
+  aporte_arl: 9100
+  operador: OPERADOR PILA SINTÉTICO
+arl:
+  documento: CC 1000000001
+  clase_riesgo: 1
+  vigencia_desde: 2026-02-02
+  vigencia_hasta: 2026-05-29
+cobro:
+  periodo: 03/2026
+  valor_solicitado: 3000000
+  pagos_previos: [3000000]
+  correo: docente.sintetico01@unal.edu.co
+  pensionado: true
+  temas:
+    - Listas enlazadas simples y dobles
+    - Pilas y colas con arreglos y nodos
+    - Primer parcial y retroalimentación de notas
+    - Horario de consulta los miércoles de 2 a 4 p. m.
+esperado:
+  ruta: paquete
+  riesgo: 1
+  e45: SI
+  pago: {clase: parcial, numero: 2, valor: 3000000}
+  anexos: [rentas, arl, planilla]
+  hallazgos: []

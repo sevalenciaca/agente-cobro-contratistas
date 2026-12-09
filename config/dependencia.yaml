@@ -1,0 +1,12 @@
+# Datos fijos de la dependencia que expide la constancia.
+# DATOS SINTÉTICOS para el curso. En el VPS se reemplaza este archivo con un volumen; nunca se suben al
+# repositorio datos reales de la supervisora (Ley 1581 de 2012).
+sede: SEDE MANIZALES
+dependencia: DEPARTAMENTO DE INFORMÁTICA Y COMPUTACIÓN
+ciudad: Manizales
+satisfaccion: Excelente   # Excelente | Bueno | Aceptable (por defecto, según el dueño del proceso)
+supervisor:
+  nombre: SUPERVISORA SINTÉTICA DE PRUEBA
+  documento: CC 1000000900
+  correo: supervision.sintetica@unal.edu.co
+  telefono: "000 000 0000"

@@ -1,0 +1,32 @@
+# Desarrollo:  docker compose run --rm dev pytest -q
+# VPS:         docker compose --profile prod up -d --build
+services:
+  dev:
+    build:
+      context: .
+      target: dev
+    image: cobro-agente:dev
+    working_dir: /app
+    volumes:
+      - .:/app
+    env_file:
+      - path: .env
+        required: false
+
+  app:
+    profiles: ["prod"]
+    build:
+      context: .
+      target: prod
+    image: cobro-agente:prod
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - datos:/app/datos   # expedientes, paquetes generados y checkpoints
+    ports:
+      - "127.0.0.1:8000:8000"   # detrás de Caddy/Nginx con HTTPS en el VPS
+
+volumes:
+  datos:

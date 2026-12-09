@@ -1,0 +1,16 @@
+# Despliegue en el VPS grafitel, detrás del nginx compartido (gop-nginx) en la red grafitel-shared-network.
+#   docker compose -f compose.yaml -f compose.grafitel.yaml --profile prod up -d --build
+# No publica puertos: nginx llega al contenedor por su nombre (agentes-ai-app:8000).
+services:
+  app:
+    container_name: agentes-ai-app
+    ports: !reset []
+    networks: [compartida]
+    deploy:
+      resources:
+        limits: { cpus: "2", memory: 2g }
+
+networks:
+  compartida:
+    name: grafitel-shared-network
+    external: true

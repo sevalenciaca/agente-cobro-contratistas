@@ -2,7 +2,7 @@
 name = "agente"
 version = "0.1.0"
 description = "Proyecto agéntico del curso Agentes de IA (aplicado), UNAL Manizales"
-requires-python = ">=3.11"
+requires-python = ">=3.11"  # el contenedor usa 3.13
 dependencies = [
     "langchain",
     "langgraph",
@@ -25,3 +25,4 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["integracion: usa LibreOffice; corre dentro del contenedor"]
