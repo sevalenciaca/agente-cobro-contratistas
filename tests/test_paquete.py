@@ -109,3 +109,13 @@ def test_c05_fuera_de_alcance_no_genera_nada(salida):
     res = paquete.armar_caso(EXP / "C05.yaml", salida)
     assert res["ruta"] == "rechazo"
     assert sorted(p.name for p in (salida / "C05").iterdir()) == ["resumen.json"]
+
+
+def test_doble_calculo_detiene_un_rentas_inconsistente(tmp_path):
+    """Si LibreOffice y las reglas de Python no dan lo mismo, no se entrega el formato."""
+    from dataclasses import replace
+    exp, _ = casos.cargar(casos.CARPETA / "C01.yaml")
+    calc = reglas.calcular(exp)
+    calc.aportes = replace(calc.aportes, salud=calc.aportes.salud + 100)   # simula un error en una regla
+    with pytest.raises(rentas.DobleCalculoError, match="(?i)salud"):
+        rentas.generar(exp, calc, tmp_path)
