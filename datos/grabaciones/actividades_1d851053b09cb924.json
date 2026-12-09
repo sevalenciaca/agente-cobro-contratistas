@@ -1,0 +1,28 @@
+{
+  "prompt": "<obligaciones>\n1. Dictar las clases de la asignatura Sistemas Operativos según el programa aprobado.\n2. Evaluar a los estudiantes y registrar las calificaciones en el sistema académico.\n</obligaciones>\n<temas>\n1. Memoria virtual y paginación\n2. Sistemas de archivos\n3. Examen final\n</temas>",
+  "salida": {
+    "actividades": [
+      {
+        "tema": 1,
+        "obligacion": 1,
+        "actividad": "Se desarrolló el tema de memoria virtual y paginación en las clases de la asignatura Sistemas Operativos."
+      },
+      {
+        "tema": 2,
+        "obligacion": 1,
+        "actividad": "Se desarrolló el tema de sistemas de archivos en las clases de la asignatura Sistemas Operativos."
+      },
+      {
+        "tema": 3,
+        "obligacion": 2,
+        "actividad": "Se aplicó el examen final a los estudiantes y se registraron sus calificaciones en el sistema académico."
+      }
+    ]
+  },
+  "meta": {
+    "tokens_entrada": 991,
+    "tokens_salida": 194,
+    "latencia_s": 1.831,
+    "costo_usd": 0.00019610000000000002
+  }
+}

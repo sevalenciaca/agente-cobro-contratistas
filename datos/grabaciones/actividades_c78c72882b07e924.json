@@ -1,0 +1,33 @@
+{
+  "prompt": "<obligaciones>\n1. Dictar el curso intersemestral de Bases de Datos según el programa aprobado.\n2. Evaluar a los estudiantes y registrar las calificaciones en el sistema académico.\n</obligaciones>\n<temas>\n1. Modelo entidad-relación\n2. Normalización hasta tercera forma normal\n3. Consultas SQL con JOIN y agregaciones\n4. Examen final del curso\n</temas>",
+  "salida": {
+    "actividades": [
+      {
+        "tema": 1,
+        "obligacion": 1,
+        "actividad": "Se desarrolló el tema del modelo entidad-relación en el curso intersemestral de Bases de Datos."
+      },
+      {
+        "tema": 2,
+        "obligacion": 1,
+        "actividad": "Se desarrolló el tema de normalización hasta tercera forma normal en el curso intersemestral de Bases de Datos."
+      },
+      {
+        "tema": 3,
+        "obligacion": 1,
+        "actividad": "Se desarrolló el tema de consultas SQL con JOIN y agregaciones en el curso intersemestral de Bases de Datos."
+      },
+      {
+        "tema": 4,
+        "obligacion": 2,
+        "actividad": "Se realizó el examen final del curso y se evaluó a los estudiantes."
+      }
+    ]
+  },
+  "meta": {
+    "tokens_entrada": 1017,
+    "tokens_salida": 251,
+    "latencia_s": 3.067,
+    "costo_usd": 0.0002272
+  }
+}

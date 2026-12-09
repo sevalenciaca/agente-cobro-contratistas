@@ -1,0 +1,18 @@
+{
+  "prompt": "<obligaciones>\n1. Dictar las clases de la asignatura Redes de Computadores según el programa aprobado.\n</obligaciones>\n<temas>\n1. Modelo OSI y TCP/IP\n</temas>",
+  "salida": {
+    "actividades": [
+      {
+        "tema": 1,
+        "obligacion": 1,
+        "actividad": "Se desarrolló el tema del modelo OSI y TCP/IP en las clases de la asignatura Redes de Computadores."
+      }
+    ]
+  },
+  "meta": {
+    "tokens_entrada": 941,
+    "tokens_salida": 76,
+    "latencia_s": 0.93,
+    "costo_usd": 0.0001321
+  }
+}

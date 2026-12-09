@@ -1,0 +1,28 @@
+{
+  "prompt": "<obligaciones>\n1. Dictar las clases de la asignatura Programación Orientada a Objetos según el programa aprobado.\n2. Evaluar a los estudiantes y registrar las calificaciones en el sistema académico dentro de los plazos.\n3. Atender a los estudiantes en el horario de consulta acordado con el área curricular.\n</obligaciones>\n<temas>\n1. En junio cerramos con patrones de diseño (strategy y observer) y repaso para el final.\n2. El 5 de junio se aplicó el examen final; las notas quedaron cargadas en el sistema el 10.\n3. Seguí atendiendo consultas los martes de 4 a 6, sobre todo dudas del proyecto final.\n</temas>",
+  "salida": {
+    "actividades": [
+      {
+        "tema": 1,
+        "obligacion": 1,
+        "actividad": "Se desarrollaron los temas de patrones de diseño (strategy y observer) y el repaso para el examen final de la asignatura Programación Orientada a Objetos."
+      },
+      {
+        "tema": 2,
+        "obligacion": 2,
+        "actividad": "Se aplicó el examen final el 5 de junio y se registraron las calificaciones en el sistema académico el 10 de junio."
+      },
+      {
+        "tema": 3,
+        "obligacion": 3,
+        "actividad": "Se atendieron consultas de los estudiantes los martes de 4 a 6, principalmente sobre dudas del proyecto final."
+      }
+    ]
+  },
+  "meta": {
+    "tokens_entrada": 1115,
+    "tokens_salida": 220,
+    "latencia_s": 2.73,
+    "costo_usd": 0.0002215
+  }
+}

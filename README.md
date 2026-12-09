@@ -47,7 +47,7 @@ Despliegue en el VPS: `despliegue/desplegar.sh` (ver `docs/despliegue.md`).
 | Constancia e informe (Word) + PDF + los dos PDF para la supervisora | ✅ |
 | Grafo LangGraph con aprobación humana (aprobar, corregir actividades, rechazar) | ✅ |
 | Interfaz web (FastAPI) y despliegue en VPS con HTTPS | ✅ |
-| Redacción de actividades con Haiku 5.5 | ✅ código y pruebas · ⏳ falta clave de Anthropic aprobada por el grupo |
+| Redacción de actividades con Haiku 5.5 | ✅ en vivo: ~1.100 tokens de entrada, ~220 de salida, US$ 0,0002 y 1–3 s por paquete; asigna igual que las reglas en los 13 casos y además redacta |
 | Extracción con Haiku 5.5 desde los PDF (orden, planilla, ARL) | ⏳ siguiente capa |
 | 13 expedientes sintéticos (5 de la ficha + 8 de desarrollo) | ✅ |
 
