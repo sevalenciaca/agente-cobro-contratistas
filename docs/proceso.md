@@ -33,9 +33,9 @@ Firman personas: el contratista firma rentas (no lo firma si el cobro va por la 
 
 | | Pregunta | Respuesta | Cómo quedó en el agente |
 |---|---|---|---|
-| A | ¿Qué fecha llevan los documentos? | Lo importante es que la constancia sea posterior a la fecha de pago de la planilla, y ambas fechas posteriores a la terminación del contrato, no durante su curso | `reglas.fecha_documentos`: el día siguiente al mayor entre el pago de la planilla y el fin del periodo cobrado. En un pago parcial se interpreta «terminación» como el fin del periodo que se cobra (supuesto que el agente deja escrito en cada paquete). V13 y V16 lo validan |
+| A | ¿Qué fecha llevan los documentos? | Lo importante es que la constancia sea posterior a la fecha de pago de la planilla, y ambas fechas posteriores a la terminación del contrato, no durante su curso | `reglas.fecha_documentos`: el día siguiente al mayor entre el pago de la planilla y el fin del periodo cobrado. En un pago parcial se interpreta «terminación» como el fin del periodo que se cobra (confirmado por el grupo el 9 de diciembre; el agente lo deja escrito en cada paquete). V13 y V16 lo validan |
 | B | ¿El informe cubre el mes o todo el contrato? | Todo el contrato; en pagos parciales no se manda: solo va en el pago final | `reglas.lleva_informe`: solo en pago final o único. El periodo del informe es el contrato completo |
-| C | ¿Qué porcentaje de avance se pone? | (No hubo una regla distinta) | 100 % de avance físico y financiero, como en los documentos de referencia |
+| C | ¿Qué porcentaje de avance se pone? | (No hubo una regla distinta) | 100 % de avance físico y financiero, como en los documentos de referencia (confirmado por el grupo el 9 de diciembre) |
 | D | ¿Quién define el pago parcial? | El contratista: p. ej., contrato de $6.050.000 a dos meses, pide un parcial de $5.500.000 y el final por el resto | `Cobro.valor_solicitado` y `pagos_previos`. Parcial = lo que pide; final = el saldo. V17 a V19 validan |
 | E | ¿Un contrato de exactamente 30 días paga ARL? | En teoría no, porque es un solo mes | Riesgo 1 solo si el plazo es **mayor** a 30 días, contando sin incluir el día final |
 | F | ¿Qué periodo de la planilla se compara? | Se paga salud y pensión; solo se mira el periodo de pago de la planilla | E45 = SI cuando el periodo de la planilla es el del cobro y está pagada |
