@@ -5,29 +5,29 @@
       {
         "tema": 1,
         "obligacion": 1,
-        "actividad": "Se desarrolló el tema del modelo entidad-relación en el curso intersemestral de Bases de Datos."
+        "actividad": "Se dictó el tema de modelo entidad-relación del curso intersemestral de Bases de Datos."
       },
       {
         "tema": 2,
         "obligacion": 1,
-        "actividad": "Se desarrolló el tema de normalización hasta tercera forma normal en el curso intersemestral de Bases de Datos."
+        "actividad": "Se dictó el tema de normalización hasta tercera forma normal en el curso intersemestral de Bases de Datos."
       },
       {
         "tema": 3,
         "obligacion": 1,
-        "actividad": "Se desarrolló el tema de consultas SQL con JOIN y agregaciones en el curso intersemestral de Bases de Datos."
+        "actividad": "Se dictaron consultas SQL con JOIN y agregaciones en el curso intersemestral de Bases de Datos."
       },
       {
         "tema": 4,
         "obligacion": 2,
-        "actividad": "Se realizó el examen final del curso y se evaluó a los estudiantes."
+        "actividad": "Se aplicó el examen final del curso a los estudiantes."
       }
     ]
   },
   "meta": {
-    "tokens_entrada": 1017,
-    "tokens_salida": 251,
-    "latencia_s": 3.067,
-    "costo_usd": 0.0002272
+    "tokens_entrada": 1214,
+    "tokens_salida": 236,
+    "latencia_s": 1.768,
+    "costo_usd": 0.00023940000000000002
   }
 }

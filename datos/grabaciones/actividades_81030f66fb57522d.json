@@ -5,14 +5,14 @@
       {
         "tema": 1,
         "obligacion": 1,
-        "actividad": "Se desarrolló el tema del modelo OSI y TCP/IP en las clases de la asignatura Redes de Computadores."
+        "actividad": "Se dictó el tema del modelo OSI y TCP/IP en la asignatura Redes de Computadores, según el programa aprobado."
       }
     ]
   },
   "meta": {
-    "tokens_entrada": 941,
-    "tokens_salida": 76,
-    "latencia_s": 0.93,
-    "costo_usd": 0.0001321
+    "tokens_entrada": 1138,
+    "tokens_salida": 79,
+    "latencia_s": 1.289,
+    "costo_usd": 0.0001533
   }
 }

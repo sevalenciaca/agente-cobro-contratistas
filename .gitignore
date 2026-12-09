@@ -6,7 +6,9 @@ __pycache__/
 # Datos reales nunca van al repositorio
 datos/privados/
 # Resultados del banco de pruebas y caché de respuestas del modelo (se regeneran)
-resultados/
+resultados/*
+!resultados/j7.csv
+!resultados/j7.md
 .cache/
 # Paquetes generados y expedientes sintéticos en PDF (se regeneran)
 salida/

@@ -5,12 +5,12 @@
       {
         "tema": 1,
         "obligacion": 1,
-        "actividad": "Se desarrollaron los temas de patrones de diseño (strategy y observer) y el repaso para el examen final de la asignatura Programación Orientada a Objetos."
+        "actividad": "Se dictaron los temas de patrones de diseño (strategy y observer) y se realizó el repaso para el examen final de la asignatura."
       },
       {
         "tema": 2,
         "obligacion": 2,
-        "actividad": "Se aplicó el examen final el 5 de junio y se registraron las calificaciones en el sistema académico el 10 de junio."
+        "actividad": "Se aplicó el examen final el 5 de junio y las calificaciones se registraron en el sistema académico el 10 de junio."
       },
       {
         "tema": 3,
@@ -20,9 +20,9 @@
     ]
   },
   "meta": {
-    "tokens_entrada": 1115,
-    "tokens_salida": 220,
-    "latencia_s": 2.73,
-    "costo_usd": 0.0002215
+    "tokens_entrada": 1312,
+    "tokens_salida": 210,
+    "latencia_s": 1.212,
+    "costo_usd": 0.00023620000000000002
   }
 }

@@ -1,7 +1,7 @@
 # Todo corre dentro de Docker: en el computador solo hace falta Docker.
 DC = docker compose run --rm dev
 
-.PHONY: build test reglas paquetes sinteticos shell web prod
+.PHONY: build test reglas paquetes sinteticos shell web evaluar prod
 
 build:          ## construye la imagen (Python 3.13 + LibreOffice + versiones del curso)
 	docker compose build dev
@@ -20,6 +20,9 @@ sinteticos:     ## genera los PDF de entrada sintéticos en datos/generados/
 
 shell:
 	$(DC) bash
+
+evaluar:        ## tabla J.7 de todas las capas en resultados/ (con respuestas grabadas, sin costo)
+	$(DC) python -m cobro.evaluar
 
 web:            ## interfaz web local en http://127.0.0.1:8000
 	docker compose run --rm -p 127.0.0.1:8000:8000 dev uvicorn cobro.web:app --host 0.0.0.0 --port 8000 --reload

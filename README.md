@@ -32,6 +32,7 @@ validar ──┬─ rechazo  → responder_rechazo
 make build      # imagen con Python 3.13, LibreOffice y las versiones del curso
 make test       # reglas, grafo, LLM (sin gastar tokens), web e integración con LibreOffice
 make paquetes   # arma los 13 casos sintéticos en salida/<caso>/
+make evaluar    # tabla de resultados J.7 de todas las capas (resultados/j7.md y j7.csv)
 make web        # interfaz en http://127.0.0.1:8000 (APP_USER y APP_PASSWORD en .env)
 ```
 
@@ -47,9 +48,11 @@ Despliegue en el VPS: `despliegue/desplegar.sh` (ver `docs/despliegue.md`).
 | Constancia e informe (Word) + PDF + los dos PDF para la supervisora | ✅ |
 | Grafo LangGraph con aprobación humana (aprobar, corregir actividades, rechazar) | ✅ |
 | Interfaz web (FastAPI) y despliegue en VPS con HTTPS | ✅ |
-| Redacción de actividades con Haiku 5.5 | ✅ en vivo: ~1.100 tokens de entrada, ~220 de salida, US$ 0,0002 y 1–3 s por paquete; asigna igual que las reglas en los 13 casos y además redacta |
+| Redacción de actividades con Haiku 5.5 | ✅ en vivo: ~1.270 tokens de entrada, ~205 de salida, US$ 0,0002 y 1–3 s por paquete. Acierta 5/5 (reglas 3/5) y pass^3 = 5/5 |
+| Guardrails: filtro de temas (entrada), obligación 0 del modelo, filtro de salida, destinatario fijo | ✅ 3 ataques (R01–R03) bloqueados |
+| Banco de pruebas J.7 (`python -m cobro.evaluar`) | ✅ 152 pruebas, 17/17 de extremo a extremo: ver `resultados/j7.md` |
 | Extracción con Haiku 5.5 desde los PDF (orden, planilla, ARL) | ⏳ siguiente capa |
-| 13 expedientes sintéticos (5 de la ficha + 8 de desarrollo) | ✅ |
+| 17 expedientes sintéticos: 6 de funcionamiento, 8 de desarrollo, 3 de robustez (ataques) | ✅ |
 
 Documentación: `docs/proceso.md` (el proceso y las reglas confirmadas), `docs/plan_por_capas.md` (plan y pitch), `docs/prompt_maestro.md`, `docs/formatos/rentas.md`.
 

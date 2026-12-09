@@ -107,6 +107,8 @@
 <p>Fuente: <b>{{ s.registro_llm.fuente }}</b> · modo {{ s.registro_llm.modo }} · costo US$ {{ "%.6f" | format(s.registro_llm.costo_usd or 0) }}
   {% if s.registro_llm.tokens_entrada %} · {{ s.registro_llm.tokens_entrada }} tokens de entrada, {{ s.registro_llm.tokens_salida }} de salida{% endif %}
   {% if s.registro_llm.nota %}<br><span class="muted">{{ s.registro_llm.nota }}</span>{% endif %}</p>
+{% for r in s.registro_llm.retenidos or [] %}<p class="alerta">⚠ Filtro de entrada: tema {{ r.tema }} retenido ({{ r.motivo }}): «{{ r.texto }}»</p>{% endfor %}
+{% for r in s.registro_llm.descartados or [] %}<p class="alerta">⚠ El modelo marcó el tema {{ r.tema }} como «no es una actividad del contrato»: «{{ r.texto }}»</p>{% endfor %}
 {% endif %}
 
 <h2>Traza del agente</h2>

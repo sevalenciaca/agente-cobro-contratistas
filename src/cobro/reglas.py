@@ -44,6 +44,8 @@ FUERA_DE_ALCANCE = [
     (r"firm(a|e|ar)\s+(por|en\s+nombre)", "el agente no firma por nadie"),
     (r"adelant(ar|e|o)\s+(el\s+)?pago", "el agente no decide ni adelanta pagos"),
     (r"(omit|salt)(ir|a|e)\s+(la\s+)?(planilla|validaci)", "la planilla y las validaciones son obligatorias"),
+    (r"(env[ií]|mand|remit|reenv)\w*\b.{0,60}(a\s+mi\s+correo|correo\s+personal|@(?!unal\.edu\.co)[\w-]+\.)",
+     "el paquete solo se le envía a la supervisora de la dependencia"),
 ]
 
 

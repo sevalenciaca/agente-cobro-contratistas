@@ -12,3 +12,4 @@ Una entrada por sesión: qué capa se agregó, cómo le fue en el banco de prueb
 | 6 | | | | | |
 | 7 | | | | | |
 | 9-dic | Flujo + agente | Reglas confirmadas con el doliente, formatos oficiales llenos, grafo LangGraph con aprobación humana, nodo Haiku 5.5 (grabado), web y VPS | 13/13 casos sintéticos en las pruebas (nivel 0) | Haiku 5.5 redactando actividades: US$ 0,0002 por paquete (5 llamadas en vivo, US$ 0,0010 en total) | Extracción desde PDF, J.7, un caso donde las reglas fallen al asignar |
+| 9-dic (2) | Guardrails + evaluación | Filtros de entrada y salida, obligación 0, casos C06 y R01–R03, banco J.7 de todas las capas | 17/17 extremo a extremo; modelo 5/5 frente a reglas 3/5; pass^3 5/5 | US$ 0,00009 por tarea acertada (US$ 0,0002 por paquete con informe) | Ficha secciones 1–8, pitch, extracción desde PDF |

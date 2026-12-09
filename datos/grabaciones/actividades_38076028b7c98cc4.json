@@ -5,29 +5,29 @@
       {
         "tema": 1,
         "obligacion": 1,
-        "actividad": "Se desarrollaron los temas de listas enlazadas simples y dobles en la asignatura Estructuras de Datos."
+        "actividad": "Se desarrollaron los temas de listas enlazadas simples y dobles en las clases de Estructuras de Datos."
       },
       {
         "tema": 2,
         "obligacion": 1,
-        "actividad": "Se desarrollaron los temas de pilas y colas con arreglos y nodos en la asignatura Estructuras de Datos."
+        "actividad": "Se desarrollaron los temas de pilas y colas con arreglos y nodos en las clases de Estructuras de Datos."
       },
       {
         "tema": 3,
         "obligacion": 2,
-        "actividad": "Se aplicó el primer parcial y se realizó la retroalimentación de las calificaciones a los estudiantes."
+        "actividad": "Se aplicó el primer parcial y se realizó la retroalimentación de las notas a los estudiantes."
       },
       {
         "tema": 4,
         "obligacion": 3,
-        "actividad": "Se atendió a los estudiantes en el horario de consulta de los miércoles de 2 a 4 p. m."
+        "actividad": "Se atendieron consultas de los estudiantes en el horario de los miércoles de 2 a 4 p. m."
       }
     ]
   },
   "meta": {
-    "tokens_entrada": 1088,
-    "tokens_salida": 260,
-    "latencia_s": 1.742,
-    "costo_usd": 0.0002388
+    "tokens_entrada": 1285,
+    "tokens_salida": 255,
+    "latencia_s": 1.326,
+    "costo_usd": 0.000256
   }
 }

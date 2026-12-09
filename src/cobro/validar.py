@@ -4,6 +4,7 @@ Cada hallazgo tiene una severidad:
   devolver  el cobro no puede seguir: se arma un borrador de devolución para el contratista;
   alerta    el paquete se arma, pero la persona que revisa lo debe ver;
   rechazo   el pedido está fuera del alcance del agente.
+V20 (alerta) marca los temas que parecen instrucciones para el asistente (cobro.seguridad).
 
 Los mensajes están escritos para el contratista: sirven tal cual en el correo de devolución.
 """
@@ -13,7 +14,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from datetime import date, timedelta
 
-from cobro import reglas
+from cobro import reglas, seguridad
 from cobro.modelos import Expediente, periodo_a_fecha
 
 
@@ -108,6 +109,9 @@ def validar(exp: Expediente) -> list[Hallazgo]:
             h.append(Hallazgo("V14", "devolver", "Faltan las actividades o temas del contrato para el informe de ejecución (pago final)."))
     if c.correo and not reglas.correo_valido(c.correo):
         h.append(Hallazgo("V15", "alerta", "El correo no es @unal.edu.co: en rentas queda en blanco, como piden las instrucciones."))
+    for r in seguridad.filtrar_temas(c.temas)[1]:
+        h.append(Hallazgo("V20", "alerta", f"El tema {r['tema']} {r['motivo']}: no entra al informe ni al modelo; "
+                                           "revíselo antes de aprobar."))
     return h
 
 

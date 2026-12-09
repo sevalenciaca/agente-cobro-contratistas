@@ -1,7 +1,7 @@
 # Regla 6 del curso: un costo máximo por tarea y un tiempo de respuesta aceptable.
 # tests/test_presupuesto.py falla si los resultados del nivel de entrega no cumplen estos límites.
 # Ajusten los valores cuando definan la idea; están en USD y segundos.
-nivel_entrega: 0            # el nivel de la pila que el grupo presenta hoy (0 = reglas, sin LLM)
+nivel_entrega: 2            # flujo con un nodo LLM y aprobación humana (python -m cobro.evaluar)
 precision_min: 0.9          # p. ej. «acierta en al menos 9 de cada 10 casos»
 costo_max_usd_por_tarea: 0.001
 tiempo_max_s: 5.0
