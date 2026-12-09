@@ -68,5 +68,5 @@ def test_paquete_aprobado_desde_la_web(cliente, tmp_path):
     pagina = cliente.get(url, auth=AUTH).text
     assert "Aprobar el envío a la supervisora" in pagina and "1_paquete_OSE23-2026_2026-03.pdf" in pagina
     r = cliente.post(f"{url}/decision", data={"accion": "aprobar"}, auth=AUTH)
-    assert "enviar_supervisora" in r.text
+    assert "enviar_supervisora" in r.text and "Resultado: paquete enviado a la supervisora" in r.text
     assert len(list((tmp_path / "datos" / "bandeja_salida").glob("*.json"))) == 1

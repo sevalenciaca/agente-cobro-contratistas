@@ -133,9 +133,16 @@ def ejecucion(request: Request, hilo: str, _: str = Depends(autenticado)):
     calc = reglas.calcular(exp)
     _, esperado = casos.cargar(casos.CARPETA / f"{exp.caso_id}.yaml")
     entrada = sorted(p.name for p in _carpeta(hilo, "entrada").glob("*.pdf"))
+    envio = None   # el correo simulado que quedó en la bandeja de salida, si ya se aprobó
+    for paso in s.get("traza", []):
+        if paso.get("bandeja"):
+            archivo = grafo.DATOS / "bandeja_salida" / Path(paso["bandeja"]).name
+            if archivo.is_file():
+                envio = json.loads(archivo.read_text(encoding="utf-8"))
+                envio["adjuntos"] = [Path(a).name for a in envio.get("adjuntos", [])]
     return PLANTILLAS.TemplateResponse(request, "ejecucion.html", {
         "hilo": hilo, "s": s, "exp": exp, "calc": calc, "aportes": asdict(calc.aportes), "pago": asdict(calc.pago),
-        "pausa": pausas[0] if pausas else None, "entrada": entrada,
+        "pausa": pausas[0] if pausas else None, "entrada": entrada, "envio": envio,
         "esperado": json.dumps(esperado, ensure_ascii=False, indent=2, default=str) if esperado else "",
         "obligaciones": exp.orden.obligaciones})
 

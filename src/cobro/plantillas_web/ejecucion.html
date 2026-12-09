@@ -7,6 +7,19 @@
   <span class="chip {{ s.estado }}">{{ s.estado }}</span></div>
 <p class="muted">{{ exp.orden.contratista_nombre }} · {{ exp.orden.contratista_documento }} · ejecución {{ hilo }}</p>
 
+{% if envio %}
+<div class="tarjeta" style="border-color:var(--verde)">
+  <h2 style="margin-top:0">Resultado: {{ "paquete enviado a la supervisora" if s.estado == "enviado" else "devolución enviada al contratista" }} (simulado)</h2>
+  <p><b>Para:</b> {{ envio.para }}<br><b>Asunto:</b> {{ envio.asunto }}</p>
+  {% if envio.adjuntos %}<p><b>Adjuntos:</b>
+    {% for a in envio.adjuntos %}<a href="/archivo/{{ hilo }}/paquete/{{ a }}" target="_blank">{{ a }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  <pre>{{ envio.cuerpo }}</pre>
+  <p class="muted" style="margin:8px 0 0">No sale ningún correo real: el envío queda registrado en la bandeja de salida del servidor.</p>
+</div>
+{% elif s.estado in ("descartado", "rechazado") %}
+<div class="tarjeta" style="border-color:var(--rojo)"><b>Resultado:</b> {{ s.estado }}{% if s.decision and s.decision.motivo %} · motivo: {{ s.decision.motivo }}{% endif %}. No se envió nada.</div>
+{% endif %}
+
 {% if pausa %}
 <div class="tarjeta" style="border-color:var(--azul)">
   {% if pausa.tipo == "paquete" %}
