@@ -197,11 +197,14 @@ h3{font-family:var(--head);font-weight:600;font-size:36px;line-height:1.15;lette
 .punch{position:absolute;left:128px;right:128px;bottom:110px;font-family:var(--head);font-weight:600;font-size:60px;letter-spacing:-.03em;line-height:1.1}
 
 /* ───────── 10 Propuesta ───────── */
-.asks{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:64px}
+.asks{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:48px}
 .ask{border-top:2px solid #3A3F48;padding-top:30px}
 .ask .n{font-family:var(--mono);font-size:22px;color:var(--blue-l)}
 .ask h3{font-size:52px;margin-top:18px;letter-spacing:-.03em}
 .ask .body{margin-top:14px;max-width:440px}
+.ask .gets{margin-top:20px;padding-top:16px;border-top:1px dashed #3A3F48;max-width:460px}
+.ask .gets .k{display:block;font-family:var(--mono);font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-l);margin-bottom:8px}
+.close .tag{font-family:var(--head);font-weight:600;font-size:40px;letter-spacing:-.02em;margin-top:26px}
 .close{position:absolute;left:128px;right:128px;bottom:96px;display:flex;justify-content:space-between;align-items:flex-end}
 .demo{display:inline-flex;align-items:center;gap:16px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:28px;border-radius:44px;padding:18px 34px 18px 26px}
 .close .next{margin-top:22px}
@@ -418,20 +421,20 @@ html.static .draw,html.static .seal svg path{stroke-dashoffset:0 !important}
   <!-- 10 · Propuesta -->
   <section class="slide dark" data-title="Propuesta">
     <p class="eyebrow" data-a="fade">10 — La propuesta</p>
-    <h2 data-a="up" style="--d:.1s">Lo que les pedimos hoy.</h2>
+    <h2 data-a="up" style="--d:.1s">No pedimos plata. Proponemos un trato.</h2>
     <div class="asks">
-      <div class="ask" data-a="up" style="--d:.35s"><p class="n">01</p><h3>Un área piloto</h3><p class="body">Cobros reales de una dependencia, con su supervisora.</p></div>
-      <div class="ask" data-a="up" style="--d:.55s"><p class="n">02</p><h3>Su revisión</h3><p class="body">Que el área confirme cada paquete, para medir el ahorro de verdad.</p></div>
-      <div class="ask" data-a="up" style="--d:.75s"><p class="n">03</p><h3>Su voto</h3><p class="body">Porque cobrar no debería doler.</p></div>
+      <div class="ask" data-a="up" style="--d:.35s"><p class="n">01 · Pedimos</p><h3>Una dependencia</h3><p class="body">Dos meses: el 1.º se registra, el 2.º prueba que nadie repite.</p><p class="body gets"><span class="k">A cambio</span>Ahorro medido en minutos y devoluciones. Si no baja, se apaga.</p></div>
+      <div class="ask" data-a="up" style="--d:.55s"><p class="n">02 · Pedimos</p><h3>Contratación y TI</h3><p class="body">Una persona de cada área, unas horas al mes.</p><p class="body gets"><span class="k">A cambio</span>Formatos validados por quien los exige y el camino a SECOP.</p></div>
+      <div class="ask" data-a="up" style="--d:.75s"><p class="n">03 · Pedimos</p><h3>Cinco contratistas</h3><p class="body">Que cobren con CobroListo durante el piloto.</p><p class="body gets"><span class="k">A cambio</span>Desde el segundo mes, suben un solo archivo.</p></div>
     </div>
     <div class="close">
       <div data-a="up" style="--d:1.1s">
         <a class="demo" href="https://agentes-ai.sevalenciaca.site" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10.5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M2.5 13h21M13 2.5c3 3 4.5 6.5 4.5 10.5S16 20.5 13 23.5C10 20.5 8.5 17 8.5 13S10 5.5 13 2.5" fill="none" stroke="#fff" stroke-width="2.2"/></svg>Ya funciona: agentes-ai.sevalenciaca.site</a>
-        <p class="body next">Ya construido y probado: el registro del contrato, la lectura de la planilla y el motor que arma los PDF. Lo que sigue: un piloto real.</p>
+        <p class="tag">Porque cobrar no debería doler.</p>
       </div>
       <p class="thanks" data-a="up" style="--d:1.4s">Gracias<span>.</span></p>
     </div>
-    <div class="notes">≈ 50 s. Cierre, mirando al público. No venimos a pedir plata: venimos a pedir un socio. Uno: un área piloto, con cobros reales de una dependencia y su supervisora. Si funciona en un área, sirve para las demás dependencias, porque todas cobran igual. Dos: su revisión, para medir el ahorro de verdad. Tres: su voto, hoy. Ya está construido y probado: el contrato se registra una vez leyendo la orden, cada mes se lee la planilla y se valida al instante, y el motor arma los PDF y espera la aprobación (la demo pide usuario y contraseña; se los damos al final). Lo que sigue es un piloto real. Gracias. ¿Quién se suma?</div>
+    <div class="notes">≈ 35 s. Cierre, mirando al público, una línea por columna. «No venimos a pedir plata: venimos a cerrar un trato. Pedimos una dependencia por dos meses: el primer mes se registra el contrato y el segundo prueba lo que importa, que nadie repite nada. A cambio, medimos el ahorro de verdad, en minutos y devoluciones; si no baja, lo apagamos. Pedimos una persona de contratación y una de TI; a cambio, los formatos quedan validados por quien los exige y abrimos el camino a SECOP. Y pedimos cinco contratistas; a cambio, desde el segundo mes suben un solo archivo. (Pausa.) Porque cobrar no debería doler. Gracias.» Si preguntan por la demo: pide usuario y contraseña; se los damos al final.</div>
   </section>
 
   <div class="progress" id="progress"></div>
