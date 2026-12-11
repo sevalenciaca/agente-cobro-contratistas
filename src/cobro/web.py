@@ -99,6 +99,22 @@ def salud() -> dict:
     return {"ok": True}
 
 
+# Ícono propio, público (el navegador lo pide sin credenciales). Sin él, Safari conserva el
+# ícono de otro sitio del mismo servidor que vio cuando el nginx compartido perdió conf.d.
+_ESTATICOS = Path(__file__).parent / "estaticos"
+_ICONOS = {"favicon.ico": "image/x-icon", "favicon.svg": "image/svg+xml", "apple-touch-icon.png": "image/png"}
+
+
+def _ruta_icono(nombre: str, tipo: str) -> None:
+    def servir() -> FileResponse:
+        return FileResponse(_ESTATICOS / nombre, media_type=tipo, headers={"Cache-Control": "public, max-age=86400"})
+    app.add_api_route(f"/{nombre}", servir, methods=["GET"], include_in_schema=False)
+
+
+for _nombre, _tipo in _ICONOS.items():
+    _ruta_icono(_nombre, _tipo)
+
+
 @app.get("/", response_class=HTMLResponse)
 def inicio(request: Request, _: str = Depends(autenticado)):
     return PLANTILLAS.TemplateResponse(request, "inicio.html", {

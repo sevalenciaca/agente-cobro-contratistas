@@ -26,6 +26,13 @@ def test_salud_sin_clave(cliente):
     assert cliente.get("/salud").json() == {"ok": True}
 
 
+@pytest.mark.parametrize("ruta,tipo", [("/favicon.ico", "image/x-icon"), ("/favicon.svg", "image/svg+xml"),
+                                       ("/apple-touch-icon.png", "image/png")])
+def test_icono_propio_sin_clave(cliente, ruta, tipo):
+    r = cliente.get(ruta)
+    assert r.status_code == 200 and r.headers["content-type"].startswith(tipo)
+
+
 def test_sin_clave_no_entra(cliente):
     assert cliente.get("/").status_code == 401
     assert cliente.get("/", auth=("revisor", "otra")).status_code == 401
