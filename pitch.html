@@ -118,6 +118,9 @@ h3{font-family:var(--head);font-weight:600;font-size:36px;line-height:1.15;lette
 .diagram svg.wires{position:absolute;inset:0;width:1664px;height:520px;overflow:visible}
 .in{position:absolute;left:0;width:420px;height:84px;border:1px solid var(--line);background:var(--card);border-radius:14px;display:flex;align-items:center;gap:18px;padding:0 24px;font-size:26px;font-weight:500}
 .in svg{flex:none}
+.in .tag{margin-left:auto;font-family:var(--mono);font-size:17px;color:var(--muted);white-space:nowrap}
+.in .tag.m{color:var(--blue)}
+.in.once{border-style:dashed}
 .core{position:absolute;left:702px;top:130px;width:260px;height:260px;border-radius:50%;background:var(--ink);color:var(--on-dark);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 .core .w{font-family:var(--head);font-weight:600;font-size:40px;letter-spacing:-.02em}
 .core .label{color:var(--on-dark2);font-size:16px;letter-spacing:0;text-transform:none;white-space:nowrap}
@@ -161,6 +164,13 @@ h3{font-family:var(--head);font-weight:600;font-size:36px;line-height:1.15;lette
 .lane .cap{margin-top:20px;font-size:26px;color:var(--ink2)}
 .lane .cap b{font-weight:600}
 .foot-note{margin-top:30px;font-size:24px;color:var(--muted)}
+.cmp{margin-top:48px;display:grid;grid-template-columns:330px 1fr 1fr;border-top:1px solid var(--line)}
+.cmp>div{padding:26px 28px 26px 0;border-bottom:1px solid var(--line);font-size:26px;line-height:1.38;color:var(--ink2)}
+.cmp .hd{padding-top:18px;padding-bottom:18px}
+.cmp .who2{font-family:var(--head);font-weight:600;font-size:34px;color:var(--ink);letter-spacing:-.02em}
+.cmp .now{color:var(--ink2)} .cmp .now b{color:var(--rust);font-weight:600}
+.cmp .new{color:var(--ink);border-left:6px solid var(--blue);padding-left:28px;background:var(--card)} .cmp .new b{color:var(--blue);font-weight:600}
+.secop{margin-top:26px;font-size:23px;color:var(--muted);max-width:1664px}
 
 /* ───────── 08 Confianza ───────── */
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:64px}
@@ -229,7 +239,7 @@ html.static .draw,html.static .seal svg path{stroke-dashoffset:0 !important}
       <div>
         <p class="eyebrow" data-a="fade">Agentes de IA · UNAL Manizales</p>
         <h1 data-a="up" style="--d:.15s">Cobrar no<br>debería <span>doler.</span></h1>
-        <p class="lead" data-a="up" style="--d:.45s">CobroListo es un agente que arma el cobro mensual de los contratistas y lo deja listo para firmar.</p>
+        <p class="lead" data-a="up" style="--d:.45s">CobroListo recuerda el contrato, revisa la planilla de cada mes y deja el cobro listo para firmar.</p>
       </div>
       <div class="stack" aria-hidden="true">
         <div class="sheet" style="--x0:-260px;--y0:-180px;--r0:-28deg;--x1:-70px;--y1:-40px;--r1:-6deg;--d:.3s"><b></b><b></b><b></b><b></b><b></b><b></b></div>
@@ -239,22 +249,22 @@ html.static .draw,html.static .seal svg path{stroke-dashoffset:0 !important}
       </div>
     </div>
     <p class="team" data-a="fade" style="--d:.9s">Sebastian Valencia Carvajal · Santiago Valencia Saavedra · Jeisson David Tapiero · Dayane Michelle Ceballos Cardona · Daniel Alzate Ocampo · Erik Palacio Castellanos</p>
-    <div class="notes">≈ 45 s. Arranque sin leer. «¿Quién aquí ha cobrado como contratista… y le devolvieron el cobro por un detalle?» Pausa. «Cobrar no debería doler. Somos CobroListo y venimos a proponerles algo para la universidad: que el cobro de un contratista se arme solo, sin errores, y que una persona solo tenga que revisarlo y firmarlo.»</div>
+    <div class="notes">≈ 45 s. Arranque sin leer. «¿Quién aquí ha cobrado como contratista… y le devolvieron el cobro por un detalle?» Pausa. «Cobrar no debería doler. Somos CobroListo y venimos a proponerle algo a la universidad: que los datos del contrato se den una sola vez, que cada mes el contratista solo suba su planilla, y que el cobro llegue listo para firmar.»</div>
   </section>
 
   <!-- 02 · Hoy -->
   <section class="slide" data-title="Hoy">
     <p class="eyebrow rust" data-a="fade">02 — Cómo se cobra hoy</p>
-    <h2 data-a="up" style="--d:.1s">Cada mes, cada contratista arma su cobro a mano.</h2>
+    <h2 data-a="up" style="--d:.1s">Cada mes, el mismo cobro se arma desde cero.</h2>
     <div class="pipe">
       <svg viewBox="0 0 1664 180" aria-hidden="true"><path class="draw" pathLength="1" d="M298 90 H1248" stroke="#121418" stroke-width="2" fill="none" style="--d:.5s"/></svg>
-      <div class="node" data-a="up" style="--d:.4s"><div class="ring num">4</div><h3>documentos que reunir</h3><p class="body">Orden contractual, planilla, ARL y temas del mes</p></div>
-      <div class="node" data-a="up" style="--d:.7s"><div class="ring num">3</div><h3>formatos oficiales</h3><p class="body">Rentas, informe de ejecución y constancia</p></div>
-      <div class="node" data-a="up" style="--d:1s"><div class="ring num">3</div><h3>firmas</h3><p class="body">Del contratista y de la supervisora</p></div>
+      <div class="node" data-a="up" style="--d:.4s"><div class="ring num">30</div><h3>datos por cobro</h3><p class="body">Casi todos son del contrato y no cambian de un mes a otro</p></div>
+      <div class="node" data-a="up" style="--d:.7s"><div class="ring num">3</div><h3>formatos oficiales</h3><p class="body">Rentas, informe y constancia, llenados a mano</p></div>
+      <div class="node" data-a="up" style="--d:1s"><div class="ring num">3</div><h3>personas</h3><p class="body">Contratista, apoyo administrativo y supervisora</p></div>
       <div class="node last" data-a="up" style="--d:1.3s"><div class="ring num">1</div><h3>revisión final</h3><p class="body">Donde por fin aparecen los errores</p></div>
     </div>
-    <p class="bottom-line" data-a="fade" style="--d:1.8s">Todo a mano. Cada mes. <span class="rust">Para cada contratista.</span></p>
-    <div class="notes">≈ 45 s. Así se cobra hoy: el contratista reúne cuatro documentos —la orden, la planilla de salud y pensión, el certificado ARL y los temas que trabajó—, llena tres formatos oficiales, consigue tres firmas y espera la revisión. Y es en esa revisión final donde aparecen los errores. Todo a mano, cada mes, para cada contratista.</div>
+    <p class="bottom-line" data-a="fade" style="--d:1.8s">Los mismos datos. Cada mes. <span class="rust">Para cada contratista.</span></p>
+    <div class="notes">≈ 45 s. Así se cobra hoy. Cada cobro lleva unos treinta datos, y casi todos son del contrato: el número de la orden, el código QUIPU, el valor, las fechas, las obligaciones. No cambian en todo el contrato, pero cada mes se vuelven a copiar a mano en tres formatos oficiales. En esto participan tres personas: el contratista, que manda sus documentos; el apoyo administrativo, que llena los formatos; y la supervisora, que firma. Y los errores aparecen al final, en la revisión. Los mismos datos, cada mes, para cada contratista.</div>
   </section>
 
   <!-- 03 · Devuelto -->
@@ -296,7 +306,7 @@ html.static .draw,html.static .seal svg path{stroke-dashoffset:0 !important}
   <!-- 05 · La solución -->
   <section class="slide" data-title="Solución">
     <p class="eyebrow" data-a="fade">05 — La solución</p>
-    <h2 data-a="up" style="--d:.1s">Entran sus documentos. Sale el cobro listo para firmar.</h2>
+    <h2 data-a="up" style="--d:.1s">El contrato se registra una vez. Cada mes, solo la planilla.</h2>
     <div class="diagram">
       <svg class="wires" viewBox="0 0 1664 520" aria-hidden="true">
         <path id="w1" class="draw" pathLength="1" d="M420 42 C580 42 560 260 702 260" stroke="#C9C6BE" stroke-width="2" fill="none" style="--d:.7s"/>
@@ -314,17 +324,17 @@ html.static .draw,html.static .seal svg path{stroke-dashoffset:0 !important}
           <circle r="7" fill="#2A4BD7"><animateMotion dur="2s" begin="1.3s" repeatCount="indefinite"><mpath href="#w6"/></animateMotion></circle>
         </g>
       </svg>
-      <div class="in" style="top:0" data-a="left" data-d=""><svg width="28" height="34" viewBox="0 0 28 34"><path d="M3 2h15l7 7v23H3z" fill="none" stroke="#121418" stroke-width="2"/><path d="M8 15h12M8 21h12M8 27h8" stroke="#121418" stroke-width="2"/></svg>Orden contractual</div>
-      <div class="in" style="top:120px;--d:.15s" data-a="left"><svg width="28" height="34" viewBox="0 0 28 34"><path d="M3 2h15l7 7v23H3z" fill="none" stroke="#121418" stroke-width="2"/><path d="M8 15h12M8 21h12M8 27h8" stroke="#121418" stroke-width="2"/></svg>Planilla de salud y pensión</div>
-      <div class="in" style="top:240px;--d:.3s" data-a="left"><svg width="28" height="34" viewBox="0 0 28 34"><path d="M3 2h15l7 7v23H3z" fill="none" stroke="#121418" stroke-width="2"/><path d="M8 15h12M8 21h12M8 27h8" stroke="#121418" stroke-width="2"/></svg>Certificado ARL</div>
-      <div class="in" style="top:360px;--d:.45s" data-a="left"><svg width="28" height="34" viewBox="0 0 28 34"><path d="M3 2h15l7 7v23H3z" fill="none" stroke="#121418" stroke-width="2"/><path d="M8 15h12M8 21h12M8 27h8" stroke="#121418" stroke-width="2"/></svg>Temas trabajados en el mes</div>
+      <div class="in once" style="top:0" data-a="left"><svg width="28" height="34" viewBox="0 0 28 34"><path d="M3 2h15l7 7v23H3z" fill="none" stroke="#121418" stroke-width="2"/><path d="M8 15h12M8 21h12M8 27h8" stroke="#121418" stroke-width="2"/></svg>Orden contractual<span class="tag">una vez</span></div>
+      <div class="in once" style="top:120px;--d:.15s" data-a="left"><svg width="28" height="34" viewBox="0 0 28 34"><path d="M3 2h15l7 7v23H3z" fill="none" stroke="#121418" stroke-width="2"/><path d="M8 15h12M8 21h12M8 27h8" stroke="#121418" stroke-width="2"/></svg>Certificado ARL<span class="tag">una vez</span></div>
+      <div class="in" style="top:240px;--d:.3s" data-a="left"><svg width="28" height="34" viewBox="0 0 28 34"><path d="M3 2h15l7 7v23H3z" fill="none" stroke="#2A4BD7" stroke-width="2"/><path d="M8 15h12M8 21h12M8 27h8" stroke="#2A4BD7" stroke-width="2"/></svg>Planilla del mes<span class="tag m">cada mes</span></div>
+      <div class="in" style="top:360px;--d:.45s" data-a="left"><svg width="28" height="34" viewBox="0 0 28 34"><path d="M5 14l6 6 12-13" fill="none" stroke="#2A4BD7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Confirmar el valor<span class="tag m">1 clic</span></div>
       <div class="halo"></div><div class="halo h2"></div>
-      <div class="core" data-a="pop" style="--d:1.1s"><span class="w">CobroListo</span><span class="label">revisa · redacta · arma</span></div>
+      <div class="core" data-a="pop" style="--d:1.1s"><span class="w">CobroListo</span><span class="label">recuerda · revisa · arma</span></div>
       <div class="out" style="top:30px;--d:1.9s" data-a="right"><p class="label">PDF 1</p><h3>Paquete de cobro completo</h3></div>
       <div class="out" style="top:238px;--d:2.05s" data-a="right"><p class="label">PDF 2</p><h3>Constancia de cumplimiento</h3></div>
       <div class="ready" data-a="pop" style="--d:2.4s"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M5 13.5l5 5 11-12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Listo para firmar</div>
     </div>
-    <div class="notes">≈ 50 s. Esta es la idea. Entran los documentos que el contratista ya tiene: orden, planilla, certificado ARL y los temas que trabajó. CobroListo los revisa, redacta las actividades del mes y llena los formatos oficiales. Salen dos PDF: el paquete de cobro completo y la constancia de cumplimiento. Listos para firmar. Nadie digitó un formato.</div>
+    <div class="notes">≈ 50 s. Esta es la idea. Al empezar el contrato, el apoyo administrativo sube la orden y el contratista sube su certificado ARL: CobroListo los lee, guarda los datos y pregunta solo lo que falta. Una persona confirma. Desde ahí, cada mes el contratista hace dos cosas: sube su planilla y confirma el valor con un clic. CobroListo recuerda el resto, revisa y llena los formatos oficiales. Salen los mismos dos PDF de siempre: el paquete de cobro y la constancia de cumplimiento, listos para firmar. Los formatos y las firmas no cambian; lo que desaparece es volver a copiar los mismos datos.</div>
   </section>
 
   <!-- 06 · Cuatro pasos -->
@@ -333,37 +343,36 @@ html.static .draw,html.static .seal svg path{stroke-dashoffset:0 !important}
     <h2 data-a="up" style="--d:.1s">Cuatro pasos. El último siempre es de una persona.</h2>
     <div class="steps">
       <div class="track"><i></i></div>
-      <div class="step" data-a="up" style="--d:.3s"><div class="dot" style="--d:.6s">01</div><h3>Revisa</h3><p class="body">Cruza orden, planilla y ARL con 20 reglas.</p></div>
-      <div class="step" data-a="up" style="--d:.45s"><div class="dot" style="--d:1.1s">02</div><h3>Redacta</h3><p class="body">La IA escribe las actividades ejecutadas del mes.</p></div>
-      <div class="step" data-a="up" style="--d:.6s"><div class="dot" style="--d:1.6s">03</div><h3>Arma</h3><p class="body">Llena los formatos oficiales y crea los dos PDF.</p></div>
-      <div class="step human" data-a="up" style="--d:.75s"><div class="dot" style="--d:2.2s">04</div><h3>Espera</h3><p class="body">Una persona aprueba, corrige o rechaza.</p></div>
+      <div class="step" data-a="up" style="--d:.3s"><div class="dot" style="--d:.6s">01</div><h3>Recuerda</h3><p class="body">Guarda el contrato y lo ya cobrado. No vuelve a pedir lo que sabe.</p></div>
+      <div class="step" data-a="up" style="--d:.45s"><div class="dot" style="--d:1.1s">02</div><h3>Revisa</h3><p class="body">Lee la planilla y la cruza con el contrato y el ARL: 20 reglas.</p></div>
+      <div class="step" data-a="up" style="--d:.6s"><div class="dot" style="--d:1.6s">03</div><h3>Arma</h3><p class="body">Llena los formatos y los dos PDF. En el pago final, la IA redacta el informe.</p></div>
+      <div class="step human" data-a="up" style="--d:.75s"><div class="dot" style="--d:2.2s">04</div><h3>Espera</h3><p class="body">Las personas aprueban y firman. Nada sale sin ellas.</p></div>
     </div>
-    <div class="branch" data-a="up" style="--d:2.6s"><span class="label">¿Algo no cuadra?</span><p>No arma nada. Redacta la devolución con lo que el contratista debe corregir.</p></div>
-    <div class="notes">≈ 45 s. Por dentro son cuatro pasos. Revisa: cruza la orden, la planilla y el ARL con 20 reglas. Redacta: la IA escribe las actividades del mes, que es lo único que necesita creatividad. Arma: llena los formatos y genera los PDF. Y espera: el último paso siempre es de una persona, que aprueba, corrige o rechaza. Si algo no cuadra, no arma nada: le deja escrito al contratista qué tiene que corregir.</div>
+    <div class="branch" data-a="up" style="--d:2.6s"><span class="label">¿Algo no cuadra?</span><p>El contratista lo ve en el momento en que sube la planilla, no cuando le devuelven el cobro.</p></div>
+    <p class="secop" data-a="fade" style="--d:3s">Es el modelo del plan de pagos de SECOP II, que ya valida la planilla en los contratos del Estado. Lo traemos a los formatos de la UNAL.</p>
+    <div class="notes">≈ 45 s. Por dentro son cuatro pasos. Recuerda: guarda el contrato y lo que ya se cobró, así que el saldo, el número del pago parcial y las fechas los calcula solo. Revisa: lee la planilla y la cruza con el contrato y el ARL con 20 reglas. Arma: llena los formatos oficiales y los dos PDF; en el pago final, la IA redacta el informe de actividades. Y espera: el último paso siempre es de las personas, que aprueban y firman. Si algo no cuadra, el contratista lo ve en el momento en que sube la planilla, no días después. No es una idea rara: SECOP II ya valida la planilla así en los contratos del Estado. Nosotros lo traemos a los formatos de la UNAL.</div>
   </section>
 
   <!-- 07 · Dos caminos -->
   <section class="slide" data-title="Antes y después">
     <p class="eyebrow" data-a="fade">07 — Antes y después</p>
-    <h2 data-a="up" style="--d:.1s">El mismo cobro, dos caminos.</h2>
-    <div class="lanes">
-      <div class="lane" data-a="fade" style="--d:.25s">
-        <div class="who"><p class="label">Hoy</p><p class="num" data-count="12">12</p><p class="body">pasos a mano</p></div>
-        <div>
-          <div class="blocks" id="lane-old"></div>
-          <p class="cap">El error aparece al final, en la revisión: <b class="rust">el cobro se devuelve.</b></p>
-        </div>
-      </div>
-      <div class="lane" data-a="fade" style="--d:.25s">
-        <div class="who"><p class="label blue">Con CobroListo</p><p class="num blue" data-count="2" data-delay="1700">2</p><p class="body">aprobaciones</p></div>
-        <div>
-          <div class="blocks"><div class="blk good" style="--d:1.9s"></div><div class="blk good" style="--d:2.05s"></div></div>
-          <p class="cap">El error aparece al principio, <b class="blue">antes de enviar nada.</b></p>
-        </div>
-      </div>
+    <h2 data-a="up" style="--d:.1s">Más rápido para las tres personas.</h2>
+    <div class="cmp">
+      <div class="hd label" data-a="fade" style="--d:.2s"></div>
+      <div class="hd label" data-a="fade" style="--d:.2s">Hoy</div>
+      <div class="hd label blue" data-a="fade" style="--d:.2s">Con CobroListo</div>
+      <div class="who2" data-a="up" style="--d:.4s">Contratista</div>
+      <div class="now" data-a="up" style="--d:.5s">Manda sus documentos y espera. Si algo falla, <b>se entera cuando le devuelven el cobro.</b></div>
+      <div class="new" data-a="right" style="--d:.9s">Sube su planilla y confirma con un clic. Si algo falla, <b>lo ve en ese momento.</b></div>
+      <div class="who2" data-a="up" style="--d:1.1s">Apoyo administrativo</div>
+      <div class="now" data-a="up" style="--d:1.2s">Copia <b>unos 30 datos</b> en tres formatos, cada mes, por cada contratista.</div>
+      <div class="new" data-a="right" style="--d:1.6s">Confirma el contrato <b>una vez</b>. Cada mes aprueba los cobros limpios y revisa solo los que traen alertas.</div>
+      <div class="who2" data-a="up" style="--d:1.8s">Supervisora</div>
+      <div class="now" data-a="up" style="--d:1.9s">Recibe paquetes que <b>pueden venir con errores.</b></div>
+      <div class="new" data-a="right" style="--d:2.3s">Recibe paquetes que <b>ya pasaron 20 reglas</b>, y firma como siempre.</div>
     </div>
-    <p class="foot-note" data-a="fade" style="--d:2.4s">Las firmas siguen siendo de las personas. El ahorro de tiempo real lo mediremos con el área en el piloto.</p>
-    <div class="notes">≈ 45 s. Mismo cobro, dos caminos. Hoy son unos doce pasos a mano, y el error se descubre al final, cuando el cobro ya va devuelto. Con CobroListo, la persona hace dos cosas: aprobar el paquete o aprobar la devolución. El error aparece al principio. No reemplazamos a nadie: las firmas siguen siendo de las personas. Esto no nació en un tablero: lo armamos con las reglas reales de quien hace este trámite. Y somos honestos: el ahorro exacto lo vamos a medir en el piloto.</div>
+    <p class="foot-note" data-a="fade" style="--d:2.6s">Los formatos, los PDF y las firmas no cambian. El ahorro de tiempo real lo mediremos con el área en el piloto.</p>
+    <div class="notes">≈ 50 s. ¿Qué gana cada uno? El contratista: hoy manda sus documentos y, si algo está mal, se entera cuando le devuelven el cobro. Con CobroListo sube la planilla, confirma con un clic y, si algo falla, lo ve ahí mismo. El apoyo administrativo: hoy copia unos treinta datos en tres formatos, cada mes y por cada contratista. Con CobroListo confirma el contrato una vez y cada mes aprueba los cobros limpios y revisa solo los que traen alertas. La supervisora recibe paquetes que ya pasaron veinte reglas y firma como siempre. No reemplazamos a nadie: los formatos, los PDF y las firmas no cambian. Esto lo armamos con las reglas reales de quien hace el trámite. Y somos honestos: el ahorro exacto lo vamos a medir en el piloto.</div>
   </section>
 
   <!-- 08 · Confianza -->
@@ -389,8 +398,8 @@ html.static .draw,html.static .seal svg path{stroke-dashoffset:0 !important}
     <h2 data-a="up" style="--d:.1s">¿Y cuánto cuesta?</h2>
     <div class="cost">
       <div>
-        <p class="num big" data-count="0.0002" data-dec="4" data-prefix="US$ " data-a="up" style="--d:.3s">US$ 0,0002</p>
-        <p class="unit" data-a="up" style="--d:.5s">por cada paquete de cobro que redacta la IA</p>
+        <p class="num big" data-count="0.0004" data-dec="4" data-prefix="US$ " data-a="up" style="--d:.3s">US$ 0,0004</p>
+        <p class="unit" data-a="up" style="--d:.5s">por cobro, todo incluido: la IA lee los PDF y redacta el informe</p>
         <div class="free" data-a="up" style="--d:.8s"><p class="label">Revisar, calcular y armar los PDF</p><p class="body" style="margin-top:10px">Son reglas, no IA: <b>cuestan US$ 0.</b></p></div>
       </div>
       <div data-a="fade" style="--d:.6s">
@@ -399,11 +408,11 @@ html.static .draw,html.static .seal svg path{stroke-dashoffset:0 !important}
           <div class="months"><span>E</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
           <div class="dots" id="dots"></div>
         </div>
-        <div class="calc"><span class="body">480 paquetes en el año</span><span class="num blue" data-count="0.11" data-dec="2" data-prefix="US$ " data-delay="1600">US$ 0,11</span></div>
+        <div class="calc"><span class="body">480 cobros en el año</span><span class="num blue" data-count="0.18" data-dec="2" data-prefix="US$ " data-delay="1600">US$ 0,18</span></div>
       </div>
     </div>
     <p class="punch" data-a="up" style="--d:2.6s">Un año entero de cobros cuesta <span class="blue">menos que un tinto.</span></p>
-    <div class="notes">≈ 45 s. Lo primero que pregunta quien tiene que aprobarlo: ¿cuánto cuesta? Dos centésimas de centavo de dólar por paquete. La IA solo redacta las actividades; revisar, calcular y armar los PDF lo hacen reglas, y eso cuesta cero. (Señalar los puntos.) Cada punto es un cobro: 40 al mes, doce meses, 480 paquetes. Todo el año: once centavos de dólar. (Remate.) Un año entero de cobros cuesta menos que un tinto.</div>
+    <div class="notes">≈ 45 s. Lo primero que pregunta quien tiene que aprobarlo: ¿cuánto cuesta? Cuatro centésimas de centavo de dólar por cobro, todo incluido: la IA lee la planilla cada mes, lee la orden una vez y redacta el informe final. Revisar, calcular y armar los PDF lo hacen reglas, y eso cuesta cero. (Señalar los puntos.) Cada punto es un cobro: 40 al mes, doce meses, 480 cobros. Todo el año: dieciocho centavos de dólar. (Remate.) Un año entero de cobros cuesta menos que un tinto.</div>
   </section>
 
   <!-- 10 · Propuesta -->
@@ -418,11 +427,11 @@ html.static .draw,html.static .seal svg path{stroke-dashoffset:0 !important}
     <div class="close">
       <div data-a="up" style="--d:1.1s">
         <a class="demo" href="https://agentes-ai.sevalenciaca.site" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10.5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M2.5 13h21M13 2.5c3 3 4.5 6.5 4.5 10.5S16 20.5 13 23.5C10 20.5 8.5 17 8.5 13S10 5.5 13 2.5" fill="none" stroke="#fff" stroke-width="2.2"/></svg>Ya funciona: agentes-ai.sevalenciaca.site</a>
-        <p class="body next">Lo que sigue: llevarlo a las demás dependencias y que lea los PDF directamente, sin digitar nada.</p>
+        <p class="body next">Ya construido y probado: el registro del contrato, la lectura de la planilla y el motor que arma los PDF. Lo que sigue: un piloto real.</p>
       </div>
       <p class="thanks" data-a="up" style="--d:1.4s">Gracias<span>.</span></p>
     </div>
-    <div class="notes">≈ 50 s. Cierre, mirando al público. No venimos a pedir plata: venimos a pedir un socio. Uno: un área piloto, con cobros reales de una dependencia y su supervisora. Si funciona en un área, sirve para las demás dependencias, porque todas cobran igual. Dos: su revisión, para medir el ahorro de verdad. Tres: su voto, hoy. El agente ya funciona en línea (pide usuario y contraseña; se los damos al final). Lo que sigue: llevarlo a las demás dependencias y que lea los PDF directamente, sin que nadie digite nada. Gracias. ¿Quién se suma?</div>
+    <div class="notes">≈ 50 s. Cierre, mirando al público. No venimos a pedir plata: venimos a pedir un socio. Uno: un área piloto, con cobros reales de una dependencia y su supervisora. Si funciona en un área, sirve para las demás dependencias, porque todas cobran igual. Dos: su revisión, para medir el ahorro de verdad. Tres: su voto, hoy. Ya está construido y probado: el contrato se registra una vez leyendo la orden, cada mes se lee la planilla y se valida al instante, y el motor arma los PDF y espera la aprobación (la demo pide usuario y contraseña; se los damos al final). Lo que sigue es un piloto real. Gracias. ¿Quién se suma?</div>
   </section>
 
   <div class="progress" id="progress"></div>
@@ -441,9 +450,6 @@ html.static .draw,html.static .seal svg path{stroke-dashoffset:0 !important}
   const notes=document.getElementById('notes');
   let cur=-1, leaveTimer=null;
 
-  // Bloques "Hoy": 12 pasos, el último es la devolución
-  const old=document.getElementById('lane-old');
-  for(let k=0;k<12;k++){const b=document.createElement('div');b.className='blk'+(k===11?' bad':'');b.style.setProperty('--d',(0.45+k*0.1).toFixed(2)+'s');old.appendChild(b);}
   // Puntos del costo: 12 meses × 40 cobros
   const dots=document.getElementById('dots');
   for(let r=0;r<12;r++)for(let c=0;c<40;c++){const d=document.createElement('i');d.style.setProperty('--d',(0.7+r*0.07+c*0.004).toFixed(3)+'s');dots.appendChild(d);}

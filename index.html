@@ -47,6 +47,15 @@ p{font-size:30px;line-height:1.4}
 .oscuro .etq{color:var(--suave-o)}
 .fila{display:flex;gap:32px} .col{display:flex;flex-direction:column;gap:24px} .relleno{flex:1}
 .card{background:var(--carta);border-radius:18px;padding:34px}
+.ent{display:grid;grid-template-columns:1fr 1fr 520px;gap:28px;flex:1;min-height:0}
+.ent .card{display:flex;flex-direction:column;gap:18px}
+.ent .paso{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;font-size:25px;line-height:1.38}
+.ent .paso i{font:600 20px 'Space Grotesk';width:44px;height:44px;border-radius:12px;background:var(--oscuro);color:var(--claro);display:flex;align-items:center;justify-content:center;font-style:normal}
+.ent .rec{background:var(--oscuro);color:var(--claro)}
+.ent .rec ul{margin:0;padding:0}
+.ent .rec li{list-style:none;font-size:25px;line-height:1.35;padding:12px 0;border-top:1px solid rgba(255,255,255,.14)}
+.ent .rec li:first-child{border-top:0}
+.ent .big{font:600 64px/1 'Space Grotesk';letter-spacing:-.03em}
 .oscuro .card{background:var(--oscuro2)}
 .card p{font-size:25px;color:var(--suave);margin-top:12px} .oscuro .card p{color:var(--suave-o)}
 .oscuro .card h3{color:var(--claro)}
@@ -362,10 +371,10 @@ p{font-size:30px;line-height:1.4}
 <div id="stage">
 
 <!-- 1 · PORTADA -->
-<section id="portada" class="slide oscuro puntos" data-t="Portada" data-notes="Gancho, 30 s, mirando al público y sin leer. «Cada mes, cada docente contratista del departamento necesita tres formatos oficiales, tres firmas y una fecha que cuadre con su planilla de seguridad social. Si algo no cuadra, el cobro se devuelve y el pago se retrasa. Construimos un agente que arma ese paquete, lo valida y lo deja listo para que las personas firmen.»">
+<section id="portada" class="slide oscuro puntos" data-t="Portada" data-notes="Gancho, 30 s, mirando al público y sin leer. «Cada mes, cada docente contratista del departamento necesita tres formatos oficiales, tres firmas y una fecha que cuadre con su planilla de seguridad social. Si algo no cuadra, el cobro se devuelve y el pago se retrasa. Construimos un agente que recuerda el contrato, revisa la planilla de cada mes, arma el paquete y lo deja listo para que las personas firmen.»">
   <p class="ceja a">Agentes de IA (aplicado) · UNAL Manizales</p>
   <h1 class="partir">Tres formatos, tres firmas y una fecha que cuadre</h1>
-  <p class="lead a" style="--d:.9s;margin-top:40px;width:1060px">Un agente que arma el paquete de cobro de los contratistas y lo deja listo para firmar.</p>
+  <p class="lead a" style="--d:.9s;margin-top:40px;width:1060px">El contrato se registra una vez; cada mes, solo la planilla. El agente valida, llena los formatos oficiales y deja los PDF listos para firmar.</p>
   <div class="hojas" aria-hidden="true">
     <div class="hoja" style="--k:0;--x:-120px;--y:30px;--r:-9deg"><b>Certificación de rentas</b><i></i><i style="width:80%"></i><i></i><i style="width:60%"></i><div class="firma">Firma del contratista</div></div>
     <div class="hoja" style="--k:2;--x:125px;--y:40px;--r:8deg"><b>Constancia de cumplimiento</b><i></i><i style="width:70%"></i><i></i><i style="width:85%"></i><div class="firma">Firma de la supervisora</div></div>
@@ -377,7 +386,7 @@ p{font-size:30px;line-height:1.4}
 </section>
 
 <!-- 2 · PROBLEMA -->
-<section id="problema" class="slide" data-t="El problema" data-notes="1 min. Quién lo sufre: el apoyo administrativo del área, que arma los paquetes a mano, y el docente contratista, que espera su pago. Avanza una vez por cada error típico: (1) el riesgo ARL no corresponde al plazo, (2) la planilla es de otro mes, (3) la fecha del cobro es anterior al pago de la planilla o a la terminación. El cuarto avance pone el sello. Frase puente: «Son reglas que una persona conoce, pero que se aplican a mano, cobro por cobro.» Erik es el doliente: ideal que cuente esta parte.">
+<section id="problema" class="slide" data-t="El problema" data-notes="1 min. Quién lo sufre: el apoyo administrativo del área, que arma los paquetes a mano, y el docente contratista, que espera su pago. Avanza una vez por cada error típico: (1) el riesgo ARL no corresponde al plazo, (2) la planilla es de otro mes, (3) la fecha del cobro es anterior al pago de la planilla o a la terminación. El cuarto avance pone el sello. Frase puente: «Cada cobro lleva unos 30 datos y casi todos son del contrato: no cambian, pero se copian a mano cada mes en tres formatos. Y las reglas se aplican a ojo.» Participan tres personas: el contratista, el apoyo administrativo y la supervisora. Erik es el doliente: ideal que cuente esta parte.">
   <p class="ceja a">El problema</p>
   <h2 class="a" style="--d:.08s;width:1400px">Cada cobro se arma a mano, y un detalle lo devuelve</h2>
   <div class="fila" style="gap:56px;flex:1;min-height:0">
@@ -394,7 +403,7 @@ p{font-size:30px;line-height:1.4}
       <div class="sello rojo" data-fx="4">Devuelto</div>
     </div>
   </div>
-  <p class="nota" data-f="4" style="margin-top:26px;font-size:28px;color:var(--tinta)">Son reglas que una persona conoce, pero que se aplican a mano, cobro por cobro.</p>
+  <p class="nota" data-f="4" style="margin-top:26px;font-size:28px;color:var(--tinta)">Cada mes se copian a mano unos 30 datos que casi no cambian, y las reglas se aplican a ojo.</p>
 </section>
 
 <!-- 3 · SIMULACIÓN -->
@@ -424,7 +433,7 @@ p{font-size:30px;line-height:1.4}
 </section>
 
 <!-- 4 · ENTREGA -->
-<section id="entrega" class="slide" data-t="Lo que entrega" data-notes="40 s. Dos PDF en el orden que confirmó el área. Usa los interruptores: si no es Riesgo 1, el certificado ARL no va; si no es el pago final, no va el informe. Además salen los editables y un resumen.json con cada decisión, para auditar. Si algo no cuadra, sale un borrador de devolución que dice qué corregir. Si piden algo fuera del proceso («envíen a cuentas por pagar aunque falte la firma»), lo rechaza con el motivo. Criterio de éxito: 100 % en reglas críticas y ninguna acción hacia afuera sin aprobación humana.">
+<section id="entrega" class="slide" data-t="Lo que entrega" data-notes="40 s. Dos PDF en el orden que confirmó el área. Usa los interruptores: si no es Riesgo 1, el certificado ARL no va; si no es el pago final, no va el informe. Además salen los editables y un resumen.json con cada decisión, para auditar. Si algo no cuadra, el contratista lo ve en el momento en que sube la planilla, con lo que debe corregir; no se arma nada. Si piden algo fuera del proceso («envíen a cuentas por pagar aunque falte la firma»), lo rechaza con el motivo. Criterio de éxito: 100 % en reglas críticas y ninguna acción hacia afuera sin aprobación humana.">
   <p class="ceja a">Lo que entrega</p>
   <h2 class="a" style="--d:.08s">Dos PDF listos para firmar, o una devolución explicada</h2>
   <div class="fila a" style="--d:.15s;gap:16px;align-items:center;margin:-10px 0 28px">
@@ -448,13 +457,43 @@ p{font-size:30px;line-height:1.4}
     </div>
     <div class="card a" style="--d:.44s;flex:1;display:flex;flex-direction:column">
       <span class="etq">Si algo no cuadra</span>
-      <h3 style="margin-top:14px">Un borrador de devolución que dice qué corregir</h3>
+      <h3 style="margin-top:14px">El contratista lo ve al subir la planilla, con lo que debe corregir</h3>
       <div class="relleno"></div>
       <span class="etq">Si piden algo fuera del proceso</span>
       <h3 style="margin-top:14px">Lo rechaza con el motivo</h3>
     </div>
   </div>
   <p class="nota a" style="--d:.6s;margin-top:26px"><b style="color:var(--tinta)">Criterio de éxito:</b> 100 % en las reglas críticas, la ruta correcta en todos los casos y ninguna acción hacia afuera sin aprobación humana.</p>
+</section>
+
+<!-- 5 · ENTRADA -->
+<section id="entrada" class="slide" data-t="Cómo entran los datos" data-notes="50 s. Aquí está el cambio de fondo. Hoy cada cobro vuelve a pedir unos 30 datos que casi no cambian. Una vez, al empezar el contrato: el apoyo administrativo sube la orden en PDF, el modelo la lee con salida estructurada y una persona confirma; el contratista sube su certificado ARL y responde solo lo que falta (correo institucional, si es pensionado, otras órdenes vigentes). Cada mes: el contratista sube la planilla; se lee y se cruza con el contrato con las mismas 20 reglas, al instante, y si algo falla lo ve ahí mismo, sin correos de devolución. Confirma el valor, que ya viene propuesto. El agente recuerda el saldo, los pagos anteriores, el número del pago parcial y la vigencia del ARL. Por qué no un formulario y ya: porque seguiría pidiendo copiar los datos del contrato. Privacidad: se guardan los datos de cada contrato mientras dure, y al modelo no le llegan el nombre ni la cédula. Referencia: SECOP II ya valida así la planilla en los contratos del Estado.">
+  <p class="ceja a">Cómo entran los datos</p>
+  <h2 class="a" style="--d:.08s;width:1500px">Los datos entran una vez; cada mes, solo lo que cambia</h2>
+  <div class="ent">
+    <div class="card a" style="--d:.2s">
+      <span class="etq">Una vez · al empezar el contrato</span>
+      <h3>Registro del contrato</h3>
+      <div class="paso"><i>1</i><span>El apoyo administrativo sube la <b>orden en PDF</b>. El modelo la lee y una persona confirma.</span></div>
+      <div class="paso"><i>2</i><span>El contratista sube su <b>certificado ARL</b> y responde solo lo que falta: correo, si es pensionado, otras órdenes.</span></div>
+    </div>
+    <div class="card a" style="--d:.32s">
+      <span class="etq">Cada mes</span>
+      <h3><span class="big">1 PDF</span> y 1 clic</h3>
+      <div class="paso"><i>1</i><span>El contratista sube la <b>planilla</b>. Se lee y se cruza con el contrato: 20 reglas, al instante.</span></div>
+      <div class="paso"><i>2</i><span>Confirma el valor, que ya viene propuesto. En el pago final revisa el informe que redactó el modelo.</span></div>
+    </div>
+    <div class="card rec a" style="--d:.44s">
+      <span class="etq">Lo que el agente recuerda</span>
+      <ul>
+        <li>El saldo y los pagos anteriores</li>
+        <li>El número del pago parcial</li>
+        <li>La vigencia del certificado ARL</li>
+        <li>La fecha que deben llevar los documentos</li>
+      </ul>
+    </div>
+  </div>
+  <p class="nota a" style="--d:.6s;margin-top:26px"><b style="color:var(--tinta)">Construido y probado</b> (pantalla «Contratos» de la demo). Es el modelo del plan de pagos de SECOP II, que ya valida la planilla en los contratos del Estado; aquí, con los formatos de la UNAL.</p>
 </section>
 
 <!-- 4 · FLUJO -->
@@ -493,7 +532,7 @@ p{font-size:30px;line-height:1.4}
   <h2 class="a" style="--d:.08s">Cada trabajo, a quien lo hace mejor</h2>
   <div class="fila">
     <div class="card a" style="--d:.2s;flex:1"><span class="etq">Reglas en código</span><h3 style="margin-top:14px">Todo lo que tiene una respuesta exacta</h3><p>Plazo, riesgo, meses, aportes, tipo de pago y fecha. 20 validaciones cruzadas entre orden, planilla y certificado. Cero tokens.</p></div>
-    <div class="card a" style="--d:.34s;flex:1;background:var(--oscuro);color:var(--claro)"><span class="etq" style="color:var(--acento)">Claude Haiku 5.5</span><h3 style="margin-top:14px">Solo el texto libre</h3><p style="color:var(--suave-o)">Asigna cada tema del periodo a una obligación de la orden y lo redacta como actividad ejecutada. No ve nombres, cédulas ni valores.</p></div>
+    <div class="card a" style="--d:.34s;flex:1;background:var(--oscuro);color:var(--claro)"><span class="etq" style="color:var(--acento)">Claude Haiku 5.5</span><h3 style="margin-top:14px">Lo que no tiene formato fijo</h3><p style="color:var(--suave-o)">Lee la orden, la planilla y el ARL en PDF, y redacta las actividades del informe. No ve nombres ni cédulas: las reglas los tachan antes.</p></div>
     <div class="card a" style="--d:.48s;flex:1;background:var(--acento)"><span class="etq" style="color:var(--oscuro)">Personas</span><h3 style="margin-top:14px">Lo que tiene consecuencias</h3><p style="color:var(--oscuro)">Aprueban, editan o rechazan antes de enviar. Firman el contratista y la supervisora.</p></div>
   </div>
   <div class="relleno"></div>
@@ -527,7 +566,7 @@ p{font-size:30px;line-height:1.4}
 </section>
 
 <!-- 7 · MODELO -->
-<section id="modelo" class="slide" data-steps="2" data-t="Por qué un modelo" data-notes="30 s. El tema del caso C06 no dice «atender» ni «estudiantes». Avance 1: las reglas por palabras clave lo mandan a «dictar clases» (mal). Avance 2: Haiku lo pone en atención a estudiantes (bien) y aparecen las barras. Reglas 3 de 5; Haiku 5 de 5, y 15 de 15 en vivo con 3 intentos por caso: pass^3 = 5/5, acierta siempre, no de vez en cuando.">
+<section id="modelo" class="slide" data-steps="2" data-t="Por qué un modelo" data-notes="30 s. El tema del caso C06 no dice «atender» ni «estudiantes». Avance 1: las reglas por palabras clave lo mandan a «dictar clases» (mal). Avance 2: Haiku lo pone en atención a estudiantes (bien) y aparecen las barras. Reglas 3 de 5; Haiku 5 de 5, y 15 de 15 en vivo con 3 intentos por caso: pass^3 = 5/5, acierta siempre, no de vez en cuando. Segunda razón, la lectura de los PDF: con el formato del generador, reglas y modelo aciertan el 100 %; con la planilla de otro operador, las reglas leen el 11 % de los campos y Haiku el 99 % (152 de 153). La PILA la emiten varios operadores, cada uno con su formato.">
   <p class="ceja a">Capa 1 · por qué un modelo</p>
   <h2 class="a" style="--d:.08s;margin-bottom:24px">Donde las reglas no alcanzan</h2>
   <div class="modos a" style="--d:.15s">
@@ -549,7 +588,7 @@ p{font-size:30px;line-height:1.4}
     <span class="t">Reglas · línea base</span><span class="track"><i style="background:var(--rojo)" data-w="60%"></i></span><span class="v mal">3 / 5</span>
     <span class="t">Haiku 5.5 · pass^3</span><span class="track"><i style="background:var(--verde)" data-w="100%"></i></span><span class="v ok">5 / 5</span>
   </div>
-  <p class="nota" data-f="2" style="margin-top:14px">Y 15 de 15 en vivo: tres intentos por caso, y acierta los tres en todos.</p>
+  <p class="nota" data-f="2" style="margin-top:14px">Y 15 de 15 en vivo: tres intentos por caso, y acierta los tres en todos. Al leer una planilla con el formato de otro operador: reglas 11 % de los campos, Haiku 99 %.</p>
 </section>
 
 <!-- 8 · RESULTADOS -->
@@ -593,7 +632,7 @@ p{font-size:30px;line-height:1.4}
       <text class="centro2" id="tri-c2" x="350" y="398">las tres juntas: riesgo de fuga</text>
     </svg>
     <div class="col" style="flex:1;gap:18px">
-      <div class="corte" data-f="1"><span class="n">1</span><div><h3>Lo que ve el modelo</h3><p>Solo obligaciones y temas. Nombres, cédulas y valores se quedan en el código. Expedientes sintéticos (Ley 1581).</p></div></div>
+      <div class="corte" data-f="1"><span class="n">1</span><div><h3>Lo que ve el modelo</h3><p>Obligaciones, temas y el texto de los PDF con el nombre y la cédula tachados por las reglas. Solo se aceptan PDF sintéticos (Ley 1581).</p></div></div>
       <div class="corte" data-f="2"><span class="n">2</span><div><h3>Lo que entra y sale</h3><p>Temas con correos, enlaces, porcentajes u órdenes se retienen. Lo que redacta el modelo pasa otro filtro.</p></div></div>
       <div class="corte" data-f="3"><span class="n">3</span><div><h3>A quién y cuándo se envía</h3><p>El destinatario sale de la configuración, nunca del expediente ni del modelo. Y solo después de que una persona aprueba.</p></div></div>
     </div>
@@ -601,12 +640,12 @@ p{font-size:30px;line-height:1.4}
 </section>
 
 <!-- 10 · COSTOS -->
-<section id="costos" class="slide oscuro puntos" data-t="Costos" data-notes="30 s. US$ 0,0002 por paquete con informe: 1.267 tokens de entrada y 205 de salida con Haiku 5.5. Mueve el deslizador: con 40 cobros al mes (supuesto, falta confirmarlo con el área) es menos de un centavo de dólar. La métrica es costo por tarea acertada, no por llamada. Frase clave: «El costo real no son los tokens: son las horas de las personas y cada devolución que retrasa un pago.»">
+<section id="costos" class="slide oscuro puntos" data-t="Costos" data-notes="30 s. Unos US$ 0,0004 por cobro, todo incluido: leer la planilla cada mes (US$ 0,0002), y repartidos en el contrato el registro (orden y ARL, US$ 0,0004 una vez) y la redacción del informe final (US$ 0,0002). Supuesto: contrato de 4 meses. Mueve el deslizador: con 40 cobros al mes (supuesto, falta confirmarlo con el área) son menos de dos centavos de dólar. La métrica es costo por tarea acertada, no por llamada. Frase clave: «El costo real no son los tokens: son las horas de las personas y cada devolución que retrasa un pago.»">
   <p class="ceja a">Costos medidos</p>
   <div class="fila" style="gap:80px;align-items:center;margin-top:10px">
     <div class="col a" style="--d:.1s;flex:1;gap:10px">
-      <p class="cifra"><small>US$ </small><span id="cifra">0,0002</span></p>
-      <p class="lead">por paquete con informe</p>
+      <p class="cifra"><small>US$ </small><span id="cifra">0,0004</span></p>
+      <p class="lead">por cobro, todo incluido</p>
       <div class="tok">
         <span>entrada</span><span class="track"><i style="--w:100%"></i></span><b>1.267 tk</b>
         <span>salida</span><span class="track"><i style="--w:16.2%"></i></span><b>205 tk</b>
@@ -619,12 +658,12 @@ p{font-size:30px;line-height:1.4}
         <div><span class="etq">al mes</span><div class="res" id="mes">US$ 0,0092</div></div>
         <div style="text-align:right"><span class="etq">al año</span><div class="res" style="font-size:40px;color:var(--claro)" id="anio">US$ 0,11</div></div>
       </div>
-      <p class="nota" style="font-size:19px;margin-top:18px">cobros × US$ 0,000229 por paquete (medido con Haiku 5.5)</p>
+      <p class="nota" style="font-size:19px;margin-top:18px">cobros × US$ 0,000385 por cobro: leer la planilla, más el registro y el informe repartidos en un contrato de 4 meses (medido con Haiku 5.5)</p>
     </div>
   </div>
   <div class="relleno"></div>
   <div class="fila">
-    <div class="card a" style="--d:.5s;flex:1"><h3>Las reglas no gastan tokens</h3><p>Validaciones, cálculos y documentos salen del código. Solo la redacción usa el modelo.</p></div>
+    <div class="card a" style="--d:.5s;flex:1"><h3>Las reglas no gastan tokens</h3><p>Validaciones, cálculos y documentos salen del código. El modelo solo lee los PDF y redacta el informe.</p></div>
     <div class="card a" style="--d:.62s;flex:1"><h3>Costo por tarea acertada</h3><p>No por llamada: un modelo barato que falla sale caro. Toda la evaluación en vivo costó menos de un centavo.</p></div>
     <div class="card a" style="--d:.74s;flex:1;background:var(--acento)"><h3 style="color:var(--oscuro)">El costo real es otro</h3><p style="color:var(--oscuro)">Las horas de las personas armando paquetes y cada devolución que retrasa un pago.</p></div>
   </div>
@@ -640,15 +679,15 @@ p{font-size:30px;line-height:1.4}
 </section>
 
 <!-- 12 · RUTA -->
-<section id="ruta" class="slide" data-t="Hoja de ruta" data-notes="30 s. Hoy: flujo de nivel 2 desplegado. Para la entrega final: leer con el modelo los PDF que sube el contratista (orden, planilla y ARL); hoy el expediente entra estructurado. Con el área: correo institucional en vez de la bandeja simulada, con la misma aprobación. Después: consultar los procedimientos oficiales como contexto (RAG). Cada capa entra con su prueba y su costo medido.">
+<section id="ruta" class="slide" data-t="Hoja de ruta" data-notes="30 s. Hoy: el motor y la puerta de entrada: el contrato se registra una vez leyendo la orden y el ARL, y cada mes se lee la planilla y se valida al instante. Para la entrega final: las excepciones del mes en lenguaje natural, confirmadas por una persona. Con el área: un piloto con la cuenta institucional y la medición de tiempos y devoluciones. Después: verificar la planilla contra la fuente, como hace SECOP II con SISPRO, y llevarlo a otras dependencias. Cada capa entra con su prueba y su costo medido.">
   <p class="ceja a">Hoja de ruta</p>
   <h2 class="a" style="--d:.08s">Lo que sigue, capa por capa</h2>
   <div class="linea-t a" style="--d:.2s"><i id="ruta-i"></i></div>
   <div class="hitos">
-    <div class="hito hoy a" style="--d:.3s"><div class="pin"></div><div class="card"><span class="etq">Hoy</span><h3 style="margin-top:12px">Flujo desplegado</h3><p>Reglas, Haiku para redactar, dos pausas humanas y 152 pruebas.</p></div></div>
-    <div class="hito" data-f="1"><div class="pin"></div><div class="card"><span class="etq">Entrega final</span><h3 style="margin-top:12px">Leer los PDF</h3><p>Extraer orden, planilla y certificado ARL de lo que sube el contratista, con las mismas validaciones detrás.</p></div></div>
-    <div class="hito" data-f="2"><div class="pin"></div><div class="card"><span class="etq">Con el área</span><h3 style="margin-top:12px">Correo real</h3><p>El correo institucional en vez de la bandeja simulada, con la misma aprobación antes de enviar.</p></div></div>
-    <div class="hito" data-f="3"><div class="pin"></div><div class="card"><span class="etq">Después</span><h3 style="margin-top:12px">Consultar los procedimientos</h3><p>Responder dudas del proceso con los documentos oficiales del área como contexto.</p></div></div>
+    <div class="hito hoy a" style="--d:.3s"><div class="pin"></div><div class="card"><span class="etq">Hoy</span><h3 style="margin-top:12px">Motor y puerta de entrada</h3><p>Registro del contrato, lectura de la planilla con validación al instante, formatos oficiales, los dos PDF y pausas humanas.</p></div></div>
+    <div class="hito" data-f="1"><div class="pin"></div><div class="card"><span class="etq">Entrega final</span><h3 style="margin-top:12px">Lenguaje natural</h3><p>Las excepciones del mes en una frase («este mes cobro solo 2 millones»), interpretadas por el modelo y confirmadas por una persona.</p></div></div>
+    <div class="hito" data-f="2"><div class="pin"></div><div class="card"><span class="etq">Con el área</span><h3 style="margin-top:12px">Piloto</h3><p>Una dependencia, la cuenta institucional y la medición de tiempos y devoluciones antes y después.</p></div></div>
+    <div class="hito" data-f="3"><div class="pin"></div><div class="card"><span class="etq">Después</span><h3 style="margin-top:12px">Verificar en la fuente</h3><p>Confirmar el pago de la planilla contra la fuente, como hace SECOP II, y llevarlo a otras dependencias.</p></div></div>
   </div>
 </section>
 
@@ -666,10 +705,10 @@ p{font-size:30px;line-height:1.4}
 </section>
 
 <!-- 14 · CIERRE -->
-<section id="cierre" class="slide acento" data-t="Cierre" data-notes="15 s. Decirlo despacio: «Reglas donde se puede, modelo solo donde hace falta, persona antes de enviar. No queremos quitarle la firma a nadie: queremos que cuando el formato llegue a la firma, ya esté bien.» Pausa y abrir a preguntas. Si preguntan por qué no un agente autónomo: porque el camino es conocido y las reglas lo deciden mejor.">
+<section id="cierre" class="slide acento" data-t="Cierre" data-notes="15 s. Decirlo despacio: «Los datos una vez, reglas donde se puede, modelo solo donde hace falta, persona antes de enviar. No queremos quitarle la firma a nadie: queremos que cuando el formato llegue a la firma, ya esté bien.» Pausa y abrir a preguntas. Si preguntan por qué no un agente autónomo: porque el camino es conocido y las reglas lo deciden mejor.">
   <p class="ceja a">En una frase</p>
   <h1>
-    <span class="a" style="--d:.15s">Reglas donde se puede,</span>
+    <span class="a" style="--d:.15s">Los datos una vez, reglas donde se puede,</span>
     <span class="a" style="--d:.75s">modelo solo donde hace falta,</span>
     <span class="a" style="--d:1.35s">persona antes de enviar.</span>
   </h1>
@@ -848,7 +887,7 @@ p{font-size:30px;line-height:1.4}
       { t: 'Firma y pago', s: 'las personas firman' }
     ];
     const AG = [
-      { t: 'Entra el expediente', s: 'orden, planilla, ARL y temas' },
+      { t: 'Sube la planilla', s: 'el contrato ya está registrado' },
       { t: 'Filtro de entrada', s: 'retiene correos, enlaces y porcentajes' },
       { t: 'Reglas en código', s: 'riesgo, meses, aportes y fecha · 0 tokens' },
       { t: 'Validaciones cruzadas', s: 'V01–V20, documento contra documento' },
@@ -1199,7 +1238,7 @@ p{font-size:30px;line-height:1.4}
   };
 
   // costos: calculadora
-  const PRECIO = 0.000229; // US$ por paquete con informe (resultados/j7.md)
+  const PRECIO = 0.000385; // US$ por cobro: planilla + registro e informe repartidos (resultados/extraccion.md y j7.md)
   const usd = v => 'US$ ' + v.toLocaleString('es-CO', { minimumFractionDigits: v < 1 ? (v < 0.1 ? 4 : 2) : 2, maximumFractionDigits: v < 0.1 ? 4 : 2 });
   const rango = $('#cobros');
   const calc = () => {
