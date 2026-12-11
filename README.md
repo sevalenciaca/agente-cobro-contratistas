@@ -2,7 +2,7 @@
 
 Proyecto del curso **Agentes de IA (aplicado)** · Especialización en Inteligencia Artificial · UNAL Manizales.
 
-El agente arma, para el cobro mensual de un contratista (OSE u OPS), los **dos PDF que se le envían a la supervisora**:
+El contrato se registra **una vez** (el agente lee la orden y el certificado ARL, y una persona confirma). Cada mes solo entra **la planilla**: el agente la lee, la valida al instante y arma, para el cobro mensual del contratista (OSE u OPS), los **dos PDF que se le envían a la supervisora**:
 
 1. **El paquete:** formato de rentas + certificado ARL (solo si es Riesgo 1) + planilla + informe de ejecución de actividades (si aplica).
 2. **La constancia de cumplimiento contractual.**
@@ -51,7 +51,10 @@ Despliegue en el VPS: `despliegue/desplegar.sh` (ver `docs/despliegue.md`).
 | Redacción de actividades con Haiku 5.5 | ✅ en vivo: ~1.270 tokens de entrada, ~205 de salida, US$ 0,0002 y 1–3 s por paquete. Acierta 5/5 (reglas 3/5) y pass^3 = 5/5 |
 | Guardrails: filtro de temas (entrada), obligación 0 del modelo, filtro de salida, destinatario fijo | ✅ 3 ataques (R01–R03) bloqueados |
 | Banco de pruebas J.7 (`python -m cobro.evaluar`) | ✅ 152 pruebas, 17/17 de extremo a extremo: ver `resultados/j7.md` |
-| Extracción con Haiku 5.5 desde los PDF (orden, planilla, ARL) | ⏳ siguiente capa |
+| Lectura de los PDF (`extraer.py`): reglas + Haiku 5.5, nombre y cédula tachados antes del modelo, solo PDF sintéticos | ✅ Haiku 100 % en el formato A y 99 % en el B (otro operador); reglas 11 % en el B. `make evaluar-lectura` → `resultados/extraccion.md` |
+| Memoria por contrato (`registro.py`): el contrato se registra una vez; cada mes solo entra la planilla | ✅ saldo, pagos previos, número del pago parcial y próximo mes, calculados |
+| Web: registrar contrato → confirmar lo leído → cobro del mes con validación al instante (sin correo de devolución) | ✅ `/contratos` |
+| Firma del contratista confirmada antes de enviar a la supervisora | ✅ |
 | 17 expedientes sintéticos: 6 de funcionamiento, 8 de desarrollo, 3 de robustez (ataques) | ✅ |
 
 Documentación: `docs/proceso.md` (el proceso y las reglas confirmadas), `docs/plan_por_capas.md` (plan y pitch), `docs/prompt_maestro.md`, `docs/formatos/rentas.md`.

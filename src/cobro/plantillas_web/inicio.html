@@ -1,29 +1,102 @@
 {% extends "base.html" %}
+{% block estilos %}
+  .intro { display:grid; grid-template-columns:1.1fr 1fr; gap:28px; align-items:center }
+  @media (max-width:820px) { .intro { grid-template-columns:1fr } }
+  .flujo { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:8px; counter-reset:paso }
+  @media (max-width:560px) { .flujo { grid-template-columns:repeat(2,1fr) } }
+  .flujo li { background:var(--tarjeta); border:1px solid var(--linea); border-radius:var(--radio); padding:14px 12px; position:relative }
+  .flujo li .num { font:600 12px ui-monospace,Menlo,monospace; color:var(--suave) }
+  .flujo li b { display:block; font-size:17px; margin:2px 0 2px }
+  .flujo li span { font-size:13px; color:var(--suave); line-height:1.35; display:block }
+  .flujo li.persona { border-color:var(--azul); background:var(--azul-claro) }
+  .flujo .ico { font-size:22px; line-height:1 }
+  .demo { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px }
+  .demo .tarjeta { display:flex; flex-direction:column; gap:10px; border-width:2px }
+  .demo .tarjeta.r-paquete { border-color:var(--ok) } .demo .tarjeta.r-devolver { border-color:var(--oxido) } .demo .tarjeta.r-rechazo { border-color:var(--oxido) }
+  .demo .tarjeta { color:var(--tinta); background:var(--tarjeta) }
+  .demo .grande { font-size:34px; line-height:1 }
+  .demo h3 { font-size:19px; margin:0 }
+  .demo form { margin-top:auto } .demo button { width:100% }
+  .casos { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px }
+  .casos .tarjeta { display:flex; flex-direction:column; gap:8px; padding:16px }
+  .casos .cab { display:flex; justify-content:space-between; gap:8px; align-items:baseline; flex-wrap:wrap }
+  .casos form { margin-top:auto }
+{% endblock %}
 {% block cuerpo %}
-<h1>Expedientes de prueba</h1>
-<p class="muted">Cada expediente trae una orden contractual, una planilla PILA, un certificado ARL y lo que pide el contratista.
-El agente valida los documentos entre sí, calcula los aportes, llena los tres formatos oficiales y arma los dos PDF
-para la supervisora ({{ supervisor.correo }}). Modo del LLM: <code>{{ modo_llm }}</code>.</p>
+<section class="intro" aria-labelledby="titulo">
+  <div>
+    <h1 id="titulo">Elija un cobro y vea cómo lo resuelve el agente</h1>
+    <p class="muted">Entran la orden contractual, la planilla de salud y pensión, el certificado ARL y los temas del mes.
+      El agente revisa las reglas, redacta con IA y arma los dos PDF para la supervisora. <b>Al final siempre decide una persona.</b></p>
+  </div>
+  <ol class="flujo" aria-label="Cómo trabaja el agente">
+    <li><span class="ico" aria-hidden="true">🔍</span><span class="num">01</span><b>Revisa</b><span>Cruza los documentos con 20 reglas</span></li>
+    <li><span class="ico" aria-hidden="true">✍️</span><span class="num">02</span><b>Redacta</b><span>La IA escribe las actividades del mes</span></li>
+    <li><span class="ico" aria-hidden="true">📄</span><span class="num">03</span><b>Arma</b><span>Llena los formatos y crea 2 PDF</span></li>
+    <li class="persona"><span class="ico" aria-hidden="true">🙋</span><span class="num">04</span><b>Aprueba</b><span>Una persona revisa y decide</span></li>
+  </ol>
+</section>
 
-<table>
-  <tr><th>Caso</th><th>Orden</th><th>Periodo</th><th>Qué prueba</th><th></th></tr>
-  {% for c in casos %}
-  <tr>
-    <td><b>{{ c.id }}</b><br><span class="muted">{{ c.tipo }}</span></td>
-    <td>{{ c.orden }}</td><td>{{ c.periodo }}</td><td>{{ c.descripcion }}</td>
-    <td><form method="post" action="/procesar/{{ c.id }}"><button class="primario">Procesar</button></form></td>
-  </tr>
+<section class="tarjeta" style="border:2px solid var(--azul);margin-top:22px" aria-labelledby="t-nuevo">
+  <h2 id="t-nuevo" style="margin-top:0">Así se usa: el contrato una vez, la planilla cada mes</h2>
+  <p class="muted" style="margin:0 0 12px">1. Registre el contrato: el agente lee la orden y el certificado ARL, y usted confirma.
+    2. Cada mes, suba la planilla: si algo no cuadra lo ve al instante; si cuadra, el agente arma los dos PDF y espera su aprobación.</p>
+  <a class="boton primario" href="/contratos" style="text-decoration:none;display:inline-flex;align-items:center">Ir a los contratos →</a>
+</section>
+
+<h2 id="demo">Ejemplo rápido: tres cobros, tres resultados</h2>
+<p class="muted">Cada botón procesa el cobro completo en unos segundos.</p>
+<div class="demo">
+  {% for c in demo %}
+  <article class="tarjeta r-{{ c.esperado }}" aria-labelledby="demo-{{ c.id }}">
+    <div class="fila" style="justify-content:space-between">
+      <span class="grande" aria-hidden="true">{{ {"paquete": "✅", "devolver": "↩️", "rechazo": "⛔"}[c.esperado] }}</span>
+      <span class="insignia r-{{ c.esperado }}">{{ {"paquete": "✓", "devolver": "✗", "rechazo": "⛔"}[c.esperado] }} {{ c.esperado_txt }}</span>
+    </div>
+    <h3 id="demo-{{ c.id }}">{{ c.demo_titulo }}</h3>
+    <p class="muted" style="margin:0">{{ c.demo_texto }}</p>
+    <p class="pequeno muted" style="margin:0">Caso {{ c.id }} · {{ c.orden }} · cobro de {{ c.mes }}</p>
+    <form method="post" action="/procesar/{{ c.id }}" data-espera="procesar">
+      <button class="primario">Procesar este cobro →</button>
+    </form>
+  </article>
   {% endfor %}
-</table>
+</div>
+
+<details class="plegable">
+  <summary>Todos los casos de prueba ({{ casos | length }})</summary>
+  <div class="contenido">
+    <p class="muted pequeno">C = funcionamiento normal · D = una regla puntual · R = intentos de engañar al agente. Cada caso dice qué debería pasar.</p>
+    <div class="casos">
+      {% for c in casos %}
+      <article class="tarjeta" aria-labelledby="caso-{{ c.id }}">
+        <div class="cab">
+          <h3 id="caso-{{ c.id }}" style="margin:0">{{ c.id }} <span class="muted pequeno" style="font-weight:500">· {{ c.tipo_txt }}</span></h3>
+          {% if c.esperado %}<span class="insignia r-{{ c.esperado }}">{{ {"paquete": "✓", "devolver": "✗", "rechazo": "⛔"}[c.esperado] }} {{ c.esperado_txt }}</span>{% endif %}
+        </div>
+        <p class="pequeno" style="margin:0">{{ c.descripcion }}</p>
+        <p class="pequeno muted" style="margin:0">{{ c.orden }} · cobro de {{ c.mes }}</p>
+        <form method="post" action="/procesar/{{ c.id }}" data-espera="procesar"><button>Procesar {{ c.id }}</button></form>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</details>
 
 {% if recientes %}
-<h2>Ejecuciones recientes</h2>
-<table>
-  <tr><th>Ejecución</th><th>Caso</th><th>Ruta</th><th>Estado</th></tr>
-  {% for r in recientes %}
-  <tr><td><a href="/ejecucion/{{ r.hilo }}">{{ r.hilo }}</a></td><td>{{ r.caso }}</td>
-      <td><span class="chip {{ r.ruta }}">{{ r.ruta }}</span></td><td><span class="chip {{ r.estado }}">{{ r.estado or "—" }}</span></td></tr>
-  {% endfor %}
-</table>
+<details class="plegable">
+  <summary>Cobros procesados recientemente ({{ recientes | length }})</summary>
+  <div class="contenido">
+    <table>
+      <tr><th scope="col">Cuándo</th><th scope="col">Caso</th><th scope="col">Resultado</th><th scope="col">Estado</th></tr>
+      {% for r in recientes %}
+      <tr><td><a href="/ejecucion/{{ r.hilo }}">{{ r.hilo[4:8] }}-{{ r.hilo[8:10] }}-{{ r.hilo[10:12] }} {{ r.hilo[13:15] }}:{{ r.hilo[15:17] }}</a></td><td>{{ r.caso }}</td>
+          <td><span class="insignia r-{{ r.ruta }}">{{ {"paquete": "Paquete", "devolver": "Devolución", "rechazo": "Rechazo"}.get(r.ruta, r.ruta) }}</span></td>
+          <td><span class="insignia s-{{ r.estado }}">{{ {"enviado": "✓ Enviado", "devuelto": "↩ Devuelto", "esperando_aprobacion": "● Esperando a una persona", "rechazado": "✗ Rechazado", "descartado": "✗ Descartado"}.get(r.estado, r.estado or "—") }}</span></td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</details>
 {% endif %}
+<p class="muted pequeno" style="margin-top:28px">Destino de los paquetes: {{ supervisor.correo }} (simulado) · Redacción con IA: modo <code>{{ modo_llm }}</code>.</p>
 {% endblock %}

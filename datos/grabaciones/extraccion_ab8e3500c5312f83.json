@@ -1,0 +1,15 @@
+{
+  "tipo": "arl",
+  "texto": "CERTIFICADO DE AFILIACIÓN AL SISTEMA GENERAL DE RIESGOS\nLABORALES\nARL SINTÉTICA S.A. certifica que:\n[NOMBRE], identificado(a) con [DOCUMENTO], se encuentra afiliado(a) como\ntrabajador(a) independiente con contrato de prestación de servicios.\nContratante Clase de riesgo Vigencia desde Vigencia hasta Estado\nUNIVERSIDAD NACIONAL DE COLOMBIA 1 (I) 10/02/2026 12/06/2026 ACTIVA\nSe expide a solicitud del interesado.\n",
+  "salida": {
+    "clase_riesgo": 1,
+    "vigencia_desde": "2026-02-10",
+    "vigencia_hasta": "2026-06-12"
+  },
+  "meta": {
+    "tokens_entrada": 971,
+    "tokens_salida": 49,
+    "latencia_s": 0.927,
+    "costo_usd": 0.00012160000000000001
+  }
+}

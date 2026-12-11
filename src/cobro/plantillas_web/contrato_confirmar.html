@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block titulo %}Confirmar el contrato · CobroListo{% endblock %}
+{% block estilos %}
+  .rej { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0 18px }
+  input[type=text], input[type=date], select { width:100%; font:inherit; padding:10px 12px; border:1.5px solid var(--linea); border-radius:10px; background:#fff }
+  .falta { border-left:6px solid var(--ambar); background:var(--ambar-claro) }
+  .leido { font:600 12px ui-monospace,Menlo,monospace; color:var(--suave); margin-left:6px }
+{% endblock %}
+{% block cuerpo %}
+<a class="volver" href="/contratos" style="font-weight:600;text-decoration:none">← Contratos</a>
+<h1>Confirme lo que leyó el agente</h1>
+<p class="muted">Revise cada dato contra la orden. Puede corregir cualquiera. Al confirmar, el contrato queda registrado y no se vuelve a pedir.</p>
+<p class="pequeno muted">
+  {% for l in lecturas %}{{ "Orden" if l.tipo == "orden" else "Certificado ARL" }}: leído con
+  <b>{{ "IA (Claude Haiku 5.5)" if l.fuente == "llm" else "reglas" }}</b>{% if l.fuente == "llm" %} · {{ l.tokens_entrada }} / {{ l.tokens_salida }} tokens · US$ {{ "%.5f"|format(l.costo_usd) }}{% endif %}{% if l.nota %} · {{ l.nota }}{% endif %}.
+  {% endfor %} Al modelo no le llegan el nombre ni la cédula: los leen las reglas.
+</p>
+
+<form method="post" action="/contratos/guardar">
+  <input type="hidden" name="token" value="{{ token }}">
+  <input type="hidden" name="origen" value="{{ s.origen or '' }}">
+  <section class="tarjeta">
+    <h2 style="margin-top:0">La orden contractual</h2>
+    <div class="rej">
+      <div><label for="tipo">Tipo</label><input id="tipo" name="tipo" type="text" value="{{ o.tipo or '' }}" required></div>
+      <div><label for="numero">Número</label><input id="numero" name="numero" type="text" value="{{ o.numero or '' }}" required></div>
+      <div><label for="anio">Año</label><input id="anio" name="anio" type="text" value="{{ o.anio or '' }}" required></div>
+      <div><label for="empresa_quipu">Empresa QUIPU</label><input id="empresa_quipu" name="empresa_quipu" type="text" value="{{ o.empresa_quipu or '' }}" required></div>
+      <div><label for="contratista_nombre">Contratista</label><input id="contratista_nombre" name="contratista_nombre" type="text" value="{{ o.contratista_nombre or '' }}" required></div>
+      <div><label for="contratista_documento">Documento</label><input id="contratista_documento" name="contratista_documento" type="text" value="{{ o.contratista_documento or '' }}" required></div>
+      <div><label for="valor_total">Valor total</label><input id="valor_total" name="valor_total" type="text" value="{{ o.valor_total or '' }}" required></div>
+      <div><label for="fecha_inicio">Inicio</label><input id="fecha_inicio" name="fecha_inicio" type="date" value="{{ o.fecha_inicio or '' }}" required></div>
+      <div><label for="fecha_fin">Fin</label><input id="fecha_fin" name="fecha_fin" type="date" value="{{ o.fecha_fin or '' }}" required></div>
+    </div>
+    <label for="objeto">Objeto</label><textarea id="objeto" name="objeto" required>{{ o.objeto or '' }}</textarea>
+    <label for="obligaciones">Obligaciones específicas (una por línea)</label>
+    <textarea id="obligaciones" name="obligaciones" style="min-height:140px" required>{{ (o.obligaciones or []) | join("\n") }}</textarea>
+  </section>
+
+  {% if a %}
+  <section class="tarjeta" style="margin-top:16px">
+    <h2 style="margin-top:0">El certificado ARL</h2>
+    <div class="rej">
+      <div><label for="clase_riesgo">Clase de riesgo</label><input id="clase_riesgo" name="clase_riesgo" type="text" value="{{ a.clase_riesgo or '' }}"></div>
+      <div><label for="vigencia_desde">Vigente desde</label><input id="vigencia_desde" name="vigencia_desde" type="date" value="{{ a.vigencia_desde or '' }}"></div>
+      <div><label for="vigencia_hasta">Vigente hasta</label><input id="vigencia_hasta" name="vigencia_hasta" type="date" value="{{ a.vigencia_hasta or '' }}"></div>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="tarjeta falta" style="margin-top:16px">
+    <h2 style="margin-top:0">Lo que no está en los documentos</h2>
+    <p class="pequeno muted" style="margin:0">Se pregunta una sola vez.{% if s.origen %} Para la demostración vienen los del caso sintético {{ s.origen }}.{% endif %}</p>
+    <div class="rej">
+      <div><label for="codigo_sgf">Código SGF de la empresa</label><input id="codigo_sgf" name="codigo_sgf" type="text" value="{{ s.codigo_sgf or '' }}"></div>
+      <div><label for="correo">Correo institucional del contratista</label><input id="correo" name="correo" type="text" value="{{ s.correo or '' }}" placeholder="nombre@unal.edu.co"></div>
+      <div><label for="pensionado">¿Es pensionado?</label>
+        <select id="pensionado" name="pensionado"><option value="no">No</option><option value="si" {{ "selected" if s.pensionado }}>Sí</option></select></div>
+      <div><label for="pagos_anteriores">Pagos ya cobrados antes de CobroListo</label>
+        <input id="pagos_anteriores" name="pagos_anteriores" type="text" value="{{ (s.pagos_anteriores or []) | join(', ') }}" placeholder="p. ej. 3000000, 3000000"></div>
+    </div>
+  </section>
+  <p><button class="primario">Confirmar y registrar el contrato</button></p>
+</form>
+{% endblock %}

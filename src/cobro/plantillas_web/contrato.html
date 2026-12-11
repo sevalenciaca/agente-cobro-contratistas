@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block titulo %}{{ c.id }} · CobroListo{% endblock %}
+{% set ESTADOS = {"esperando_aprobacion": "Esperando aprobación", "enviado": "Enviado a la supervisora", "por_corregir": "Por corregir (no se armó)",
+                  "descartado": "Descartado", "rechazado": "Rechazado", "devuelto": "Devuelto"} %}
+{% macro pesos(v) %}${{ "{:,}".format(v or 0).replace(",", ".") }}{% endmacro %}
+{% block estilos %}
+  .dos { display:grid; grid-template-columns:1.2fr 1fr; gap:18px; align-items:start } @media (max-width:880px) { .dos { grid-template-columns:1fr } }
+  .memoria dl { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin:0 } .memoria dt { color:var(--suave) } .memoria dd { margin:0; font-weight:600 }
+  input[type=text], select, input[type=file] { width:100%; font:inherit; padding:10px 12px; border:1.5px solid var(--linea); border-radius:10px; background:#fff }
+  .error { border-left:6px solid var(--oxido); background:var(--oxido-claro); padding:12px 16px; border-radius:10px }
+  .corregir { border:2px solid var(--oxido) } .corregir li { margin:6px 0 }
+  .alerta { border-left:6px solid var(--ambar); background:var(--ambar-claro); padding:10px 14px; border-radius:10px }
+  table { width:100%; border-collapse:collapse } td, th { text-align:left; padding:8px 6px; border-bottom:1px solid var(--linea) }
+{% endblock %}
+{% block cuerpo %}
+<a href="/contratos" style="font-weight:600;text-decoration:none">← Contratos</a>
+<h1>{{ c.orden.tipo }} {{ c.orden.numero }}-{{ c.orden.anio }} · {{ c.orden.contratista_nombre }}</h1>
+<p class="muted" style="margin-top:0">{{ c.id }} · {{ c.orden.contratista_documento }} · del {{ c.orden.fecha_inicio }} al {{ c.orden.fecha_fin }}{% if c.origen %} · caso sintético {{ c.origen }}{% endif %}</p>
+
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+{% if problemas %}
+<section class="tarjeta corregir" role="alert" aria-labelledby="t-corregir">
+  <h2 id="t-corregir" style="margin-top:0">✗ Antes de armar el cobro hay que corregir esto</h2>
+  <p class="muted" style="margin:0">El agente no armó nada. Corrija y vuelva a subir la planilla: no hace falta esperar una devolución.</p>
+  <ul>{% for h in problemas %}<li><b>{{ h.codigo }}</b> · {{ h.mensaje }}</li>{% endfor %}</ul>
+  {% for h in alertas %}<p class="alerta">⚠ <b>{{ h.codigo }}</b> · {{ h.mensaje }}</p>{% endfor %}
+  {% if planilla %}<p class="pequeno muted">Planilla leída con {{ "IA (Claude Haiku 5.5)" if planilla.lectura.fuente == "llm" else "reglas" }}: No. {{ planilla.campos.numero }} · periodo {{ planilla.campos.periodo }} · pagada: {{ "sí" if planilla.campos.pagada else "no" }} · IBC {{ pesos(planilla.campos.ibc) }}{% if planilla.lectura.nota %} · {{ planilla.lectura.nota }}{% endif %}</p>{% endif %}
+</section>
+{% endif %}
+
+<div class="dos" style="margin-top:18px">
+  <section class="tarjeta" aria-labelledby="t-mes">
+    <h2 id="t-mes" style="margin-top:0">Cobro del mes</h2>
+    <p class="muted" style="margin-top:0">El contratista sube la planilla y confirma. Lo demás ya lo sabe el agente.</p>
+    <form method="post" action="/contratos/{{ c.id }}/cobro" enctype="multipart/form-data" data-espera="procesar">
+      <label for="periodo">Mes que se cobra</label>
+      <select id="periodo" name="periodo">{% for p in periodos %}<option value="{{ p }}" {{ "selected" if p == periodo }}>{{ p }}</option>{% endfor %}</select>
+      <label for="planilla">Planilla pagada (PDF)</label>
+      <input id="planilla" name="planilla" type="file" accept="application/pdf" {{ "required" if not c.origen }}>
+      {% if c.origen %}
+      <p class="pequeno muted" style="margin:6px 0 0">Para la demostración puede dejarlo vacío: se usa la planilla sintética del caso {{ c.origen }} en el formato
+        <select name="formato" style="width:auto;display:inline-block;padding:4px 8px"><option value="A">A (el del generador)</option><option value="B">B (otro operador)</option></select>.</p>
+      {% endif %}
+      <label for="valor">Valor que se cobra{% if propuesta.clase != "parcial" %} (pago {{ "final: el saldo" if propuesta.clase == "final" else "único" }}){% endif %}</label>
+      <input id="valor" name="valor" type="text" value="{{ propuesta.valor }}" {{ "readonly" if propuesta.clase != "parcial" }}>
+      <p class="pequeno muted" style="margin:4px 0 0">Propuesto por el agente: {{ "pago parcial No. %s" % propuesta.numero if propuesta.clase == "parcial" else "pago " ~ propuesta.clase }} · saldo {{ pesos(propuesta.saldo) }}.</p>
+      {% if propuesta.informe %}
+      <label for="temas">Actividades del contrato (pago {{ propuesta.clase }}: va el informe de ejecución)</label>
+      <textarea id="temas" name="temas" style="min-height:120px" placeholder="Una por línea, como las escribiría usted. La IA las reparte entre las obligaciones y las redacta.">{{ temas }}</textarea>
+      {% endif %}
+      <p><button class="primario">Revisar y armar el cobro →</button></p>
+    </form>
+  </section>
+
+  <section class="tarjeta memoria" aria-labelledby="t-mem">
+    <h2 id="t-mem" style="margin-top:0">Lo que el agente recuerda</h2>
+    <dl>
+      <dt>Valor total</dt><dd>{{ pesos(c.orden.valor_total) }}</dd>
+      <dt>Ya cobrado</dt><dd>{{ pesos(previos | sum) }} ({{ previos | length }} pago{{ "s" if previos | length != 1 }})</dd>
+      <dt>Saldo</dt><dd>{{ pesos(propuesta.saldo) }}</dd>
+      <dt>Riesgo ARL</dt><dd>{{ "Riesgo %s" % riesgo if riesgo else "No aplica (30 días o menos)" }}</dd>
+      <dt>Certificado ARL</dt><dd>{{ "vigente del %s al %s" % (c.arl.vigencia_desde, c.arl.vigencia_hasta) if c.arl else "no registrado" }}</dd>
+      <dt>Correo</dt><dd>{{ c.correo or "—" }}</dd>
+      <dt>Pensionado</dt><dd>{{ "Sí" if c.pensionado else "No" }}</dd>
+      <dt>Obligaciones</dt><dd>{{ c.orden.obligaciones | length }}</dd>
+    </dl>
+  </section>
+</div>
+
+<section class="tarjeta" style="margin-top:18px" aria-labelledby="t-hist">
+  <h2 id="t-hist" style="margin-top:0">Cobros en CobroListo</h2>
+  {% if cobros %}
+  <table>
+    <thead><tr><th>Mes</th><th>Valor</th><th>Estado</th><th></th></tr></thead>
+    <tbody>{% for k in cobros | reverse %}<tr><td>{{ k.periodo }}</td><td>{{ pesos(k.valor) }}</td><td>{{ ESTADOS.get(k.estado, k.estado) }}</td>
+      <td>{% if k.hilo %}<a href="/ejecucion/{{ k.hilo }}">Ver</a>{% endif %}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% else %}<p class="muted">Todavía no hay cobros.</p>{% endif %}
+</section>
+{% endblock %}

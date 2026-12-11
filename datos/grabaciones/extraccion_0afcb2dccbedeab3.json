@@ -1,0 +1,24 @@
+{
+  "tipo": "orden",
+  "texto": "ORDEN CONTRACTUAL DE SERVICIOS OSE No. 31 DE 2026\nCódigo de la empresa en QUIPU: 4013\nCONTRATISTA: [NOMBRE]\nIDENTIFICACIÓN: [DOCUMENTO]\nOBJETO: Prestar servicios como docente para dictar el curso intersemestral de Bases de Datos.\nVALOR: $2.500.000 M/CTE, incluidos todos los impuestos a que haya lugar.\nPLAZO: desde el 4 de mayo de 2026 hasta el 28 de mayo de 2026.\nFORMA DE PAGO: pagos mensuales vencidos, proporcionales al servicio prestado, previa presentación del\ninforme de ejecución de actividades, la planilla de aportes al Sistema de Seguridad Social Integral del\nperiodo y la constancia de cumplimiento expedida por la supervisión.\nOBLIGACIONES ESPECÍFICAS DEL CONTRATISTA:\n1. Dictar el curso intersemestral de Bases de Datos según el programa aprobado.\n2. Evaluar a los estudiantes y registrar las calificaciones en el sistema académico.\nSUPERVISIÓN: la ejercerá quien dirija el área curricular, o quien haga sus veces.\n",
+  "salida": {
+    "tipo": "OSE",
+    "numero": 31,
+    "anio": 2026,
+    "empresa_quipu": 4013,
+    "valor_total": 2500000,
+    "fecha_inicio": "2026-05-04",
+    "fecha_fin": "2026-05-28",
+    "objeto": "Prestar servicios como docente para dictar el curso intersemestral de Bases de Datos.",
+    "obligaciones": [
+      "Dictar el curso intersemestral de Bases de Datos según el programa aprobado.",
+      "Evaluar a los estudiantes y registrar las calificaciones en el sistema académico."
+    ]
+  },
+  "meta": {
+    "tokens_entrada": 1822,
+    "tokens_salida": 185,
+    "latencia_s": 1.527,
+    "costo_usd": 0.00027470000000000006
+  }
+}

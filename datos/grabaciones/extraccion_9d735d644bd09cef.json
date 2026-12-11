@@ -1,0 +1,21 @@
+{
+  "tipo": "planilla",
+  "texto": "Aportes en Línea Sintético · Certificado de pago de aportes a seguridad\nsocial\nLa planilla No. 9400000101 fue pagada el 3 de abril de 2026.\nCotizante: [NOMBRE] ([DOCUMENTO]), independiente.\nMes cotizado (salud y pensión): marzo de 2026.\nConcepto Valor\nIngreso base de cotización 1.000.000 pesos\nAporte EPS (salud) 125.000 pesos\nAporte AFP (pensión) 160.000 pesos\nAporte ARL 5.200 pesos\nOperador de información: OPERADOR PILA SINTÉTICO.\n",
+  "salida": {
+    "numero": "9400000101",
+    "fecha_pago": "2026-04-03",
+    "pagada": true,
+    "periodo": "03/2026",
+    "ibc": 1000000,
+    "aporte_salud": 125000,
+    "aporte_pension": 160000,
+    "aporte_arl": 5200,
+    "operador": "OPERADOR PILA SINTÉTICO"
+  },
+  "meta": {
+    "tokens_entrada": 1552,
+    "tokens_salida": 110,
+    "latencia_s": 1.184,
+    "costo_usd": 0.00021020000000000001
+  }
+}

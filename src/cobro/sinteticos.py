@@ -103,6 +103,28 @@ def planilla_pdf(exp: Expediente, destino: Path) -> Path:
     return _pdf(destino, el)
 
 
+def planilla_pdf_b(exp: Expediente, destino: Path) -> Path:
+    """La misma planilla con el formato de otro operador: texto corrido, otras etiquetas, otro orden.
+
+    Sirve para medir si la lectura aguanta un formato que no conoce (las reglas no; el modelo sí).
+    """
+    p = exp.planilla
+    estado = "fue pagada" if p.pagada else "NO registra pago"
+    el = [
+        Paragraph("Aportes en Línea Sintético · Certificado de pago de aportes a seguridad social", TITULO),
+        Paragraph(f"La planilla No. <b>{p.numero}</b> {estado} el {fecha_larga(p.fecha_pago)}.", NORMAL), Spacer(1, 6),
+        Paragraph(f"Cotizante: {exp.orden.contratista_nombre} ({p.documento}), independiente.", NORMAL),
+        Paragraph(f"Mes cotizado (salud y pensión): {periodo_largo(p.periodo)}.", NORMAL), Spacer(1, 8),
+        _tabla([["Concepto", "Valor"],
+                ["Ingreso base de cotización", f"{pesos(p.ibc)} pesos"],
+                ["Aporte EPS (salud)", f"{pesos(p.aporte_salud)} pesos"],
+                ["Aporte AFP (pensión)", f"{pesos(p.aporte_pension)} pesos"],
+                ["Aporte ARL", f"{pesos(p.aporte_arl)} pesos"]], [9 * cm, 6 * cm]),
+        Spacer(1, 10), Paragraph(f"Operador de información: {p.operador or 'OPERADOR PILA SINTÉTICO'}.", PEQ),
+    ]
+    return _pdf(destino, el)
+
+
 def arl_pdf(exp: Expediente, destino: Path) -> Path:
     a = exp.arl
     romanos = {1: "I", 2: "II", 3: "III", 4: "IV", 5: "V"}

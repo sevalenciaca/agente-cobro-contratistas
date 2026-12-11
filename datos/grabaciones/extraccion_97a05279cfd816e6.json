@@ -1,0 +1,21 @@
+{
+  "tipo": "planilla",
+  "texto": "COMPROBANTE DE PAGO · PLANILLA INTEGRADA DE LIQUIDACIÓN DE\nAPORTES (PILA)\nOperador: OPERADOR PILA SINTÉTICO\nNúmero de planilla Tipo de planilla Fecha de pago Estado\n9400000101 I - Independiente 03/08/2026 PAGADA\nAportante / cotizante Documento Periodo pensión Periodo salud\n[NOMBRE] [DOCUMENTO] 2026-07 2026-07\nSubsistema IBC Valor pagado\nSalud $1.750.905 $218.900\nPensión $1.750.905 $280.100\nRiesgos laborales $1.750.905 $9.100\nTOTAL $508.100\nPeriodo de cotización: julio de 2026.\n",
+  "salida": {
+    "numero": "9400000101",
+    "fecha_pago": "2026-08-03",
+    "pagada": true,
+    "periodo": "07/2026",
+    "ibc": 1750905,
+    "aporte_salud": 218900,
+    "aporte_pension": 280100,
+    "aporte_arl": 9100,
+    "operador": "OPERADOR PILA SINTÉTICO"
+  },
+  "meta": {
+    "tokens_entrada": 1598,
+    "tokens_salida": 110,
+    "latencia_s": 0.982,
+    "costo_usd": 0.00021480000000000002
+  }
+}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block titulo %}Contratos · CobroListo{% endblock %}
+{% block estilos %}
+  .dos { display:grid; grid-template-columns:1fr 1fr; gap:18px } @media (max-width:820px) { .dos { grid-template-columns:1fr } }
+  .lista { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px }
+  .lista a.tarjeta { text-decoration:none; color:var(--tinta); display:flex; flex-direction:column; gap:6px }
+  .lista a.tarjeta:hover { border-color:var(--azul) }
+  .error { border-left:6px solid var(--oxido); background:var(--oxido-claro); padding:12px 16px; border-radius:10px }
+  select, input[type=file] { font:inherit; padding:10px 12px; border:1.5px solid var(--linea); border-radius:10px; background:#fff; width:100% }
+{% endblock %}
+{% block cuerpo %}
+<a class="volver" href="/" style="font-weight:600;text-decoration:none">← Inicio</a>
+<h1>Contratos registrados</h1>
+<p class="muted">Cada contrato se registra <b>una vez</b>. Desde ahí, cada mes solo entra la planilla: el agente recuerda el resto.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+{% if contratos %}
+<div class="lista">
+  {% for c in contratos %}
+  <a class="tarjeta" href="/contratos/{{ c.id }}">
+    <span class="pequeno muted">{{ c.id }}{% if c.origen %} · del caso sintético {{ c.origen }}{% endif %}</span>
+    <b>{{ c.orden.tipo }} {{ c.orden.numero }}-{{ c.orden.anio }} · {{ c.orden.contratista_nombre }}</b>
+    <span class="muted">Saldo por cobrar: ${{ "{:,}".format(c.saldo).replace(",", ".") }} · {{ c.n_cobros }} cobro{{ "s" if c.n_cobros != 1 }} en CobroListo</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<p class="muted">Todavía no hay contratos registrados.</p>
+{% endif %}
+
+<h2 id="registrar">Registrar un contrato</h2>
+<p class="muted">El agente lee la orden y el certificado ARL, y le muestra lo que leyó para que usted lo confirme. Nada se guarda sin su confirmación.</p>
+<div class="dos">
+  <form class="tarjeta" method="post" action="/contratos/leer" data-espera="procesar">
+    <h3 style="margin-top:0">Con los PDF sintéticos de un caso</h3>
+    <p class="pequeno muted">Para la demostración: genera la orden y el certificado ARL del caso y los lee.</p>
+    <label for="caso">Caso</label>
+    <select id="caso" name="caso">
+      {% for k in casos %}<option value="{{ k.id }}" {{ "selected" if k.id == "C04" }}>{{ k.id }} · {{ k.orden }} · {{ k.descripcion[:70] }}</option>{% endfor %}
+    </select>
+    <p><button class="primario">Leer la orden y el ARL →</button></p>
+  </form>
+  <form class="tarjeta" method="post" action="/contratos/leer" enctype="multipart/form-data" data-espera="procesar">
+    <h3 style="margin-top:0">Subiendo los PDF</h3>
+    <p class="pequeno muted"><b>Solo documentos sintéticos del curso.</b> Un PDF sin el aviso «DOCUMENTO SINTÉTICO» se rechaza (Ley 1581).</p>
+    <label for="orden">Orden contractual (PDF)</label>
+    <input id="orden" name="orden" type="file" accept="application/pdf" required>
+    <label for="arl">Certificado ARL (PDF, si el contrato dura más de 30 días)</label>
+    <input id="arl" name="arl" type="file" accept="application/pdf">
+    <p><button class="primario">Leer los documentos →</button></p>
+  </form>
+</div>
+{% endblock %}

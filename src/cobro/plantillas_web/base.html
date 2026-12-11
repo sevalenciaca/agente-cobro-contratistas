@@ -7,42 +7,139 @@
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<title>{% block titulo %}Agente de cobro de contratistas{% endblock %}</title>
+<title>{% block titulo %}CobroListo · Agente de cobro de contratistas{% endblock %}</title>
 <style>
-  :root { --tinta:#1d2430; --suave:#5b6577; --linea:#dfe3ea; --fondo:#f6f7f9; --verde:#1f7a4d; --ambar:#9a6400;
-          --rojo:#b3261e; --azul:#1f5fa8; --tarjeta:#fff; }
+  /* Paleta del pitch: tinta, azul = solución, óxido = error, ámbar = alerta. Cada estado lleva además ícono y texto. */
+  :root { --fondo:#F5F4F0; --tarjeta:#FFFFFF; --tinta:#121418; --suave:#5A5F68; --linea:#DCD9D2;
+          --azul:#2A4BD7; --azul-claro:#E9EDFC; --oxido:#B4442E; --oxido-claro:#F8E9E5;
+          --ambar:#8A5A00; --ambar-claro:#FFF3D6; --ok:#1E6B45; --ok-claro:#E5F3EB;
+          --radio:12px; --sombra:0 1px 2px rgba(18,20,24,.06),0 4px 14px rgba(18,20,24,.05) }
   * { box-sizing:border-box }
-  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--tinta); background:var(--fondo) }
-  header { background:var(--tinta); color:#fff; padding:14px 24px; display:flex; gap:16px; align-items:baseline; flex-wrap:wrap }
-  header a { color:#fff; text-decoration:none; font-weight:600 }
-  header small { color:#c8cfdb }
-  .aviso { background:#fff4d6; border-bottom:1px solid #f0d58a; padding:8px 24px; font-size:13px }
-  main { max-width:1100px; margin:0 auto; padding:24px }
-  h1 { font-size:22px; margin:0 0 4px } h2 { font-size:17px; margin:28px 0 10px } h3 { font-size:15px; margin:16px 0 6px }
-  .tarjeta { background:var(--tarjeta); border:1px solid var(--linea); border-radius:8px; padding:16px 18px; margin-bottom:14px }
+  html { -webkit-text-size-adjust:100% }
+  body { margin:0; font:16px/1.55 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--tinta); background:var(--fondo) }
+  .saltar { position:absolute; left:-999px; top:8px; background:var(--tinta); color:#fff; padding:10px 14px; border-radius:8px; z-index:100 }
+  .saltar:focus { left:8px }
+  :focus-visible { outline:3px solid var(--azul); outline-offset:3px; border-radius:6px }
+  header.barra { background:var(--tinta); color:#fff }
+  header.barra .dentro { max-width:1120px; margin:0 auto; padding:14px 24px; display:flex; gap:14px; align-items:center; flex-wrap:wrap }
+  .marca { color:#fff; text-decoration:none; font-weight:700; font-size:19px; letter-spacing:-.01em; display:flex; gap:10px; align-items:center }
+  .marca .punto { width:12px; height:12px; border-radius:50%; background:var(--azul); box-shadow:0 0 0 4px rgba(42,75,215,.35) }
+  header.barra small { color:#C9CDD5; font-size:14px }
+  .aviso { background:var(--ambar-claro); border-bottom:1px solid #EED49A; font-size:14px }
+  .aviso p { max-width:1120px; margin:0 auto; padding:9px 24px }
+  main { max-width:1120px; margin:0 auto; padding:28px 24px 64px }
+  h1 { font-size:clamp(26px,3.2vw,34px); line-height:1.15; letter-spacing:-.02em; margin:0 0 8px }
+  h2 { font-size:21px; letter-spacing:-.01em; margin:36px 0 12px } h3 { font-size:17px; margin:0 0 6px }
+  p { margin:0 0 10px } .muted { color:var(--suave) } .pequeno { font-size:14px }
+  a { color:var(--azul) } code { font:13px/1.4 ui-monospace,Menlo,Consolas,monospace }
+  .tarjeta { background:var(--tarjeta); border:1px solid var(--linea); border-radius:var(--radio); padding:18px 20px; box-shadow:var(--sombra) }
+  .rejilla { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px }
+  .fila { display:flex; gap:10px; flex-wrap:wrap; align-items:center }
+  /* Botones grandes (≥ 44 px) */
+  .boton, button { font:inherit; font-weight:600; min-height:46px; padding:10px 18px; border-radius:10px; border:1.5px solid var(--linea);
+                   background:#fff; color:var(--tinta); cursor:pointer; text-decoration:none; display:inline-flex; gap:8px; align-items:center; justify-content:center }
+  .boton:hover, button:hover { border-color:var(--tinta) }
+  .primario { background:var(--azul); border-color:var(--azul); color:#fff }
+  .primario:hover { background:#1F3BB0; border-color:#1F3BB0 }
+  .peligro { color:var(--oxido); border-color:var(--oxido) } .peligro:hover { background:var(--oxido-claro) }
+  button[disabled] { opacity:.55; cursor:progress }
+  textarea, input[type=text] { width:100%; font:inherit; padding:10px 12px; border:1.5px solid var(--linea); border-radius:10px; background:#fff }
+  textarea { min-height:96px } label { font-weight:600; display:block; margin:12px 0 6px }
+  /* Insignias: ícono + texto, nunca solo color */
+  .insignia { display:inline-flex; gap:6px; align-items:center; padding:3px 10px; border-radius:999px; font-size:13px; font-weight:600; border:1px solid currentColor; white-space:nowrap }
+  .r-paquete, .s-enviado, .s-devuelto { color:var(--ok); background:var(--ok-claro) }
+  .r-devolver, .s-devolver { color:var(--oxido); background:var(--oxido-claro) }
+  .r-rechazo, .s-rechazo, .s-rechazado, .s-descartado { color:var(--oxido); background:var(--oxido-claro) }
+  .s-alerta { color:var(--ambar); background:var(--ambar-claro) }
+  .s-esperando_aprobacion { color:var(--azul); background:var(--azul-claro) }
   table { width:100%; border-collapse:collapse; background:var(--tarjeta) }
-  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--linea); vertical-align:top }
-  th { font-size:12px; text-transform:uppercase; letter-spacing:.03em; color:var(--suave); font-weight:600 }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--linea); vertical-align:top }
+  th { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--suave); font-weight:600 }
   td.num { text-align:right; font-variant-numeric:tabular-nums }
-  .chip { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid currentColor }
-  .paquete, .enviado, .alerta-ok { color:var(--verde) } .devolver, .devuelto { color:var(--ambar) }
-  .rechazo, .rechazado, .descartado { color:var(--rojo) } .esperando_aprobacion { color:var(--azul) }
-  .alerta { color:var(--ambar) }
-  .rejilla { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px }
-  .dato { font-size:13px; color:var(--suave) } .dato b { display:block; color:var(--tinta); font-size:15px }
-  button { font:inherit; padding:7px 14px; border-radius:6px; border:1px solid var(--linea); background:#fff; cursor:pointer }
-  button.primario { background:var(--verde); border-color:var(--verde); color:#fff; font-weight:600 }
-  button.peligro { color:var(--rojo); border-color:var(--rojo) }
-  textarea, input[type=text] { width:100%; font:inherit; padding:8px; border:1px solid var(--linea); border-radius:6px }
-  textarea { min-height:90px }
-  ol.traza { padding-left:20px; margin:0 } ol.traza li { margin:2px 0 } code { font-size:13px }
-  a { color:var(--azul) } .muted { color:var(--suave) } .fila { display:flex; gap:8px; flex-wrap:wrap; align-items:center }
-  pre { white-space:pre-wrap; background:var(--fondo); padding:12px; border-radius:6px; margin:0 }
+  details.plegable { background:var(--tarjeta); border:1px solid var(--linea); border-radius:var(--radio); margin-top:14px }
+  details.plegable > summary { cursor:pointer; padding:14px 20px; font-weight:600; list-style:none; display:flex; justify-content:space-between; gap:12px; min-height:48px; align-items:center }
+  details.plegable > summary::-webkit-details-marker { display:none }
+  details.plegable > summary::after { content:"Ver ▾"; color:var(--azul); font-size:14px }
+  details.plegable[open] > summary::after { content:"Ocultar ▴" }
+  details.plegable > .contenido { padding:0 20px 18px }
+  pre { white-space:pre-wrap; background:var(--fondo); padding:12px; border-radius:8px; margin:0; font-size:13px }
+  /* Pantalla de espera mientras el agente trabaja */
+  .espera { position:fixed; inset:0; background:rgba(18,20,24,.78); display:none; align-items:center; justify-content:center; z-index:50; padding:20px }
+  .espera.visible { display:flex }
+  .espera .caja { background:#fff; border-radius:16px; padding:28px 30px; max-width:440px; width:100% }
+  .espera ol { list-style:none; padding:0; margin:16px 0 0 }
+  .espera li { display:flex; gap:12px; align-items:center; padding:8px 0; color:var(--suave); font-weight:500 }
+  .espera li .ic { width:26px; height:26px; border-radius:50%; border:2px solid var(--linea); display:grid; place-items:center; font-size:14px; flex:none }
+  .espera li.activo { color:var(--tinta); font-weight:600 } .espera li.activo .ic { border-color:var(--azul); border-top-color:transparent; animation:gira .8s linear infinite }
+  .espera li.hecho { color:var(--tinta) } .espera li.hecho .ic { background:var(--azul); border-color:var(--azul); color:#fff }
+  @keyframes gira { to { transform:rotate(360deg) } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important } }
+  .letra { margin-left:auto; min-height:40px; padding:6px 14px; background:transparent; color:#fff; border-color:#4A4F59 }
+  .letra:hover { border-color:#fff } .letra[aria-pressed=true] { background:#fff; color:var(--tinta) }
+  html.grande { font-size:112% } html.grande body { font-size:19px }
+  .aportes td, .aportes th { vertical-align:middle }
+  {% block estilos %}{% endblock %}
 </style>
 </head>
 <body>
-<header><a href="/">Agente de cobro de contratistas</a><small>Curso Agentes de IA · UNAL Manizales · LangGraph + Claude Haiku 5.5</small></header>
-<div class="aviso">Datos sintéticos: ninguna persona, orden o planilla es real. Los envíos son simulados y nada sale sin aprobación humana.</div>
-<main>{% block cuerpo %}{% endblock %}</main>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="dentro">
+  <a class="marca" href="/"><span class="punto" aria-hidden="true"></span>CobroListo</a>
+  <small>Agente de cobro de contratistas · Curso Agentes de IA · UNAL Manizales</small>
+  <a href="/contratos" style="color:#fff;font-weight:600;margin-left:16px">Contratos</a>
+  <button type="button" id="letra" class="letra" aria-pressed="false" title="Agrandar el texto (para proyectar)">A+</button>
+</div></header>
+<div class="aviso" role="note"><p><b>Datos sintéticos:</b> ninguna persona, orden o planilla es real. Los envíos son simulados y nada sale sin aprobación humana.</p></div>
+<main id="contenido" tabindex="-1">{% block cuerpo %}{% endblock %}</main>
+
+<div class="espera" id="espera" role="dialog" aria-modal="true" aria-labelledby="espera-titulo">
+  <div class="caja">
+    <h2 id="espera-titulo" style="margin:0">El agente está trabajando…</h2>
+    <p class="muted pequeno" style="margin:6px 0 0">Tarda unos segundos: arma los PDF de verdad.</p>
+    <ol id="espera-pasos">
+      <li><span class="ic" aria-hidden="true"></span>Revisa los documentos con las reglas</li>
+      <li><span class="ic" aria-hidden="true"></span>Redacta con IA</li>
+      <li><span class="ic" aria-hidden="true"></span>Arma los formatos y los PDF</li>
+    </ol>
+    <p class="visualmente-oculto" id="espera-estado" aria-live="polite" style="position:absolute;left:-9999px"></p>
+  </div>
+</div>
+<script>
+  // Al enviar un formulario marcado con data-espera: bloquea doble envío y muestra el progreso.
+  document.querySelectorAll("form[data-espera]").forEach(function (f) {
+    f.addEventListener("submit", function (e) {
+      if (f.dataset.enviado) { e.preventDefault(); return; }
+      f.dataset.enviado = "1";
+      var modo = f.dataset.espera;
+      document.querySelectorAll("form button").forEach(function (b) { setTimeout(function () { b.disabled = true; }, 0); });
+      var caja = document.getElementById("espera"), pasos = caja.querySelectorAll("li"), estado = document.getElementById("espera-estado");
+      if (modo === "decision") {
+        document.getElementById("espera-titulo").textContent = "Registrando tu decisión…";
+        pasos[0].lastChild.textContent = "Guarda quién decidió y cuándo";
+        pasos[1].lastChild.textContent = "Ejecuta la decisión";
+        pasos[2].lastChild.textContent = "Deja el envío en la bandeja (simulado)";
+      }
+      caja.classList.add("visible");
+      var i = 0;
+      function avanzar() {
+        pasos.forEach(function (p, j) { p.className = j < i ? "hecho" : (j === i ? "activo" : ""); p.firstChild.textContent = j < i ? "✓" : ""; });
+        if (i < pasos.length) { estado.textContent = pasos[i].textContent; i++; setTimeout(avanzar, 1300); }
+      }
+      avanzar();
+    });
+  });
+  // Modo proyector: texto más grande, recordado entre páginas.
+  (function () {
+    var b = document.getElementById("letra"), raiz = document.documentElement;
+    function poner(v) { raiz.classList.toggle("grande", v); b.setAttribute("aria-pressed", v ? "true" : "false"); }
+    try { poner(localStorage.getItem("letra") === "1"); } catch (e) {}
+    b.addEventListener("click", function () {
+      var v = !raiz.classList.contains("grande"); poner(v);
+      try { localStorage.setItem("letra", v ? "1" : "0"); } catch (e) {}
+    });
+  })();
+  // Si el navegador vuelve con «atrás», no dejar la pantalla de espera encima.
+  window.addEventListener("pageshow", function () { document.getElementById("espera").classList.remove("visible"); });
+</script>
 </body>
 </html>

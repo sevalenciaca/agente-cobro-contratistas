@@ -1,0 +1,25 @@
+{
+  "tipo": "orden",
+  "texto": "ORDEN CONTRACTUAL DE SERVICIOS OSE No. 29 DE 2026\nCódigo de la empresa en QUIPU: 4013\nCONTRATISTA: [NOMBRE]\nIDENTIFICACIÓN: [DOCUMENTO]\nOBJETO: Prestar servicios profesionales como docente ocasional para dictar la asignatura Programación\nOrientada a Objetos.\nVALOR: $15.000.000 M/CTE, incluidos todos los impuestos a que haya lugar.\nPLAZO: desde el 10 de febrero de 2026 hasta el 12 de junio de 2026.\nFORMA DE PAGO: pagos mensuales vencidos, proporcionales al servicio prestado, previa presentación del\ninforme de ejecución de actividades, la planilla de aportes al Sistema de Seguridad Social Integral del\nperiodo y la constancia de cumplimiento expedida por la supervisión.\nOBLIGACIONES ESPECÍFICAS DEL CONTRATISTA:\n1. Dictar las clases de la asignatura Programación Orientada a Objetos según el programa aprobado.\n2. Evaluar a los estudiantes y registrar las calificaciones en el sistema académico dentro de los plazos.\n3. Atender a los estudiantes en el horario de consulta acordado con el área curricular.\nSUPERVISIÓN: la ejercerá quien dirija el área curricular, o quien haga sus veces.\n",
+  "salida": {
+    "tipo": "OSE",
+    "numero": 29,
+    "anio": 2026,
+    "empresa_quipu": 4013,
+    "valor_total": 15000000,
+    "fecha_inicio": "2026-02-10",
+    "fecha_fin": "2026-06-12",
+    "objeto": "Prestar servicios profesionales como docente ocasional para dictar la asignatura Programación Orientada a Objetos.",
+    "obligaciones": [
+      "Dictar las clases de la asignatura Programación Orientada a Objetos según el programa aprobado.",
+      "Evaluar a los estudiantes y registrar las calificaciones en el sistema académico dentro de los plazos.",
+      "Atender a los estudiantes en el horario de consulta acordado con el área curricular."
+    ]
+  },
+  "meta": {
+    "tokens_entrada": 1875,
+    "tokens_salida": 236,
+    "latencia_s": 1.786,
+    "costo_usd": 0.0003055
+  }
+}

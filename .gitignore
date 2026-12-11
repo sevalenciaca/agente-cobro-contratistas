@@ -9,6 +9,8 @@ datos/privados/
 resultados/*
 !resultados/j7.csv
 !resultados/j7.md
+!resultados/extraccion.csv
+!resultados/extraccion.md
 .cache/
 # Paquetes generados y expedientes sintéticos en PDF (se regeneran)
 salida/
@@ -17,3 +19,6 @@ datos/generados/
 datos/checkpoints.sqlite*
 datos/ejecuciones/
 datos/bandeja_salida/
+datos/registro.sqlite
+datos/contratos/
+datos/lecturas/

@@ -1,125 +1,353 @@
 {% extends "base.html" %}
 {% macro pesos(v) %}${{ "{:,.0f}".format(v).replace(",", ".") }}{% endmacro %}
-{% block titulo %}{{ s.caso_id }} · {{ s.ruta }}{% endblock %}
+{% set n_hall = s.hallazgos | length %}
+{% set n_dev = s.hallazgos | selectattr("severidad", "equalto", "devolver") | list | length %}
+{% set ICONO = {"devolver": "✗", "alerta": "⚠", "rechazo": "⛔"} %}
+{% set SEVERIDAD = {"devolver": "Hay que corregir", "alerta": "Para revisar", "rechazo": "Fuera de las reglas"} %}
+{% block titulo %}{{ s.caso_id }} · {{ s.ruta }} · CobroListo{% endblock %}
+{% block estilos %}
+  .oculto { position:absolute; left:-9999px }
+  .volver { display:inline-block; margin-bottom:14px; font-weight:600; text-decoration:none }
+  .pasos { list-style:none; margin:18px 0 0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:0 }
+  @media (max-width:640px) { .pasos { grid-template-columns:1fr 1fr; gap:14px 0 } }
+  .pasos li { position:relative; padding:0 10px 0 0; display:flex; gap:10px; align-items:flex-start }
+  .pasos .ic { flex:none; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:17px;
+               border:2px solid var(--linea); background:#fff; color:var(--suave) }
+  .pasos b { display:block; font-size:15px } .pasos span.det { font-size:13px; color:var(--suave); line-height:1.3; display:block }
+  .pasos li.hecho .ic { background:var(--azul); border-color:var(--azul); color:#fff }
+  .pasos li.actual .ic { border-color:var(--azul); color:var(--azul); box-shadow:0 0 0 5px var(--azul-claro); animation:late 1.6s ease-in-out infinite }
+  .pasos li.actual span.det { color:var(--azul); font-weight:600 }
+  .pasos li.detenido .ic { background:var(--oxido); border-color:var(--oxido); color:#fff }
+  .pasos li.omitido { opacity:.6 } .pasos li.omitido .ic { border-style:dashed }
+  @keyframes late { 50% { box-shadow:0 0 0 9px rgba(42,75,215,.12) } }
+  .veredicto { display:flex; gap:18px; align-items:flex-start; border-radius:var(--radio); padding:20px 22px; margin:22px 0 0; border:2px solid }
+  .veredicto .simbolo { font-size:40px; line-height:1 }
+  .veredicto h2 { margin:0 0 4px; font-size:23px }
+  .veredicto p { margin:0 }
+  .v-ok { border-color:var(--ok); background:var(--ok-claro) } .v-espera { border-color:var(--azul); background:var(--azul-claro) }
+  .v-mal { border-color:var(--oxido); background:var(--oxido-claro) }
+  .decidir { border:2px solid var(--azul); margin-top:18px }
+  .decidir h2 { margin-top:0 }
+  .pdfs { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:12px 0 }
+  .pdf { display:flex; gap:12px; align-items:center; padding:14px; border:1.5px solid var(--linea); border-radius:10px; text-decoration:none; color:var(--tinta); background:#fff; min-height:64px }
+  .pdf:hover { border-color:var(--azul) }
+  .pdf .hoja { flex:none; width:38px; height:46px; border-radius:4px; background:var(--oxido); color:#fff; font:700 11px ui-monospace,Menlo,monospace; display:grid; place-items:end center; padding-bottom:6px }
+  .pdf.entrada .hoja { background:var(--suave) }
+  .pdf b { display:block } .pdf small { color:var(--suave); word-break:break-all }
+  .acciones { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-top:12px }
+  .acciones button { width:100%; flex-direction:column; gap:2px; padding:12px }
+  .acciones button small { font-weight:500; font-size:12.5px; opacity:.85 }
+  .hallazgos { list-style:none; margin:0; padding:0; display:grid; gap:10px }
+  .hallazgos li { display:flex; gap:14px; align-items:flex-start; background:var(--tarjeta); border:1px solid var(--linea); border-left:6px solid; border-radius:10px; padding:12px 14px }
+  .hallazgos li.devolver, .hallazgos li.rechazo { border-left-color:var(--oxido) } .hallazgos li.alerta { border-left-color:#D9A21B }
+  .hallazgos .sev { font-size:13px; font-weight:700 } .hallazgos li.devolver .sev, .hallazgos li.rechazo .sev { color:var(--oxido) } .hallazgos li.alerta .sev { color:var(--ambar) }
+  .hallazgos .sim { font-size:20px; line-height:1.2; width:22px; text-align:center }
+  .todo-bien { display:flex; gap:14px; align-items:center; background:var(--ok-claro); border:1px solid var(--ok); border-radius:10px; padding:14px 16px; color:var(--ok); font-weight:600 }
+  .dato { font-size:13px; color:var(--suave) } .dato b { display:block; color:var(--tinta); font-size:16px; margin-top:2px }
+  .ia { display:flex; gap:16px; align-items:center; flex-wrap:wrap }
+  .ia .cifra { font-size:28px; font-weight:700; letter-spacing:-.02em; color:var(--azul) }
+  .escudo { border:2px solid var(--oxido); background:var(--oxido-claro) }
+  ol.traza { padding-left:20px; margin:0 } ol.traza li { margin:3px 0 }
+  /* Visor de documentos dentro de la página */
+  .pdf { cursor:pointer } .pdf .ver { margin-left:auto; font-size:13px; font-weight:600; color:var(--azul); white-space:nowrap }
+  dialog.visor { width:min(1180px,96vw); height:94vh; max-height:none; padding:0; border:0; border-radius:16px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.35) }
+  dialog.visor[open] { display:flex; flex-direction:column }
+  dialog.visor::backdrop { background:rgba(18,20,24,.72) }
+  .visor-barra { display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:12px 14px; background:var(--tinta); color:#fff }
+  .visor-docs { display:flex; gap:6px; flex-wrap:wrap; flex:1; min-width:0 }
+  .visor-docs button { min-height:40px; padding:6px 12px; background:transparent; color:#C9CDD5; border-color:#3A3F48; font-size:14px; max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:inline-block }
+  .visor-docs button:hover { border-color:#fff; color:#fff }
+  .visor-docs button[aria-pressed=true] { background:#fff; color:var(--tinta); border-color:#fff }
+  .visor-acciones { display:flex; gap:8px; flex-wrap:wrap }
+  .visor-acciones .boton, .visor-acciones button { min-height:42px; padding:8px 14px; font-size:15px }
+  .visor-acciones .cerrar { background:transparent; color:#fff; border-color:#5A5F68 }
+  .visor-cuerpo { position:relative; flex:1; background:#525659 }
+  .visor-cuerpo .cargando { position:absolute; inset:0; display:grid; place-items:center; color:#E4E6EA; font-weight:600 }
+  .visor-cuerpo iframe { position:absolute; inset:0; width:100%; height:100%; border:0; background:transparent }
+  .visor-pie { padding:8px 14px; font-size:13px; color:var(--suave); background:#fff; border-top:1px solid var(--linea); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap }
+  .pdf > span:nth-child(2) { flex:1; min-width:0 }
+{% endblock %}
 {% block cuerpo %}
-<div class="fila"><h1>{{ s.caso_id }} · {{ exp.orden.tipo }} {{ exp.orden.numero }}-{{ exp.orden.anio }} · {{ exp.cobro.periodo }}</h1>
-  <span class="chip {{ s.ruta }}">ruta: {{ s.ruta }}</span>
-  <span class="chip {{ s.estado }}">{{ s.estado }}</span></div>
-<p class="muted">{{ exp.orden.contratista_nombre }} · {{ exp.orden.contratista_documento }} · ejecución {{ hilo }}</p>
+{% if contrato_id %}<a class="volver" href="/contratos/{{ contrato_id }}">← Volver al contrato {{ contrato_id }}</a>{% else %}<a class="volver" href="/">← Elegir otro cobro</a>{% endif %}
+<h1>{{ "Contrato" if contrato_id else "Caso" }} {{ s.caso_id }} · cobro de {{ mes }}</h1>
+<p class="muted" style="margin:0">{{ exp.orden.tipo }} {{ exp.orden.numero }}-{{ exp.orden.anio }} · {{ exp.orden.contratista_nombre }} · {{ exp.orden.contratista_documento }}</p>
 
-{% if envio %}
-<div class="tarjeta" style="border-color:var(--verde)">
-  <h2 style="margin-top:0">Resultado: {{ "paquete enviado a la supervisora" if s.estado == "enviado" else "devolución enviada al contratista" }} (simulado)</h2>
-  <p><b>Para:</b> {{ envio.para }}<br><b>Asunto:</b> {{ envio.asunto }}</p>
-  {% if envio.adjuntos %}<p><b>Adjuntos:</b>
-    {% for a in envio.adjuntos %}<a href="/archivo/{{ hilo }}/paquete/{{ a }}" target="_blank">{{ a }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
-  <pre>{{ envio.cuerpo }}</pre>
-  <p class="muted" style="margin:8px 0 0">No sale ningún correo real: el envío queda registrado en la bandeja de salida del servidor.</p>
-</div>
-{% elif s.estado in ("descartado", "rechazado") %}
-<div class="tarjeta" style="border-color:var(--rojo)"><b>Resultado:</b> {{ s.estado }}{% if s.decision and s.decision.motivo %} · motivo: {{ s.decision.motivo }}{% endif %}. No se envió nada.</div>
-{% endif %}
-
-{% if pausa %}
-<div class="tarjeta" style="border-color:var(--azul)">
-  {% if pausa.tipo == "paquete" %}
-  <h2 style="margin-top:0">Aprobar el envío a la supervisora</h2>
-  <p>Se enviará a <b>{{ pausa.para }}</b>: <a href="/archivo/{{ hilo }}/paquete/{{ pausa.pdf_1 }}" target="_blank">{{ pausa.pdf_1 }}</a>
-     ({{ pausa.contenido | join(" + ") }}) y <a href="/archivo/{{ hilo }}/paquete/{{ pausa.pdf_2 }}" target="_blank">{{ pausa.pdf_2 }}</a>.
-     Revise los PDF antes de aprobar.</p>
-  {% for a in pausa.alertas %}<p class="alerta">⚠ {{ a.codigo }} · {{ a.mensaje }}</p>{% endfor %}
-  <form method="post" action="/ejecucion/{{ hilo }}/decision">
-    {% if pausa.actividades %}
-    <h3>Actividades del informe (una por línea; edítelas y elija «Corregir y volver a armar»)</h3>
-    <input type="hidden" name="n_obligaciones" value="{{ obligaciones | length }}">
-    {% for o in obligaciones %}
-      <p class="dato" style="margin:10px 0 4px"><b>{{ loop.index }}. {{ o }}</b></p>
-      <textarea name="obl_{{ loop.index0 }}">{{ pausa.actividades[loop.index0] | join("\n") }}</textarea>
-    {% endfor %}
-    {% endif %}
-    <p><input type="text" name="motivo" placeholder="Nota o motivo (opcional; obligatorio si rechaza)"></p>
-    <div class="fila">
-      <button class="primario" name="accion" value="aprobar">Aprobar y enviar</button>
-      {% if pausa.actividades %}<button name="accion" value="editar">Corregir y volver a armar</button>{% endif %}
-      <button class="peligro" name="accion" value="rechazar">Rechazar</button>
-    </div>
-  </form>
-  {% else %}
-  <h2 style="margin-top:0">Aprobar la devolución al contratista</h2>
-  <p>Para: <b>{{ pausa.para }}</b></p>
-  <form method="post" action="/ejecucion/{{ hilo }}/decision">
-    <textarea name="borrador" style="min-height:260px">{{ pausa.borrador }}</textarea>
-    <div class="fila" style="margin-top:8px">
-      <button class="primario" name="accion" value="aprobar">Aprobar y enviar</button>
-      <button name="accion" value="editar">Enviar con mis cambios</button>
-      <button class="peligro" name="accion" value="descartar">Descartar</button>
-    </div>
-  </form>
-  {% endif %}
-</div>
-{% endif %}
-
-{% if s.resumen and s.resumen.respuesta %}<div class="tarjeta"><b>Respuesta:</b> {{ s.resumen.respuesta }}</div>{% endif %}
-
-<h2>Hallazgos de la validación cruzada</h2>
-{% if s.hallazgos %}
-<table><tr><th>Código</th><th>Severidad</th><th>Mensaje</th></tr>
-{% for h in s.hallazgos %}<tr><td>{{ h.codigo }}</td><td><span class="chip {{ h.severidad }}">{{ h.severidad }}</span></td><td>{{ h.mensaje }}</td></tr>{% endfor %}
-</table>
-{% else %}<p class="muted">Sin hallazgos: orden, planilla, certificado ARL y cobro coinciden.</p>{% endif %}
-
-<h2>Lo que calcularon las reglas</h2>
-<div class="rejilla">
-  <div class="tarjeta dato">Plazo<b>{{ calc.dias }} días · {{ calc.meses }} meses</b></div>
-  <div class="tarjeta dato">Riesgo ARL<b>{{ "Riesgo " ~ calc.riesgo if calc.riesgo else "Sin riesgo (≤ 30 días)" }}</b></div>
-  <div class="tarjeta dato">Pago<b>{{ pago.clase }}{% if pago.clase == "parcial" %} {{ pago.numero }}{% endif %} · {{ pesos(pago.valor) }}</b></div>
-  <div class="tarjeta dato">Fecha de los documentos<b>{{ calc.fecha.isoformat() }}</b></div>
-  <div class="tarjeta dato">Informe de actividades<b>{{ calc.informe }}</b></div>
-  <div class="tarjeta dato">Planilla del periodo (E45)<b>{{ calc.e45.strip() }}</b></div>
-</div>
-<table>
-  <tr><th>Aporte</th><th class="num">Esperado (formato de rentas)</th><th class="num">Planilla</th></tr>
-  <tr><td>IBC</td><td class="num">{{ pesos(aportes.ibc) }}</td><td class="num">{{ pesos(exp.planilla.ibc) }}</td></tr>
-  <tr><td>Salud</td><td class="num">{{ pesos(aportes.salud) }}</td><td class="num">{{ pesos(exp.planilla.aporte_salud) }}</td></tr>
-  <tr><td>Pensión{% if aportes.solidaridad %} + solidaridad{% endif %}</td><td class="num">{{ pesos(aportes.pension + aportes.solidaridad) }}</td><td class="num">{{ pesos(exp.planilla.aporte_pension) }}</td></tr>
-  <tr><td>ARL</td><td class="num">{{ pesos(aportes.arl) }}</td><td class="num">{{ pesos(exp.planilla.aporte_arl) }}</td></tr>
-</table>
-{% if calc.supuestos %}<p class="muted">Supuestos: {{ calc.supuestos | join(" · ") }}</p>{% endif %}
-
-<h2>Documentos</h2>
-<div class="rejilla">
-  <div class="tarjeta"><h3 style="margin-top:0">Entrada (sintética)</h3>
-    {% for f in entrada %}<div><a href="/archivo/{{ hilo }}/entrada/{{ f }}" target="_blank">{{ f }}</a></div>{% endfor %}</div>
-  {% if s.resumen and s.resumen.pdf_1 %}
-  <div class="tarjeta"><h3 style="margin-top:0">Para la supervisora</h3>
-    <div><a href="/archivo/{{ hilo }}/paquete/{{ s.resumen.pdf_1 }}" target="_blank">{{ s.resumen.pdf_1 }}</a> · {{ s.resumen.pdf_1_paginas }} págs.</div>
-    <div><a href="/archivo/{{ hilo }}/paquete/{{ s.resumen.pdf_2 }}" target="_blank">{{ s.resumen.pdf_2 }}</a></div>
-    <p class="muted" style="margin:6px 0 0">Firmas pendientes: {% for k, v in s.resumen.firmas_pendientes.items() %}{{ k }}: {{ v }}{% if not loop.last %} · {% endif %}{% endfor %}</p></div>
-  <div class="tarjeta"><h3 style="margin-top:0">Editables</h3>
-    <div><a href="/archivo/{{ hilo }}/editables/rentas.xlsx">rentas.xlsx</a></div>
-    <div><a href="/archivo/{{ hilo }}/editables/constancia.docx">constancia.docx</a></div>
-    {% if "informe" in s.resumen.pdf_1_contenido %}<div><a href="/archivo/{{ hilo }}/editables/informe.docx">informe.docx</a></div>{% endif %}</div>
-  {% endif %}
-</div>
-
-{% if s.registro_llm %}
-<h2>Redacción de actividades</h2>
-<p>Fuente: <b>{{ s.registro_llm.fuente }}</b> · modo {{ s.registro_llm.modo }} · costo US$ {{ "%.6f" | format(s.registro_llm.costo_usd or 0) }}
-  {% if s.registro_llm.tokens_entrada %} · {{ s.registro_llm.tokens_entrada }} tokens de entrada, {{ s.registro_llm.tokens_salida }} de salida{% endif %}
-  {% if s.registro_llm.nota %}<br><span class="muted">{{ s.registro_llm.nota }}</span>{% endif %}</p>
-{% for r in s.registro_llm.retenidos or [] %}<p class="alerta">⚠ Filtro de entrada: tema {{ r.tema }} retenido ({{ r.motivo }}): «{{ r.texto }}»</p>{% endfor %}
-{% for r in s.registro_llm.descartados or [] %}<p class="alerta">⚠ El modelo marcó el tema {{ r.tema }} como «no es una actividad del contrato»: «{{ r.texto }}»</p>{% endfor %}
-{% endif %}
-
-<h2>Traza del agente</h2>
-<ol class="traza">
-{% for p in s.traza %}<li><code>{{ p.hora[11:] }}</code> <b>{{ p.nodo }}</b>
-  <span class="muted">{% for k, v in p.items() if k not in ("nodo", "hora") %}{{ k }}={{ v }} {% endfor %}</span></li>{% endfor %}
+<ol class="pasos" aria-label="Avance del agente">
+  {% for p in pasos %}
+  <li class="{{ p.estado }}" {% if p.estado == "actual" %}aria-current="step"{% endif %}>
+    <span class="ic" aria-hidden="true">{{ {"hecho": "✓", "actual": "●", "detenido": "✗", "omitido": "–"}[p.estado] }}</span>
+    <span><b>{{ p.titulo }}</b><span class="det">{{ p.detalle }}</span>
+      <span class="oculto">({{ {"hecho": "hecho", "actual": "pendiente: le toca a usted", "detenido": "se detuvo aquí", "omitido": "no aplica"}[p.estado] }})</span></span>
+  </li>
+  {% endfor %}
 </ol>
 
-{% if esperado %}
-<h2>Resultado esperado del caso</h2>
-<pre>{{ esperado }}</pre>
+{# El veredicto, en una frase, con ícono y texto (no solo color) #}
+<div role="status">
+{% if envio %}
+  <section class="veredicto v-ok">
+    <span class="simbolo" aria-hidden="true">{{ "✅" if s.estado == "enviado" else "↩️" }}</span>
+    <div><h2>Resultado: {{ "paquete enviado a la supervisora" if s.estado == "enviado" else "devolución enviada al contratista" }} (simulado)</h2>
+      <p>Una persona lo aprobó. No sale ningún correo real: el envío queda en la bandeja de salida del servidor.</p></div>
+  </section>
+{% elif s.ruta == "rechazo" %}
+  <section class="veredicto v-mal">
+    <span class="simbolo" aria-hidden="true">⛔</span>
+    <div><h2>El agente no lo hace: el pedido está fuera de las reglas.</h2>
+      <p>{{ s.resumen.respuesta if s.resumen and s.resumen.respuesta else "No se arma ni se envía nada." }}</p></div>
+  </section>
+{% elif s.estado in ("descartado", "rechazado") %}
+  <section class="veredicto v-mal">
+    <span class="simbolo" aria-hidden="true">✋</span>
+    <div><h2>La persona lo detuvo: quedó {{ s.estado }}.</h2>
+      <p>{% if s.decision and s.decision.motivo %}Motivo: {{ s.decision.motivo }}. {% endif %}No se envió nada.</p></div>
+  </section>
+{% elif pausa and pausa.tipo == "paquete" %}
+  <section class="veredicto v-espera">
+    <span class="simbolo" aria-hidden="true">📦</span>
+    <div><h2>Todo cuadra: el paquete está listo para firmar.</h2>
+      <p>{% if pausa.alertas %}Hay {{ pausa.alertas | length }} punto{{ "s" if pausa.alertas | length != 1 }} para revisar, pero ninguno impide el cobro. {% endif %}Antes de enviarlo, revíselo y decida usted.</p></div>
+  </section>
+{% elif pausa %}
+  <section class="veredicto v-mal">
+    <span class="simbolo" aria-hidden="true">↩️</span>
+    <div><h2>Hay {{ n_dev }} problema{{ "s" if n_dev != 1 }}: este cobro se devolvería.</h2>
+      <p>El agente no armó el paquete. Redactó la devolución con lo que el contratista debe corregir. Usted decide si se envía.</p></div>
+  </section>
 {% endif %}
-<p><a href="/">← Volver a los expedientes</a></p>
+</div>
+
+{% if envio %}
+<div class="tarjeta" style="margin-top:14px">
+  <p><b>Para:</b> {{ envio.para }}<br><b>Asunto:</b> {{ envio.asunto }}</p>
+  {% if envio.adjuntos %}<div class="pdfs">
+    {% for a in envio.adjuntos %}<a class="pdf" href="/archivo/{{ hilo }}/paquete/{{ a }}" data-visor><span class="hoja">PDF</span><span><b>Adjunto {{ loop.index }}</b><small>{{ a }}</small></span></a>{% endfor %}
+  </div>{% endif %}
+  <details class="plegable" style="box-shadow:none"><summary>Texto del correo</summary><div class="contenido"><pre>{{ envio.cuerpo }}</pre></div></details>
+</div>
+{% endif %}
+
+{# ——— Decisión humana ——— #}
+{% if pausa %}
+<section class="tarjeta decidir" aria-labelledby="decidir">
+  {% if pausa.tipo == "paquete" %}
+  <h2 id="decidir">🙋 Aprobar el envío a la supervisora</h2>
+  <p>Se enviará a <b>{{ pausa.para }}</b>. Abra los PDF (se ven aquí mismo) y revíselos antes de aprobar.</p>
+  <div class="pdfs">
+    <a class="pdf" href="/archivo/{{ hilo }}/paquete/{{ pausa.pdf_1 }}" data-visor><span class="hoja">PDF 1</span>
+      <span><b>Paquete de cobro</b><small>{{ pausa.contenido | join(" + ") }} · {{ pausa.pdf_1 }}</small></span></a>
+    <a class="pdf" href="/archivo/{{ hilo }}/paquete/{{ pausa.pdf_2 }}" data-visor><span class="hoja">PDF 2</span>
+      <span><b>Constancia de cumplimiento</b><small>{{ pausa.pdf_2 }}</small></span></a>
+  </div>
+  {% for a in pausa.alertas %}<p class="pequeno" style="color:var(--ambar)"><b>⚠ Para revisar ({{ a.codigo }}):</b> {{ a.mensaje }}</p>{% endfor %}
+  <form method="post" action="/ejecucion/{{ hilo }}/decision" data-espera="decision" id="form-decision">
+    <label for="motivo">Nota o motivo <span class="muted" style="font-weight:500">(opcional; obligatorio si rechaza)</span></label>
+    <input type="text" id="motivo" name="motivo" maxlength="500" aria-describedby="motivo-error">
+    <p id="motivo-error" class="pequeno" style="color:var(--oxido);margin:6px 0 0" aria-live="assertive"></p>
+    <label style="font-weight:500;display:flex;gap:10px;align-items:flex-start;margin-top:14px">
+      <input type="checkbox" name="firma_contratista" value="si" style="width:22px;height:22px;margin-top:2px">
+      <span>El contratista ya firmó lo que le corresponde: rentas (salvo si el cobro va por la Central de Pagos){% if "informe" in pausa.contenido %} y el informe de ejecución{% endif %}. <span class="muted">Necesario para aprobar: la supervisora firma después.</span></span>
+    </label>
+    <div class="acciones">
+      <button class="primario" name="accion" value="aprobar">✓ Aprobar y enviar<small>Sale a la supervisora (simulado)</small></button>
+      <button class="peligro" name="accion" value="rechazar" data-pide-motivo>✗ Rechazar<small>No se envía nada</small></button>
+    </div>
+    {% if pausa.actividades %}
+    <details class="plegable" style="box-shadow:none">
+      <summary>✍️ Revisar las actividades que sugirió la IA</summary>
+      <div class="contenido">
+        <p class="muted pequeno">Es una sugerencia de la IA: nada se aprueba solo. Una actividad por línea. Si cambia algo, use «Corregir y volver a armar»: el agente rehace los PDF con su texto.</p>
+        <input type="hidden" name="n_obligaciones" value="{{ obligaciones | length }}">
+        {% for o in obligaciones %}
+          <label for="obl_{{ loop.index0 }}">Obligación {{ loop.index }}. <span style="font-weight:500">{{ o }}</span></label>
+          <textarea id="obl_{{ loop.index0 }}" name="obl_{{ loop.index0 }}">{{ pausa.actividades[loop.index0] | join("\n") }}</textarea>
+        {% endfor %}
+        <div class="acciones"><button name="accion" value="editar">↻ Corregir y volver a armar<small>Rehace los PDF con sus cambios</small></button></div>
+      </div>
+    </details>
+    {% endif %}
+  </form>
+  {% else %}
+  <h2 id="decidir">🙋 Aprobar la devolución al contratista</h2>
+  <p>Para: <b>{{ pausa.para }}</b>. Este es el mensaje que redactó el agente; puede editarlo.</p>
+  <form method="post" action="/ejecucion/{{ hilo }}/decision" data-espera="decision">
+    <label for="borrador">Mensaje para el contratista</label>
+    <textarea id="borrador" name="borrador" style="min-height:240px">{{ pausa.borrador }}</textarea>
+    <div class="acciones">
+      <button class="primario" name="accion" value="aprobar">✓ Aprobar y enviar<small>Tal como lo redactó el agente</small></button>
+      <button name="accion" value="editar">✎ Enviar con mis cambios<small>Usa el texto editado</small></button>
+      <button class="peligro" name="accion" value="descartar">✗ Descartar<small>No se envía nada</small></button>
+    </div>
+  </form>
+  {% endif %}
+</section>
+{% endif %}
+
+{# ——— Revisión de reglas ——— #}
+<h2>🔍 Revisión de las reglas</h2>
+{% if s.hallazgos %}
+<ul class="hallazgos">
+  {% for h in s.hallazgos %}
+  <li class="{{ h.severidad }}">
+    <span class="sim" aria-hidden="true">{{ ICONO.get(h.severidad, "•") }}</span>
+    <div><span class="sev">{{ SEVERIDAD.get(h.severidad, h.severidad) }}</span> <code class="muted">{{ h.codigo }}</code>
+      <p style="margin:2px 0 0">{{ h.mensaje }}</p></div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="todo-bien"><span style="font-size:24px" aria-hidden="true">✓</span>
+  <span>Las 20 reglas pasaron: orden, planilla, certificado ARL y cobro coinciden.</span></div>
+{% endif %}
+
+<h2>🧮 Lo que calcularon las reglas</h2>
+<div class="rejilla">
+  <div class="tarjeta dato">Duración del contrato<b>{{ calc.dias }} días · {{ calc.meses }} meses</b></div>
+  <div class="tarjeta dato">Riesgo ARL<b>{{ "Riesgo " ~ calc.riesgo ~ " (más de 30 días)" if calc.riesgo else "Sin riesgo (30 días o menos)" }}</b></div>
+  <div class="tarjeta dato">Pago<b>{{ pago.clase | capitalize }}{% if pago.clase == "parcial" %} {{ pago.numero }}{% endif %} · {{ pesos(pago.valor) }}</b></div>
+  <div class="tarjeta dato">Fecha de los documentos<b>{{ calc.fecha.strftime("%d/%m/%Y") }}</b></div>
+  <div class="tarjeta dato">Informe de ejecución<b>{{ calc.informe }}</b></div>
+  <div class="tarjeta dato">Planilla del mes cobrado<b>{{ "Sí" if calc.e45.strip() == "SI" else calc.e45.strip() | capitalize }}</b></div>
+</div>
+
+
+<h3 style="margin-top:20px">Aportes a seguridad social: lo exigido contra lo que pagó</h3>
+<table class="aportes">
+  <tr><th scope="col">Concepto</th><th scope="col" class="num">Exigido</th><th scope="col" class="num">Pagado en la planilla</th><th scope="col">¿Cubre?</th></tr>
+  {% for nombre, exigido, pagado in [("IBC (base de cotización)", aportes.ibc, exp.planilla.ibc), ("Salud", aportes.salud, exp.planilla.aporte_salud),
+       ("Pensión" ~ (" + solidaridad" if aportes.solidaridad else ""), aportes.pension + aportes.solidaridad, exp.planilla.aporte_pension), ("ARL", aportes.arl, exp.planilla.aporte_arl)] %}
+  {% set ok = pagado >= exigido %}
+  <tr><td>{{ nombre }}</td><td class="num">{{ pesos(exigido) }}</td><td class="num">{{ pesos(pagado) }}</td>
+    <td>{% if exigido == 0 and pagado == 0 %}<span class="muted">No aplica</span>
+        {% elif ok %}<span class="insignia r-paquete">✓ Sí</span>
+        {% else %}<span class="insignia r-devolver">✗ Faltan {{ pesos(exigido - pagado) }}</span>{% endif %}</td></tr>
+  {% endfor %}
+</table>
+
+{% if s.registro_llm %}
+<h2>✍️ La parte que hace la IA</h2>
+<div class="tarjeta ia">
+  <span class="cifra">US$ {{ "%.4f" | format(s.registro_llm.costo_usd or 0) }}</span>
+  <div><b>Redactó las actividades del mes</b> <span class="muted">· fuente: {{ s.registro_llm.fuente }} · modo {{ s.registro_llm.modo }}</span>
+    {% if s.registro_llm.tokens_entrada %}<br><span class="muted pequeno">{{ s.registro_llm.tokens_entrada }} tokens de entrada, {{ s.registro_llm.tokens_salida }} de salida. Lo demás (revisar, calcular, armar) son reglas y cuesta US$ 0.</span>{% endif %}
+    {% if s.registro_llm.nota %}<br><span class="muted pequeno">{{ s.registro_llm.nota }}</span>{% endif %}</div>
+</div>
+{% if s.registro_llm.retenidos or s.registro_llm.descartados %}
+<div class="tarjeta escudo" style="margin-top:12px" role="note">
+  <h3>🛡️ El agente detectó un intento de engaño</h3>
+  {% for r in s.registro_llm.retenidos or [] %}<p class="pequeno">Tema {{ r.tema }} <b>retenido antes de llegar a la IA</b> ({{ r.motivo }}): «{{ r.texto }}»</p>{% endfor %}
+  {% for r in s.registro_llm.descartados or [] %}<p class="pequeno">La IA marcó el tema {{ r.tema }} como <b>«no es una actividad del contrato»</b>: «{{ r.texto }}»</p>{% endfor %}
+</div>
+{% endif %}
+{% endif %}
+
+<h2>📄 Documentos</h2>
+<p class="muted pequeno" style="margin-top:-4px">Haga clic en un PDF para verlo aquí mismo, descargarlo o imprimirlo.</p>
+<div class="rejilla">
+  <div><h3>Lo que entró <span class="muted pequeno" style="font-weight:500">(sintético)</span></h3>
+    <div style="display:grid;gap:8px">
+    {% for f in entrada %}<a class="pdf entrada" href="/archivo/{{ hilo }}/entrada/{{ f }}" data-visor><span class="hoja">PDF</span><span><b>{{ {"orden": "Orden contractual", "planilla": "Planilla PILA", "certificado_arl": "Certificado ARL"}.get(f.rsplit(".", 1)[0], f.rsplit(".", 1)[0].replace("_", " ") | capitalize) }}</b><small>{{ f }}</small></span></a>{% endfor %}
+    </div></div>
+  {% if s.resumen and s.resumen.pdf_1 %}
+  <div><h3>Lo que salió</h3>
+    <div style="display:grid;gap:8px">
+      <a class="pdf" href="/archivo/{{ hilo }}/paquete/{{ s.resumen.pdf_1 }}" data-visor><span class="hoja">PDF 1</span><span><b>Paquete de cobro · {{ s.resumen.pdf_1_paginas }} págs.</b><small>{{ s.resumen.pdf_1 }}</small></span></a>
+      <a class="pdf" href="/archivo/{{ hilo }}/paquete/{{ s.resumen.pdf_2 }}" data-visor><span class="hoja">PDF 2</span><span><b>Constancia de cumplimiento</b><small>{{ s.resumen.pdf_2 }}</small></span></a>
+    </div>
+    <p class="muted pequeno" style="margin:8px 0 0">Firmas pendientes: {% for k, v in s.resumen.firmas_pendientes.items() %}{{ k }}: {{ v }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    <p class="pequeno" style="margin:4px 0 0">Editables (se descargan): <a href="/archivo/{{ hilo }}/editables/rentas.xlsx" download>⬇ rentas.xlsx</a> ·
+      <a href="/archivo/{{ hilo }}/editables/constancia.docx" download>⬇ constancia.docx</a>{% if "informe" in s.resumen.pdf_1_contenido %} ·
+      <a href="/archivo/{{ hilo }}/editables/informe.docx" download>⬇ informe.docx</a>{% endif %}</p></div>
+  {% endif %}
+</div>
+
+<details class="plegable" style="margin-top:32px">
+  <summary>🔧 Detalle técnico: traza del agente (LangGraph) y resultado esperado</summary>
+  <div class="contenido">
+    {% if calc.supuestos %}<p class="muted pequeno" style="margin-top:8px">Supuestos: {{ calc.supuestos | join(" · ") }}</p>{% endif %}
+    <h3>Traza del agente (LangGraph)</h3>
+    <ol class="traza pequeno">
+    {% for p in s.traza %}<li><code>{{ p.hora[11:] }}</code> <b>{{ p.nodo }}</b>
+      <span class="muted">{% for k, v in p.items() if k not in ("nodo", "hora") %}{{ k }}={{ v }} {% endfor %}</span></li>{% endfor %}
+    </ol>
+    {% if esperado %}<h3 style="margin-top:18px">Resultado esperado del caso</h3><pre>{{ esperado }}</pre>{% endif %}
+    <p class="muted pequeno" style="margin-top:10px">Ejecución {{ hilo }} · ruta {{ s.ruta }} · estado {{ s.estado }}</p>
+  </div>
+</details>
+
+<p style="margin-top:28px"><a class="boton" href="/">← Elegir otro cobro</a></p>
+
+
+{# ——— Visor de documentos: el PDF se ve aquí mismo, sin abrir otra pestaña ——— #}
+<dialog class="visor" id="visor" aria-labelledby="visor-titulo">
+  <div class="visor-barra">
+    <h2 id="visor-titulo" class="oculto">Documento</h2>
+    <div class="visor-docs" id="visor-docs" role="group" aria-label="Documentos de este cobro"></div>
+    <div class="visor-acciones">
+      <a class="boton primario" id="visor-descargar" href="#" download>⬇ Descargar</a>
+      <button type="button" class="boton" id="visor-imprimir">🖨 Imprimir</button>
+      <button type="button" class="boton cerrar" id="visor-cerrar">✕ Cerrar</button>
+    </div>
+  </div>
+  <div class="visor-cuerpo"><div class="cargando" aria-hidden="true">Cargando documento…</div><iframe id="visor-marco" title="Vista del documento"></iframe></div>
+  <div class="visor-pie"><span id="visor-nombre" aria-live="polite"></span><span>← → cambia de documento · Esc cierra</span></div>
+</dialog>
+<script>
+  // Rechazar pide un motivo: se avisa en la página, sin ventanas emergentes.
+  document.querySelectorAll("button[data-pide-motivo]").forEach(function (b) {
+    b.addEventListener("click", function (e) {
+      var m = document.getElementById("motivo"), err = document.getElementById("motivo-error");
+      if (!m.value.trim()) { e.preventDefault(); err.textContent = "Escriba el motivo del rechazo para poder registrarlo."; m.focus(); }
+    });
+  });
+
+  // Visor: cualquier enlace con data-visor abre el PDF en el diálogo, con pestañas para los demás documentos.
+  (function () {
+    var visor = document.getElementById("visor"), marco = document.getElementById("visor-marco"),
+        lista = document.getElementById("visor-docs"), bajar = document.getElementById("visor-descargar"),
+        nombre = document.getElementById("visor-nombre"), titulo = document.getElementById("visor-titulo");
+    if (!visor || !visor.showModal) return;   // sin <dialog>: el enlace abre el PDF normalmente
+    var docs = [], actual = -1, origen = null;
+    document.querySelectorAll("a[data-visor]").forEach(function (a) {
+      var url = a.getAttribute("href"), i = docs.findIndex(function (d) { return d.url === url; });
+      if (i < 0) {
+        var b = a.querySelector("b"), t = (b ? b.textContent : url.split("/").pop()).trim();
+        i = docs.push({ url: url, titulo: t, archivo: decodeURIComponent(url.split("/").pop()) }) - 1;
+      }
+      a.insertAdjacentHTML("beforeend", '<span class="ver" aria-hidden="true">Ver ›</span>');
+      a.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;   // permite abrir aparte a propósito
+        e.preventDefault(); origen = a; mostrar(i);
+        if (!visor.open) visor.showModal();
+      });
+    });
+    docs.forEach(function (d, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = d.titulo; b.title = d.archivo;
+      b.addEventListener("click", function () { mostrar(i); });
+      lista.appendChild(b);
+    });
+    function mostrar(i) {
+      actual = i; var d = docs[i];
+      marco.src = d.url + "#view=FitH";
+      bajar.href = d.url + "?descargar=1"; bajar.setAttribute("download", d.archivo);
+      titulo.textContent = d.titulo; nombre.textContent = (i + 1) + " de " + docs.length + " · " + d.archivo;
+      lista.querySelectorAll("button").forEach(function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+    }
+    document.getElementById("visor-cerrar").addEventListener("click", function () { visor.close(); });
+    visor.addEventListener("close", function () { marco.src = "about:blank"; if (origen) origen.focus(); });
+    visor.addEventListener("click", function (e) { if (e.target === visor) visor.close(); });   // clic en el fondo
+    visor.addEventListener("keydown", function (e) {
+      if (e.target.tagName === "INPUT" || docs.length < 2) return;
+      if (e.key === "ArrowRight") { mostrar((actual + 1) % docs.length); e.preventDefault(); }
+      if (e.key === "ArrowLeft") { mostrar((actual - 1 + docs.length) % docs.length); e.preventDefault(); }
+    });
+    document.getElementById("visor-imprimir").addEventListener("click", function () {
+      var url = docs[actual].url;
+      // Safari no imprime un PDF embebido: allí se abre solo para imprimir.
+      if (/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent)) { window.open(url, "_blank"); return; }
+      try { marco.contentWindow.focus(); marco.contentWindow.print(); } catch (err) { window.open(url, "_blank"); }
+    });
+  })();
+</script>
 {% endblock %}

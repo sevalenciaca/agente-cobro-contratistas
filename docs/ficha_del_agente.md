@@ -14,7 +14,7 @@ Código: repositorio `agente-cobro-contratistas` (privado; acceso a pedido del d
 
 **Tarea central.** El agente arma los dos PDF que recibe la supervisora: (1) rentas + certificado ARL (solo si es Riesgo 1) + planilla + informe de ejecución (solo en el pago final o único), y (2) la constancia de cumplimiento. Antes valida que la orden, la planilla, el certificado y el cobro cuadren entre sí.
 
-**Entradas y salidas.** Entra un expediente: la orden contractual (OSE u OPS), la planilla PILA, el certificado ARL, el correo de la solicitud del CDP y los temas del periodo en texto libre. Salen los dos PDF, los editables (`rentas.xlsx`, `informe.docx`, `constancia.docx`) y un `resumen.json` con las decisiones. Si algo no cuadra, sale un borrador de correo de devolución para el contratista.
+**Entradas y salidas.** Una vez, al empezar el contrato: la orden contractual (OSE u OPS) y el certificado ARL en PDF, que el agente lee y una persona confirma, más lo que no está en los documentos (código SGF, correo institucional, si es pensionado). Cada mes: la planilla PILA en PDF, el valor (propuesto por el agente) y, en el pago final, los temas en texto libre. Salen los dos PDF, los editables (`rentas.xlsx`, `informe.docx`, `constancia.docx`) y un `resumen.json` con las decisiones. Si algo no cuadra, el contratista lo ve en pantalla al subir la planilla. Cambio del 11 de diciembre: ya no se pide la solicitud del CDP ni se manda correo de devolución.
 
 **Acciones.** Lee y valida el expediente; calcula el plazo, el riesgo, los meses, los aportes, el tipo de pago y la fecha; **escribe** los formatos y arma los PDF; **envía** el paquete a la supervisora o la devolución al contratista, solo con aprobación humana. No firma ni envía nada a cuentas por pagar.
 
@@ -244,7 +244,24 @@ Filas con `capa` = 4 en `resultados/j7.csv` (etapa `ejecucion`). 10 de 10 pasan.
 
 ## 5. El contexto (capa 5, sesión 6)
 
-**No aplica por ahora.** El agente no consulta documentos de conocimiento: todo lo que necesita viene en el expediente, y las reglas de los formatos están en el código (`reglas.py`), probadas contra el Excel oficial. La búsqueda sobre documentos (RAG) quedó en la hoja de ruta: preguntas sobre el procedimiento de pagos de la universidad, con cita.
+**Actualización del 11 de diciembre: memoria por contrato.** El contrato se registra una vez (`registro.py`, SQLite) y el agente recuerda la orden, el certificado ARL, el correo, si es pensionado y lo ya cobrado. Con eso calcula el saldo, el número del pago parcial y el próximo mes, y cada mes solo pide la planilla. Nada de un contrato se usa en otro; los datos se guardan mientras dure el contrato. La lectura de los PDF (`extraer.py`) tacha el nombre y la cédula antes de llamar al modelo, y solo acepta PDF sintéticos (los que traen el aviso del generador).
+
+### La lectura de los PDF
+
+Generada con `make evaluar-lectura` (`resultados/extraccion.md`). Cada campo se compara con el YAML del caso. Formato A: el del generador sintético. Formato B: la misma planilla con el formato de otro operador, que las reglas no conocen.
+
+| Variante | Documento | Formato | Campos acertados | Tokens entrada / salida por documento | Costo por documento |
+|---|---|---|---|---|---|
+| Reglas | orden, planilla, ARL | A | 400/400 (100 %) | 0 / 0 | US$ 0 |
+| Reglas | planilla | B | 17/153 (11 %) | 0 / 0 | US$ 0 |
+| Haiku 5.5 | orden | A | 187/187 (100 %) | 1.883 / 243 | US$ 0,00031 |
+| Haiku 5.5 | planilla | A | 153/153 (100 %) | 1.598 / 122 | US$ 0,00022 |
+| Haiku 5.5 | planilla | B | 152/153 (99 %) | 1.551 / 110 | US$ 0,00021 |
+| Haiku 5.5 | ARL | A | 60/60 (100 %) | 971 / 49 | US$ 0,00012 |
+
+La única falla del modelo: en D08 (planilla sin pagar), el formato B dice «NO registra pago el …» y el modelo dejó la fecha de pago vacía. Es una ambigüedad del texto, y la regla V02 devuelve igual el cobro porque la planilla no está pagada.
+
+**Antes (9 de diciembre): no aplicaba.** El agente no consulta documentos de conocimiento: todo lo que necesita viene en el expediente, y las reglas de los formatos están en el código (`reglas.py`), probadas contra el Excel oficial. La búsqueda sobre documentos (RAG) quedó en la hoja de ruta: preguntas sobre el procedimiento de pagos de la universidad, con cita.
 
 ### El contexto en cada paso
 

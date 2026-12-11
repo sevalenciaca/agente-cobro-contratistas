@@ -1,0 +1,25 @@
+{
+  "tipo": "orden",
+  "texto": "ORDEN CONTRACTUAL DE SERVICIOS OSE No. 23 DE 2026\nCódigo de la empresa en QUIPU: 4013\nCONTRATISTA: [NOMBRE]\nIDENTIFICACIÓN: [DOCUMENTO]\nOBJETO: Prestar servicios profesionales como docente ocasional para dictar la asignatura Estructuras de\nDatos del programa de Ingeniería de Sistemas y Computación en el periodo 2026-1.\nVALOR: $3.000.000 M/CTE, incluidos todos los impuestos a que haya lugar.\nPLAZO: desde el 1 de mayo de 2026 hasta el 31 de mayo de 2026.\nFORMA DE PAGO: pagos mensuales vencidos, proporcionales al servicio prestado, previa presentación del\ninforme de ejecución de actividades, la planilla de aportes al Sistema de Seguridad Social Integral del\nperiodo y la constancia de cumplimiento expedida por la supervisión.\nOBLIGACIONES ESPECÍFICAS DEL CONTRATISTA:\n1. Dictar las clases de la asignatura Estructuras de Datos según el programa aprobado por el Comité\nAsesor.\n2. Evaluar a los estudiantes y registrar las calificaciones en el sistema académico dentro de los plazos.\n3. Atender a los estudiantes en el horario de consulta acordado con el área curricular.\nSUPERVISIÓN: la ejercerá quien dirija el área curricular, o quien haga sus veces.\n",
+  "salida": {
+    "tipo": "OSE",
+    "numero": 23,
+    "anio": 2026,
+    "empresa_quipu": 4013,
+    "valor_total": 3000000,
+    "fecha_inicio": "2026-05-01",
+    "fecha_fin": "2026-05-31",
+    "objeto": "Prestar servicios profesionales como docente ocasional para dictar la asignatura Estructuras de Datos del programa de Ingeniería de Sistemas y Computación en el periodo 2026-1.",
+    "obligaciones": [
+      "Dictar las clases de la asignatura Estructuras de Datos según el programa aprobado por el Comité Asesor.",
+      "Evaluar a los estudiantes y registrar las calificaciones en el sistema académico dentro de los plazos.",
+      "Atender a los estudiantes en el horario de consulta acordado con el área curricular."
+    ]
+  },
+  "meta": {
+    "tokens_entrada": 1910,
+    "tokens_salida": 269,
+    "latencia_s": 1.598,
+    "costo_usd": 0.0003255
+  }
+}

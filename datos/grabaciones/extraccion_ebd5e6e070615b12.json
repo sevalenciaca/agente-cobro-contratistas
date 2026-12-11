@@ -1,0 +1,23 @@
+{
+  "tipo": "orden",
+  "texto": "ORDEN CONTRACTUAL DE SERVICIOS OSE No. 25 DE 2026\nCódigo de la empresa en QUIPU: 4013\nCONTRATISTA: [NOMBRE]\nIDENTIFICACIÓN: [DOCUMENTO]\nOBJETO: Prestar servicios profesionales como docente ocasional para dictar la asignatura Redes de\nComputadores.\nVALOR: $12.000.000 M/CTE, incluidos todos los impuestos a que haya lugar.\nPLAZO: desde el 2 de febrero de 2026 hasta el 29 de mayo de 2026.\nFORMA DE PAGO: pagos mensuales vencidos, proporcionales al servicio prestado, previa presentación del\ninforme de ejecución de actividades, la planilla de aportes al Sistema de Seguridad Social Integral del\nperiodo y la constancia de cumplimiento expedida por la supervisión.\nOBLIGACIONES ESPECÍFICAS DEL CONTRATISTA:\n1. Dictar las clases de la asignatura Redes de Computadores según el programa aprobado.\nSUPERVISIÓN: la ejercerá quien dirija el área curricular, o quien haga sus veces.\n",
+  "salida": {
+    "tipo": "OSE",
+    "numero": 25,
+    "anio": 2026,
+    "empresa_quipu": 4013,
+    "valor_total": 12000000,
+    "fecha_inicio": "2026-02-02",
+    "fecha_fin": "2026-05-29",
+    "objeto": "Prestar servicios profesionales como docente ocasional para dictar la asignatura Redes de Computadores.",
+    "obligaciones": [
+      "Dictar las clases de la asignatura Redes de Computadores según el programa aprobado."
+    ]
+  },
+  "meta": {
+    "tokens_entrada": 1796,
+    "tokens_salida": 160,
+    "latencia_s": 1.242,
+    "costo_usd": 0.0002596
+  }
+}

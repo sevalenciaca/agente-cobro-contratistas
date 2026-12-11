@@ -13,7 +13,7 @@ Proyecto del curso Agentes de IA (aplicado), UNAL Manizales. Pila: LangChain y L
 
 - Todo corre en Docker (`make test`, `make paquetes`, `make web`): no se instala nada en el computador.
 - Evaluación: `make evaluar` (o `python -m cobro.evaluar --pass-k 3` en vivo) escribe `resultados/j7.md` y `j7.csv`; los casos están en `casos/expedientes/` (C = funcionamiento, D = desarrollo, R = robustez/ataques).
-- Mapa: `seguridad.py` (filtros de entrada y salida) · `reglas.py` (nivel 0) · `validar.py` (V01–V19) · `formatos/` (rentas por XML, constancia e informe con python-docx) · `paquete.py` (los dos PDF) · `llm.py` (Haiku 5.5) · `grafo.py` (LangGraph con `interrupt`) · `web.py` (FastAPI).
+- Mapa: `extraer.py` (lee orden, planilla y ARL en PDF: reglas + Haiku; tacha nombre y cédula; solo PDF sintéticos) · `registro.py` (memoria por contrato en SQLite) · `seguridad.py` (filtros de entrada y salida) · `reglas.py` (nivel 0) · `validar.py` (V01–V19) · `formatos/` (rentas por XML, constancia e informe con python-docx) · `paquete.py` (los dos PDF) · `llm.py` (Haiku 5.5) · `grafo.py` (LangGraph con `interrupt`) · `web.py` (FastAPI).
 - El proceso y las reglas confirmadas por el doliente están en `docs/proceso.md`. Una regla nueva entra con su prueba en `tests/test_reglas.py` y, si cambia un documento, en `tests/test_paquete.py`.
 - Rentas se llena editando el XML de las celdas desbloqueadas: openpyxl borra la protección y las listas. E45 lleva espacios (`"  SI  "`).
 - La única acción hacia afuera es enviar, y solo después de la aprobación humana del grafo. El destinatario sale de `config/dependencia.yaml`, nunca del expediente ni del modelo.
